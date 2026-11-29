@@ -457,6 +457,43 @@
     .ble-info-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
     .ble-info-row:last-child { border-bottom: none; }
 
+    /* Truma Combi 4E Kontrol Kartı */
+    .truma-section { background: var(--bg-control); border: 1px solid var(--border-card); border-radius: var(--radius-control); padding: 12px; margin-bottom: 10px; }
+    .truma-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .truma-pill-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .truma-pill-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+    .truma-pill-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .truma-pill-btn {
+      background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-card);
+      border-radius: 12px; padding: 9px 6px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .truma-pill-btn:active { transform: scale(0.96); }
+    .truma-pill-btn.active-purple { background: var(--accent-gradient) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px var(--accent-primary-glow); }
+    .truma-pill-btn.active-blue { background: var(--accent-blue) !important; border-color: var(--accent-blue) !important; color: #FFFFFF !important; box-shadow: 0 4px 14px var(--accent-blue-glow); }
+    .truma-pill-btn.active-amber { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+    .truma-step-btn {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid var(--border-card); font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .truma-step-btn:active { transform: scale(0.94); }
+    .truma-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .truma-badge.ok { background: rgba(16, 185, 129, 0.14); color: var(--accent-green); }
+    .truma-badge.wait { background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); }
+    .truma-badge.err { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+    .truma-err-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: var(--accent-red);
+      border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    body.light-mode .truma-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.65) !important;
+    }
+    body.light-mode .truma-pill-btn:not(.active-purple):not(.active-blue):not(.active-amber),
+    body.light-mode .truma-step-btn {
+      background: #FFFFFF !important; border: 1px solid rgba(226, 232, 240, 0.85) !important; color: var(--text-primary) !important;
+    }
+
     /* 220V Şebeke Üst Bar Rozeti */
     .ac220-pill {
       display: none;
@@ -690,15 +727,27 @@
         height: 120px;
       }
 
-      /* TAB 4: İKLİM & GÜVENLİK (Ortam İklimi ve Güvenlik Yan Yana) */
+      /* TAB 4: İKLİM & GÜVENLİK (Sol: Ortam + Alarm | Sağ: Truma Combi 4E) */
       #tab-climate.active {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
+        grid-template-columns: 0.92fr 1.08fr !important;
         gap: 14px !important;
         padding: 0 14px 14px 14px !important;
         align-items: start !important;
       }
-      #card-climate-env, #card-alarm-security {
+      #card-climate-env {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        margin: 0 !important;
+      }
+      #card-alarm-security {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        margin: 0 !important;
+      }
+      #card-truma-combi {
+        grid-column: 2 !important;
+        grid-row: 1 / span 2 !important;
         margin: 0 !important;
       }
 
@@ -1045,6 +1094,100 @@
           <span style="width:10px; height:10px; border-radius:50%; background:#22c55e;" id="ind_g"></span>
           <span style="font-size:12px; font-weight:600;" data-i18n="gas_sensor">Gaz Sensörü</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Truma Combi 4E Kontrol Kartı -->
+    <div class="womo-card" id="card-truma-combi">
+      <div class="womo-card-header">
+        <div class="womo-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.2"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 2.5 1.5 4 4.2 4 7a8 8 0 1 1-16 0c0-4.5 3.5-8.2 8-11z"/></svg>
+          <span data-i18n="truma_title">Truma Combi 4E</span>
+        </div>
+        <span id="truma_cp_badge" class="truma-badge wait">
+          <span id="truma_cp_dot" style="width:7px;height:7px;border-radius:50%;background:currentColor;"></span>
+          <span id="truma_cp_text" data-i18n="truma_waiting">Bekleniyor</span>
+        </span>
+      </div>
+
+      <!-- Canlı Sensör Telemetri Barı -->
+      <div class="climate-bar-grid" style="margin-bottom:10px;">
+        <div class="climate-item">
+          <span class="param-label" data-i18n="truma_room_lbl">ODA</span>
+          <div class="climate-val"><span id="truma_rt">--</span><span class="stat-unit">°C</span></div>
+        </div>
+        <div class="climate-item" style="border-left:1px solid rgba(255,255,255,0.06); border-right:1px solid rgba(255,255,255,0.06);">
+          <span class="param-label" data-i18n="truma_water_lbl">BOYLER</span>
+          <div class="climate-val" style="color:var(--accent-blue);"><span id="truma_wt">--</span><span class="stat-unit">°C</span></div>
+        </div>
+        <div class="climate-item">
+          <span class="param-label" data-i18n="truma_state_lbl">DURUM</span>
+          <div id="truma_op_lbl" style="font-size:13px;font-weight:800;margin-top:6px;color:var(--text-muted);" data-i18n="off">Kapalı</div>
+        </div>
+      </div>
+
+      <!-- Hata Uyarı Kutusu -->
+      <div id="truma_err_banner" class="truma-err-banner">
+        <span id="truma_err_text">Truma Hata</span>
+        <span>CP Plus</span>
+      </div>
+
+      <!-- Ortam Isıtma -->
+      <div class="truma-section">
+        <div class="truma-section-head" style="margin-bottom:10px;">
+          <div>
+            <div class="param-label" data-i18n="truma_room_heat">ORTAM ISITMA</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" data-i18n="truma_room_sub">5°C – 30°C hedef sıcaklık</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="truma-step-btn" onclick="trumaStepTemp(-1)">−</button>
+            <div style="min-width:48px;text-align:center;font-size:18px;font-weight:800;"><span id="truma_target_temp">22</span><span class="stat-unit">°C</span></div>
+            <button type="button" class="truma-step-btn" onclick="trumaStepTemp(1)">+</button>
+          </div>
+        </div>
+        <div class="truma-pill-grid-4">
+          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="0" onclick="trumaSetFan(0)" data-i18n="off">Kapalı</button>
+          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="1" onclick="trumaSetFan(1)">Eco</button>
+          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="10" onclick="trumaSetFan(10)">High</button>
+          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="11" onclick="trumaSetFan(11)">Boost</button>
+        </div>
+      </div>
+
+      <!-- Boyler (Sıcak Su) -->
+      <div class="truma-section">
+        <div class="truma-section-head">
+          <span class="param-label" data-i18n="truma_boiler">BOYLER (SICAK SU)</span>
+          <span id="truma_water_hint" style="font-size:11px;font-weight:700;color:var(--accent-blue);">--</span>
+        </div>
+        <div class="truma-pill-grid-4">
+          <button type="button" class="truma-pill-btn truma-water-btn" data-water="0" onclick="trumaSetWater(0)" data-i18n="off">Kapalı</button>
+          <button type="button" class="truma-pill-btn truma-water-btn" data-water="40" onclick="trumaSetWater(40)">Eco 40°</button>
+          <button type="button" class="truma-pill-btn truma-water-btn" data-water="60" onclick="trumaSetWater(60)">Hot 60°</button>
+          <button type="button" class="truma-pill-btn truma-water-btn" data-water="200" onclick="trumaSetWater(200)">Boost</button>
+        </div>
+      </div>
+
+      <!-- Enerji Kaynağı (Combi 4E) -->
+      <div class="truma-section">
+        <div class="truma-section-head">
+          <span class="param-label" data-i18n="truma_energy">ENERJİ KAYNAĞI (COMBİ 4E)</span>
+          <span id="truma_ac_hint" style="font-size:11px;font-weight:700;color:var(--text-muted);">--</span>
+        </div>
+        <div class="truma-pill-grid-3">
+          <button type="button" class="truma-pill-btn truma-en-btn" data-en="gas" onclick="trumaSetEnergy('gas')" data-i18n="truma_gas">Gaz</button>
+          <button type="button" class="truma-pill-btn truma-en-btn" data-en="el1" onclick="trumaSetEnergy('el1')">El. 900W</button>
+          <button type="button" class="truma-pill-btn truma-en-btn" data-en="el2" onclick="trumaSetEnergy('el2')">El. 1800W</button>
+        </div>
+        <div class="truma-pill-grid-2">
+          <button type="button" class="truma-pill-btn truma-en-btn" data-en="mix1" onclick="trumaSetEnergy('mix1')" data-i18n="truma_mix1">Karma 900W (Gaz+El)</button>
+          <button type="button" class="truma-pill-btn truma-en-btn" data-en="mix2" onclick="trumaSetEnergy('mix2')" data-i18n="truma_mix2">Karma 1800W (Gaz+El)</button>
+        </div>
+      </div>
+
+      <!-- Alt Aksiyon -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">
+        <span id="truma_sync_note" style="font-size:11px;font-weight:600;color:var(--text-muted);"></span>
+        <button type="button" onclick="trumaTurnOff()" class="womo-btn-action" style="width:auto;min-width:140px;" data-i18n="truma_off_all">Tümünü Kapat</button>
       </div>
     </div>
   </div>
@@ -1513,7 +1656,31 @@ var I18N = {
     theme_dark: "Karanlık",
     theme_light: "Aydınlık",
     dark_mode: "Karanlık Mod",
-    light_mode: "Aydınlık Mod"
+    light_mode: "Aydınlık Mod",
+    truma_title: "Truma Combi 4E",
+    truma_waiting: "Bekleniyor",
+    truma_offline: "ESP32 Çevrimdışı",
+    truma_prset: "PR SET Bekliyor",
+    truma_room_lbl: "ODA",
+    truma_water_lbl: "BOYLER",
+    truma_state_lbl: "DURUM",
+    truma_room_heat: "ORTAM ISITMA",
+    truma_room_sub: "5°C – 30°C hedef sıcaklık",
+    truma_boiler: "BOYLER (SICAK SU)",
+    truma_energy: "ENERJİ KAYNAĞI (COMBİ 4E)",
+    truma_gas: "Gaz",
+    truma_mix1: "Karma 900W (Gaz+El)",
+    truma_mix2: "Karma 1800W (Gaz+El)",
+    truma_off_all: "Tümünü Kapat",
+    truma_apply: "Uygula ve Gönder",
+    truma_heating: "Isıtıyor",
+    truma_starting: "Başlatılıyor",
+    truma_cooling: "Soğutuluyor",
+    truma_standby: "Hazır",
+    truma_sending: "İletiliyor...",
+    truma_ac_on: "220V Şebeke Var",
+    truma_ac_off: "220V Yok (Sadece Gaz)",
+    truma_sent: "Truma komutu gönderildi"
   },
   en: {
     system_status: "SYSTEM STATUS",
@@ -1665,7 +1832,31 @@ var I18N = {
     theme_dark: "Dark",
     theme_light: "Light",
     dark_mode: "Dark Mode",
-    light_mode: "Light Mode"
+    light_mode: "Light Mode",
+    truma_title: "Truma Combi 4E",
+    truma_waiting: "Waiting",
+    truma_offline: "ESP32 Offline",
+    truma_prset: "PR SET Required",
+    truma_room_lbl: "ROOM",
+    truma_water_lbl: "BOILER",
+    truma_state_lbl: "STATUS",
+    truma_room_heat: "ROOM HEATING",
+    truma_room_sub: "Target 5°C – 30°C",
+    truma_boiler: "WATER BOILER",
+    truma_energy: "ENERGY MIX (COMBI 4E)",
+    truma_gas: "Gas",
+    truma_mix1: "Mix 900W (Gas+El)",
+    truma_mix2: "Mix 1800W (Gas+El)",
+    truma_off_all: "Turn Off All",
+    truma_apply: "Apply & Send",
+    truma_heating: "Heating",
+    truma_starting: "Starting",
+    truma_cooling: "Cooling Down",
+    truma_standby: "Standby",
+    truma_sending: "Sending...",
+    truma_ac_on: "220V Mains Connected",
+    truma_ac_off: "No 220V (Gas Only)",
+    truma_sent: "Truma command sent"
   },
   de: {
     system_status: "SYSTEMSTATUS",
@@ -1817,7 +2008,31 @@ var I18N = {
     theme_dark: "Dunkel",
     theme_light: "Hell",
     dark_mode: "Dunkler Modus",
-    light_mode: "Heller Modus"
+    light_mode: "Heller Modus",
+    truma_title: "Truma Combi 4E",
+    truma_waiting: "Wartet",
+    truma_offline: "ESP32 Offline",
+    truma_prset: "PR SET Nötig",
+    truma_room_lbl: "RAUM",
+    truma_water_lbl: "BOILER",
+    truma_state_lbl: "STATUS",
+    truma_room_heat: "RAUMHEIZUNG",
+    truma_room_sub: "Ziel 5°C – 30°C",
+    truma_boiler: "WARMWASSER-BOILER",
+    truma_energy: "ENERGIEMIX (COMBI 4E)",
+    truma_gas: "Gas",
+    truma_mix1: "Mix 900W (Gas+El)",
+    truma_mix2: "Mix 1800W (Gas+El)",
+    truma_off_all: "Alles Aus",
+    truma_apply: "Übernehmen",
+    truma_heating: "Heizt",
+    truma_starting: "Startet",
+    truma_cooling: "Kühlt ab",
+    truma_standby: "Bereit",
+    truma_sending: "Wird gesendet...",
+    truma_ac_on: "230V Landstrom Aktiv",
+    truma_ac_off: "Kein 230V (Nur Gas)",
+    truma_sent: "Truma-Befehl gesendet"
   },
   es: {
     system_status: "ESTADO SISTEMA",
@@ -1969,7 +2184,31 @@ var I18N = {
     theme_dark: "Oscuro",
     theme_light: "Claro",
     dark_mode: "Modo Oscuro",
-    light_mode: "Modo Claro"
+    light_mode: "Modo Claro",
+    truma_title: "Truma Combi 4E",
+    truma_waiting: "Esperando",
+    truma_offline: "ESP32 Desconectado",
+    truma_prset: "PR SET Necesario",
+    truma_room_lbl: "AMBIENTE",
+    truma_water_lbl: "BOILER",
+    truma_state_lbl: "ESTADO",
+    truma_room_heat: "CALEFACCIÓN",
+    truma_room_sub: "Objetivo 5°C – 30°C",
+    truma_boiler: "AGUA CALIENTE",
+    truma_energy: "ENERGÍA (COMBI 4E)",
+    truma_gas: "Gas",
+    truma_mix1: "Mix 900W (Gas+El)",
+    truma_mix2: "Mix 1800W (Gas+El)",
+    truma_off_all: "Apagar Todo",
+    truma_apply: "Aplicar",
+    truma_heating: "Calentando",
+    truma_starting: "Iniciando",
+    truma_cooling: "Enfriando",
+    truma_standby: "En espera",
+    truma_sending: "Enviando...",
+    truma_ac_on: "Red 220V Activa",
+    truma_ac_off: "Sin 220V (Solo Gas)",
+    truma_sent: "Comando Truma enviado"
   },
   it: {
     system_status: "STATO SISTEMA",
@@ -2121,7 +2360,31 @@ var I18N = {
     theme_dark: "Scuro",
     theme_light: "Chiaro",
     dark_mode: "Modalità Scura",
-    light_mode: "Modalità Chiara"
+    light_mode: "Modalità Chiara",
+    truma_title: "Truma Combi 4E",
+    truma_waiting: "In attesa",
+    truma_offline: "ESP32 Offline",
+    truma_prset: "PR SET Richiesto",
+    truma_room_lbl: "AMBIENTE",
+    truma_water_lbl: "BOILER",
+    truma_state_lbl: "STATO",
+    truma_room_heat: "RISCALDAMENTO",
+    truma_room_sub: "Target 5°C – 30°C",
+    truma_boiler: "ACQUA CALDA",
+    truma_energy: "ENERGIA (COMBI 4E)",
+    truma_gas: "Gas",
+    truma_mix1: "Mix 900W (Gas+El)",
+    truma_mix2: "Mix 1800W (Gas+El)",
+    truma_off_all: "Spegni Tutto",
+    truma_apply: "Applica",
+    truma_heating: "Riscalda",
+    truma_starting: "Avvio",
+    truma_cooling: "Raffreddamento",
+    truma_standby: "Pronto",
+    truma_sending: "Invio...",
+    truma_ac_on: "Rete 220V Presente",
+    truma_ac_off: "No 220V (Solo Gas)",
+    truma_sent: "Comando Truma inviato"
   }
 };
 
@@ -3068,8 +3331,209 @@ function paintStatus(res) {
 
   if (res.h_raw !== undefined && document.getElementById('ind_h')) document.getElementById('ind_h').style.background = (res.h_raw == 0) ? '#ef4444' : '#22c55e';
   if (res.g_raw !== undefined && document.getElementById('ind_g')) document.getElementById('ind_g').style.background = (res.g_raw == 0) ? '#ef4444' : '#22c55e';
+
+  // 9. Truma Combi 4E
+  paintTrumaStatus(res);
   } catch(err) {
     console.error("paintStatus execution error:", err);
+  }
+}
+
+// ==========================================
+// TRUMA COMBI 4E KONTROLÜ
+// ==========================================
+var trumaUI = { temp: 22, fan: 0, water: 0, energy: 'gas' };
+var trumaEditingUntil = 0;
+var trumaAutoTimer = null;
+
+function trumaSetSyncNote(txt, color) {
+  var el = document.getElementById('truma_sync_note');
+  if (!el) return;
+  el.innerText = txt || '';
+  el.style.color = color || 'var(--text-muted)';
+}
+
+function trumaSendNow() {
+  var dict = I18N[currentLang] || I18N.tr;
+  trumaEditingUntil = Date.now() + 5000;
+  var tSend = trumaUI.fan > 0 ? trumaUI.temp : 0;
+  var cmd = 'truma:set:h=' + trumaUI.fan + ',t=' + tSend + ',w=' + trumaUI.water + ',e=' + trumaUI.energy;
+  sendBleCommand(cmd);
+  trumaSetSyncNote(dict.truma_sent || 'Komut gönderildi', 'var(--accent-green)');
+  setTimeout(function() {
+    if (Date.now() >= trumaEditingUntil - 1000) trumaSetSyncNote('');
+  }, 2500);
+}
+
+function trumaScheduleSend(delayMs) {
+  var dict = I18N[currentLang] || I18N.tr;
+  trumaEditingUntil = Date.now() + Math.max(5000, delayMs + 4000);
+  if (trumaAutoTimer) clearTimeout(trumaAutoTimer);
+  trumaSetSyncNote(dict.truma_sending || 'İletiliyor...', 'var(--accent-amber)');
+  trumaAutoTimer = setTimeout(function() {
+    trumaAutoTimer = null;
+    trumaSendNow();
+  }, delayMs);
+}
+
+function trumaMapEnergy(mix, watt) {
+  if (mix === 2) return watt >= 1800 ? 'el2' : 'el1';
+  if (mix === 3) return watt >= 1800 ? 'mix2' : 'mix1';
+  return 'gas';
+}
+
+function trumaMapWater(w) {
+  if (w >= 80) return 200;
+  if (w >= 60) return 60;
+  if (w >= 40) return 40;
+  return 0;
+}
+
+function trumaRenderControls() {
+  var dict = I18N[currentLang] || I18N.tr;
+  var tEl = document.getElementById('truma_target_temp');
+  if (tEl) tEl.innerText = trumaUI.temp;
+
+  document.querySelectorAll('.truma-fan-btn').forEach(function(btn) {
+    btn.classList.remove('active-purple');
+    if (parseInt(btn.getAttribute('data-fan'), 10) === trumaUI.fan) {
+      btn.classList.add('active-purple');
+    }
+  });
+
+  document.querySelectorAll('.truma-water-btn').forEach(function(btn) {
+    btn.classList.remove('active-blue');
+    if (parseInt(btn.getAttribute('data-water'), 10) === trumaUI.water) {
+      btn.classList.add('active-blue');
+    }
+  });
+
+  var wHint = document.getElementById('truma_water_hint');
+  if (wHint) {
+    var wMap = { 0: (dict.off || 'Kapalı'), 40: 'Eco • 40°C', 60: 'Hot • 60°C', 200: 'Boost' };
+    wHint.innerText = wMap[trumaUI.water] || '';
+  }
+
+  document.querySelectorAll('.truma-en-btn').forEach(function(btn) {
+    btn.classList.remove('active-purple', 'active-amber');
+    var e = btn.getAttribute('data-en');
+    if (e === trumaUI.energy) {
+      btn.classList.add(e === 'gas' ? 'active-purple' : 'active-amber');
+    }
+  });
+}
+
+function trumaStepTemp(delta) {
+  trumaUI.temp = Math.max(5, Math.min(30, trumaUI.temp + delta));
+  if (trumaUI.fan === 0) trumaUI.fan = 1;
+  trumaRenderControls();
+  trumaScheduleSend(700);
+}
+
+function trumaSetFan(val) {
+  trumaUI.fan = val;
+  trumaRenderControls();
+  trumaScheduleSend(250);
+}
+
+function trumaSetWater(val) {
+  trumaUI.water = val;
+  trumaRenderControls();
+  trumaScheduleSend(250);
+}
+
+function trumaSetEnergy(val) {
+  trumaUI.energy = val;
+  trumaRenderControls();
+  trumaScheduleSend(250);
+}
+
+function trumaTurnOff() {
+  if (trumaAutoTimer) { clearTimeout(trumaAutoTimer); trumaAutoTimer = null; }
+  trumaUI.fan = 0;
+  trumaUI.water = 0;
+  trumaUI.energy = 'gas';
+  trumaRenderControls();
+  trumaSendNow();
+}
+
+function paintTrumaStatus(res) {
+  var dict = I18N[currentLang] || I18N.tr;
+  var acHint = document.getElementById('truma_ac_hint');
+  if (acHint && res.ac220 !== undefined) {
+    var has220 = (res.ac220 === 1 || res.ac220 === '1' || res.ac220 === true);
+    acHint.innerText = has220 ? (dict.truma_ac_on || '220V Şebeke Var') : (dict.truma_ac_off || '220V Yok');
+    acHint.style.color = has220 ? 'var(--accent-green)' : 'var(--text-muted)';
+  }
+
+  var t = res.truma;
+  if (!t) return;
+
+  var rtEl = document.getElementById('truma_rt');
+  var wtEl = document.getElementById('truma_wt');
+  if (rtEl) rtEl.innerText = (t.on && t.init) ? Number(t.rt || 0).toFixed(1) : '--';
+  if (wtEl) wtEl.innerText = (t.on && t.init) ? Number(t.wt || 0).toFixed(1) : '--';
+
+  var badge = document.getElementById('truma_cp_badge');
+  var bText = document.getElementById('truma_cp_text');
+  var errBox = document.getElementById('truma_err_banner');
+  var errTxt = document.getElementById('truma_err_text');
+  var opEl = document.getElementById('truma_op_lbl');
+
+  if (badge && bText) {
+    badge.className = 'truma-badge ' + (!t.on || !t.init ? 'wait' : (t.err > 0 ? 'err' : 'ok'));
+    if (!t.on) bText.innerText = dict.truma_offline || 'ESP32 Çevrimdışı';
+    else if (t.err > 0) bText.innerText = 'E ' + t.err;
+    else if (t.init) bText.innerText = 'CP ' + (t.cp || 'OK');
+    else bText.innerText = dict.truma_prset || 'PR SET Bekliyor';
+  }
+
+  if (errBox && errTxt) {
+    if (t.on && t.err > 0) {
+      errBox.style.display = 'flex';
+      errTxt.innerText = 'Truma Hata: E ' + t.err;
+    } else {
+      errBox.style.display = 'none';
+    }
+  }
+
+  if (opEl) {
+    var hasActiveTarget = (Date.now() <= trumaEditingUntil)
+      ? (trumaUI.fan > 0 || trumaUI.water >= 40)
+      : ((t.heat || 0) > 0 || (t.water || 0) >= 40);
+
+    if (!t.on || !t.init) {
+      opEl.innerText = dict.truma_waiting || 'Bekleniyor';
+      opEl.style.color = 'var(--text-muted)';
+    } else if (t.pending) {
+      opEl.innerText = dict.truma_sending || 'İletiliyor...';
+      opEl.style.color = 'var(--accent-amber)';
+    } else if (!hasActiveTarget) {
+      if (t.op === 4) {
+        opEl.innerText = dict.truma_cooling || 'Soğutuluyor';
+        opEl.style.color = 'var(--accent-amber)';
+      } else {
+        opEl.innerText = dict.off || 'Kapalı';
+        opEl.style.color = 'var(--text-muted)';
+      }
+    } else if (t.op === 4) {
+      opEl.innerText = dict.truma_starting || 'Başlatılıyor';
+      opEl.style.color = 'var(--accent-amber)';
+    } else if (t.op >= 5) {
+      opEl.innerText = dict.truma_heating || 'Isıtıyor';
+      opEl.style.color = 'var(--accent-green)';
+    } else {
+      opEl.innerText = dict.truma_standby || 'Hazır';
+      opEl.style.color = 'var(--accent-blue)';
+    }
+  }
+
+  if (t.on && t.init && Date.now() > trumaEditingUntil) {
+    if (t.temp >= 5) trumaUI.temp = t.temp;
+    trumaUI.fan = t.heat || 0;
+    trumaUI.water = trumaMapWater(t.water || 0);
+    trumaUI.energy = trumaMapEnergy(t.mix || 1, t.watt || 0);
+    trumaRenderControls();
   }
 }
 
@@ -3633,6 +4097,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   switchWomoTab('tab-energy');
+  trumaRenderControls();
   updateLiveClock();
   setInterval(updateLiveClock, 1000);
   autoConnectIfPaired();
