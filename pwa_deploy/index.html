@@ -1215,7 +1215,7 @@
           <input type="password" id="inputOldBlePin" placeholder="Mevcut PIN" maxlength="6" pattern="[0-9]*" inputmode="numeric" data-i18n-ph="ble_cur_pin" style="width:100%; box-sizing:border-box; background:var(--bg-track); border:1px solid rgba(255,255,255,0.06); padding:10px; border-radius:10px; color:var(--text-primary); text-align:center;">
           <input type="password" id="inputNewBlePin" placeholder="Yeni PIN (6 hane)" maxlength="6" pattern="[0-9]*" inputmode="numeric" data-i18n-ph="ble_new_pin" style="width:100%; box-sizing:border-box; background:var(--bg-track); border:1px solid rgba(255,255,255,0.06); padding:10px; border-radius:10px; color:var(--text-primary); text-align:center;">
         </div>
-        <button type="button" class="womo-btn-action" onclick="degistirBlePinDirect()" style="background:var(--bg-track); font-size:12px; padding:10px;">
+        <button type="button" class="womo-btn-action" onclick="degistirBlePin()" style="background:var(--bg-track); font-size:12px; padding:10px;">
           <span data-i18n="ble_chg_btn">PIN'i Değiştir</span>
         </button>
       </div>
@@ -2960,6 +2960,10 @@ function parseBleMessage(msg) {
       }
       var pModal = document.getElementById('ble-pin-modal');
       if (pModal) pModal.style.display = 'none';
+      var oIn = document.getElementById('inputOldBlePin');
+      var nIn = document.getElementById('inputNewBlePin');
+      if (oIn) oIn.value = '';
+      if (nIn) nIn.value = '';
       showA(dict.msg_success, dict.ble_pin_success || "Bluetooth PIN başarıyla güncellendi!", true);
       updateBleModalUI();
     } else if (data.type === 'pin_err' || (data.type === 'pin_result' && data.status !== 'ok')) {
@@ -3033,10 +3037,14 @@ function submitBlePinChange() {
 
 function degistirBlePin() {
   var dict = I18N[currentLang] || I18N.tr;
+  if (!isBleConnected) {
+    showA(dict.msg_err, dict.ble_disconnected || "Bluetooth bağlantısı yok!", false);
+    return;
+  }
   var oldPin = document.getElementById('inputOldBlePin').value.trim();
   var newPin = document.getElementById('inputNewBlePin').value.trim();
-  if (!oldPin || !newPin || newPin.length < 4) {
-    showA(dict.msg_err, "Lütfen en az 4 haneli yeni şifre girin.", false);
+  if (!oldPin || oldPin.length < 4 || !newPin || newPin.length < 4) {
+    showA(dict.msg_err, dict.ble_pin_len_err || "Lütfen en az 4 haneli şifre girin.", false);
     return;
   }
   localStorage.setItem('temp_pending_pin', newPin);
