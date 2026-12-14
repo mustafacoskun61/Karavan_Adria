@@ -1673,7 +1673,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.20</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.21</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1682,7 +1682,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.20 (zigbee-v20)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.21 (zigbee-v21)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -1999,6 +1999,29 @@ var I18N = {
     about_version_lbl: "Sürüm / Önbellek",
     about_date_lbl: "Güncelleme Tarihi",
     about_refresh_btn: "Güncellemeleri Kontrol Et / Önbelleği Yenile",
+    ble_connecting: "Bağlanıyor...",
+    ble_disconnected_short: "Koptu",
+    ble_searching: "Aranıyor...",
+    ble_pin_verified: "🔒 PIN Doğrulandı",
+    ble_pin_pending: "⚠️ PIN Bekleniyor",
+    ble_pin_6digit: "6 Haneli PIN",
+    ble_live_stream: "Canlı Akış (1 Hz)",
+    ble_ready: "Hazır",
+    ble_no_web_bt: "Tarayıcınız Web Bluetooth desteklemiyor. Lütfen Android Chrome veya Edge kullanın.",
+    ble_pin_wrong: "Bluetooth PIN şifresi hatalı!",
+    ble_pin_curr_wrong: "Mevcut PIN hatalı veya yeni PIN geçersiz!",
+    ble_pin_desc: "Lütfen mevcut PIN kodunuzu ve yeni 6 haneli şifrenizi girin.",
+    ble_pin_enter_curr: "Lütfen mevcut şifrenizi girin.",
+    ble_not_connected_title: "Bluetooth Bağlı Değil",
+    ble_not_connected_msg: "Lütfen önce sağ üstten Bluetooth (Karavan_BLE) bağlantısını kurun.",
+    alarm_enter_pin: "Lütfen alarm şifresini girin!",
+    zb_saved_title: "Zigbee Kaydedildi",
+    zb_saved_msg: "{name} ({role}) olarak kaydedildi.",
+    zb_delete_confirm: "\"{name}\" cihazını Zigbee listesinden silmek istiyor musunuz?",
+    zb_pair_closed: "Eşleştirme penceresi kapatıldı.",
+    zb_pair_open_title: "Zigbee Eşleştirme Açık",
+    zb_pair_opened: "60 saniye boyunca yeni cihazın eşleştirme tuşuna 5 sn basılı tutun.",
+    zb_show_title: "Aydınlatmada Göster",
     on: "Açık",
     off: "Kapalı",
     timer: "Zamanlayıcı",
@@ -2219,6 +2242,29 @@ var I18N = {
     about_version_lbl: "Version / Cache",
     about_date_lbl: "Build Date",
     about_refresh_btn: "Check Updates / Clear Cache",
+    ble_connecting: "Connecting...",
+    ble_disconnected_short: "Disconnected",
+    ble_searching: "Searching...",
+    ble_pin_verified: "🔒 PIN Verified",
+    ble_pin_pending: "⚠️ PIN Pending",
+    ble_pin_6digit: "6-Digit PIN",
+    ble_live_stream: "Live Stream (1 Hz)",
+    ble_ready: "Ready",
+    ble_no_web_bt: "Your browser does not support Web Bluetooth. Please use Android Chrome or Edge.",
+    ble_pin_wrong: "Incorrect Bluetooth PIN!",
+    ble_pin_curr_wrong: "Current PIN is wrong or new PIN is invalid!",
+    ble_pin_desc: "Please enter your current PIN and your new 6-digit PIN.",
+    ble_pin_enter_curr: "Please enter your current PIN.",
+    ble_not_connected_title: "Bluetooth Not Connected",
+    ble_not_connected_msg: "Please connect to Bluetooth (Karavan_BLE) from the top right first.",
+    alarm_enter_pin: "Please enter the alarm PIN!",
+    zb_saved_title: "Zigbee Saved",
+    zb_saved_msg: "Saved as {name} ({role}).",
+    zb_delete_confirm: "Remove \"{name}\" from the Zigbee list?",
+    zb_pair_closed: "Pairing window closed.",
+    zb_pair_open_title: "Zigbee Pairing Open",
+    zb_pair_opened: "Hold the pairing button on the new device for 5 seconds within 60s.",
+    zb_show_title: "Show in Lighting",
     on: "On",
     off: "Off",
     timer: "Timer",
@@ -2439,6 +2485,29 @@ var I18N = {
     about_version_lbl: "Version / Cache",
     about_date_lbl: "Stand",
     about_refresh_btn: "Updates prüfen / Cache leeren",
+    ble_connecting: "Verbinde...",
+    ble_disconnected_short: "Getrennt",
+    ble_searching: "Suche...",
+    ble_pin_verified: "🔒 PIN bestätigt",
+    ble_pin_pending: "⚠️ PIN ausstehend",
+    ble_pin_6digit: "6-stellige PIN",
+    ble_live_stream: "Live-Stream (1 Hz)",
+    ble_ready: "Bereit",
+    ble_no_web_bt: "Ihr Browser unterstützt kein Web Bluetooth. Bitte nutzen Sie Android Chrome oder Edge.",
+    ble_pin_wrong: "Falsche Bluetooth-PIN!",
+    ble_pin_curr_wrong: "Aktuelle PIN falsch oder neue PIN ungültig!",
+    ble_pin_desc: "Bitte geben Sie Ihre aktuelle PIN und Ihre neue 6-stellige PIN ein.",
+    ble_pin_enter_curr: "Bitte geben Sie Ihre aktuelle PIN ein.",
+    ble_not_connected_title: "Bluetooth nicht verbunden",
+    ble_not_connected_msg: "Bitte verbinden Sie zuerst Bluetooth (Karavan_BLE) oben rechts.",
+    alarm_enter_pin: "Bitte Alarm-PIN eingeben!",
+    zb_saved_title: "Zigbee gespeichert",
+    zb_saved_msg: "Als {name} ({role}) gespeichert.",
+    zb_delete_confirm: "\"{name}\" aus der Zigbee-Liste entfernen?",
+    zb_pair_closed: "Kopplungsfenster geschlossen.",
+    zb_pair_open_title: "Zigbee-Kopplung offen",
+    zb_pair_opened: "Halten Sie die Kopplungstaste des neuen Geräts innerhalb von 60 Sek. 5 Sek. lang gedrückt.",
+    zb_show_title: "In Beleuchtung anzeigen",
     on: "Ein",
     off: "Aus",
     timer: "Timer",
@@ -2659,6 +2728,29 @@ var I18N = {
     about_version_lbl: "Versión / Caché",
     about_date_lbl: "Fecha",
     about_refresh_btn: "Buscar actualizaciones / Limpiar caché",
+    ble_connecting: "Conectando...",
+    ble_disconnected_short: "Desconectado",
+    ble_searching: "Buscando...",
+    ble_pin_verified: "🔒 PIN verificado",
+    ble_pin_pending: "⚠️ PIN pendiente",
+    ble_pin_6digit: "PIN de 6 dígitos",
+    ble_live_stream: "En vivo (1 Hz)",
+    ble_ready: "Listo",
+    ble_no_web_bt: "Su navegador no admite Web Bluetooth. Use Android Chrome o Edge.",
+    ble_pin_wrong: "¡PIN de Bluetooth incorrecto!",
+    ble_pin_curr_wrong: "¡PIN actual incorrecto o nuevo PIN inválido!",
+    ble_pin_desc: "Ingrese su PIN actual y su nuevo PIN de 6 dígitos.",
+    ble_pin_enter_curr: "Por favor, ingrese su PIN actual.",
+    ble_not_connected_title: "Bluetooth no conectado",
+    ble_not_connected_msg: "Conéctese primero a Bluetooth (Karavan_BLE) arriba a la derecha.",
+    alarm_enter_pin: "¡Por favor ingrese el PIN de la alarma!",
+    zb_saved_title: "Zigbee guardado",
+    zb_saved_msg: "Guardado como {name} ({role}).",
+    zb_delete_confirm: "¿Eliminar \"{name}\" de la lista Zigbee?",
+    zb_pair_closed: "Ventana de emparejamiento cerrada.",
+    zb_pair_open_title: "Emparejamiento Zigbee abierto",
+    zb_pair_opened: "Mantenga pulsado el botón de emparejamiento del nuevo dispositivo 5 s durante 60 s.",
+    zb_show_title: "Mostrar en Iluminación",
     on: "Encendido",
     off: "Apagado",
     timer: "Temporizador",
@@ -2879,6 +2971,29 @@ var I18N = {
     about_version_lbl: "Versione / Cache",
     about_date_lbl: "Data",
     about_refresh_btn: "Verifica aggiornamenti / Svuota cache",
+    ble_connecting: "Connessione...",
+    ble_disconnected_short: "Disconnesso",
+    ble_searching: "Ricerca...",
+    ble_pin_verified: "🔒 PIN verificato",
+    ble_pin_pending: "⚠️ PIN in attesa",
+    ble_pin_6digit: "PIN a 6 cifre",
+    ble_live_stream: "Flusso live (1 Hz)",
+    ble_ready: "Pronto",
+    ble_no_web_bt: "Il browser non supporta Web Bluetooth. Usa Android Chrome o Edge.",
+    ble_pin_wrong: "PIN Bluetooth errato!",
+    ble_pin_curr_wrong: "PIN attuale errato o nuovo PIN non valido!",
+    ble_pin_desc: "Inserisci il tuo PIN attuale e il nuovo PIN a 6 cifre.",
+    ble_pin_enter_curr: "Inserisci il PIN attuale.",
+    ble_not_connected_title: "Bluetooth non connesso",
+    ble_not_connected_msg: "Collegati prima al Bluetooth (Karavan_BLE) in alto a destra.",
+    alarm_enter_pin: "Inserisci il PIN dell'allarme!",
+    zb_saved_title: "Zigbee salvato",
+    zb_saved_msg: "Salvato come {name} ({role}).",
+    zb_delete_confirm: "Rimuovere \"{name}\" dalla lista Zigbee?",
+    zb_pair_closed: "Finestra di abbinamento chiusa.",
+    zb_pair_open_title: "Abbinamento Zigbee aperto",
+    zb_pair_opened: "Tieni premuto il tasto di abbinamento del nuovo dispositivo per 5 s entro 60 s.",
+    zb_show_title: "Mostra in Illuminazione",
     on: "Acceso",
     off: "Spento",
     timer: "Timer",
@@ -3132,6 +3247,8 @@ function applyLanguage(lang) {
   var pumpState = (lastStatusData && lastStatusData.r && lastStatusData.r[0] == 1);
   updatePumpUI(pumpState);
   if (typeof renderZbDeviceList === 'function') renderZbDeviceList();
+  if (typeof renderZbDynamicCards === 'function') renderZbDynamicCards();
+  if (typeof updateBleModalUI === 'function') updateBleModalUI();
   if (lastStatusData) paintStatus(lastStatusData);
 }
 
@@ -3278,9 +3395,9 @@ function updateBleModalUI() {
     core.className = 'radar-core connected';
     ring1.className = 'radar-ring pulse';
     ring2.className = 'radar-ring pulse';
-    secSt.innerText = isBleAuthenticated ? "🔒 PIN Doğrulandı" : "⚠️ PIN Bekleniyor";
+    secSt.innerText = isBleAuthenticated ? (dict.ble_pin_verified || "🔒 PIN Doğrulandı") : (dict.ble_pin_pending || "⚠️ PIN Bekleniyor");
     secSt.style.color = isBleAuthenticated ? "#22c55e" : "#f59e0b";
-    telemSt.innerText = "Canlı Akış (1 Hz)";
+    telemSt.innerText = dict.ble_live_stream || "Canlı Akış (1 Hz)";
     telemSt.style.color = "#22c55e";
 
     actions.innerHTML = '<div style="display:flex; flex-direction:column; gap:10px;">' +
@@ -3294,9 +3411,9 @@ function updateBleModalUI() {
     core.className = 'radar-core';
     ring1.className = 'radar-ring';
     ring2.className = 'radar-ring';
-    secSt.innerText = "6 Haneli PIN";
+    secSt.innerText = dict.ble_pin_6digit || "6 Haneli PIN";
     secSt.style.color = "var(--text-primary)";
-    telemSt.innerText = "Hazır";
+    telemSt.innerText = dict.ble_ready || "Hazır";
     telemSt.style.color = "var(--text-primary)";
 
     actions.innerHTML = '<button type="button" id="btnBleModalConnect" onclick="startBleFromModal()" class="womo-btn-action active-orange" style="background:var(--accent-orange);">' +
@@ -3315,7 +3432,7 @@ async function startBleFromModal() {
   var ring2 = document.getElementById('radarRing2');
 
   if (badge) badge.className = 'ble-stat-badge scanning';
-  if (stText) stText.innerText = "Aranıyor...";
+  if (stText) stText.innerText = (I18N[currentLang] && I18N[currentLang].ble_searching) || "Aranıyor...";
   if (core) core.className = 'radar-core scanning';
   if (ring1) ring1.className = 'radar-ring pulse';
   if (ring2) ring2.className = 'radar-ring pulse';
@@ -3344,7 +3461,7 @@ var isAutoConnecting = false;
 async function connectBleDevice(dev) {
   if (!dev || !dev.gatt) return false;
   try {
-    updateBleUI(false, "Bağlanıyor...");
+    updateBleUI(false, (I18N[currentLang] && I18N[currentLang].ble_connecting) || "Bağlanıyor...");
     bleDevice = dev;
     bleDevice.removeEventListener('gattserverdisconnected', onBleDisconnected);
     bleDevice.addEventListener('gattserverdisconnected', onBleDisconnected);
@@ -3402,11 +3519,11 @@ async function autoConnectIfPaired() {
 
 async function connectBle(forcePrompt) {
   if (!navigator.bluetooth) {
-    showA(I18N[currentLang].msg_err, "Tarayıcınız Web Bluetooth desteklemiyor. Lütfen Android Chrome veya Edge kullanın.", false);
+    showA(I18N[currentLang].msg_err, I18N[currentLang].ble_no_web_bt || "Tarayıcınız Web Bluetooth desteklemiyor. Lütfen Android Chrome veya Edge kullanın.", false);
     return;
   }
   try {
-    updateBleUI(false, "Bağlanıyor...");
+    updateBleUI(false, (I18N[currentLang] && I18N[currentLang].ble_connecting) || "Bağlanıyor...");
     
     // Eğer daha önce eşleşilmişse ve kullanıcı zorla yeni arama istememişse doğrudan getDevices() ile bağlan
     if (!forcePrompt && navigator.bluetooth.getDevices) {
@@ -3473,7 +3590,7 @@ async function onBleDisconnected() {
   txCharacteristic = null;
   bleWriteQueue = [];
   isBleWriting = false;
-  updateBleUI(false, "Koptu");
+  updateBleUI(false, (I18N[currentLang] && I18N[currentLang].ble_disconnected_short) || "Koptu");
 
   if (bleDevice && !isAutoReconnecting) {
     isAutoReconnecting = true;
@@ -3481,7 +3598,7 @@ async function onBleDisconnected() {
       if (isBleConnected) break;
       await new Promise(function(r){ setTimeout(r, 1500); });
       try {
-        updateBleUI(false, "Bağlanıyor...");
+        updateBleUI(false, (I18N[currentLang] && I18N[currentLang].ble_connecting) || "Bağlanıyor...");
         bleServer = await bleDevice.gatt.connect();
         var service = await bleServer.getPrimaryService(UART_SERVICE_UUID);
         rxCharacteristic = await service.getCharacteristic(UART_RX_UUID);
@@ -3581,7 +3698,7 @@ function parseBleMessage(msg) {
     } else if (data.type === 'auth_fail' || (data.type === 'auth' && data.status !== 'ok')) {
       isBleAuthenticated = false;
       updateBleUI(true);
-      showA(dict.msg_err, "Bluetooth PIN şifresi hatalı!", false);
+      showA(dict.msg_err, dict.ble_pin_wrong || "Bluetooth PIN şifresi hatalı!", false);
       setTimeout(function() {
         var p = prompt("Bluetooth PIN kodunuzu girin:", "123456");
         if (p) {
@@ -3604,7 +3721,7 @@ function parseBleMessage(msg) {
       showA(dict.msg_success, dict.ble_pin_success || "Bluetooth PIN başarıyla güncellendi!", true);
       updateBleModalUI();
     } else if (data.type === 'pin_err' || (data.type === 'pin_result' && data.status !== 'ok')) {
-      showA(dict.msg_err, "Mevcut PIN hatalı veya yeni PIN geçersiz!", false);
+      showA(dict.msg_err, dict.ble_pin_curr_wrong || "Mevcut PIN hatalı veya yeni PIN geçersiz!", false);
     } else if (data.type === 'cfg') {
       if (data.rNm && Array.isArray(data.rNm)) {
         data.rNm = data.rNm.map(safeDecodeName);
@@ -3665,7 +3782,7 @@ function openBlePinModal(isFirstTime) {
   } else {
     if (oldRow) oldRow.style.display = 'block';
     if (title) title.innerText = dict.ble_chg_btn;
-    if (desc) desc.innerText = "Lütfen mevcut PIN kodunuzu ve yeni 6 haneli şifrenizi girin.";
+    if (desc) desc.innerText = dict.ble_pin_desc || "Lütfen mevcut PIN kodunuzu ve yeni 6 haneli şifrenizi girin.";
   }
   document.getElementById('ble-pin-modal').style.display = 'flex';
 }
@@ -3677,7 +3794,7 @@ function submitBlePinChange() {
   var newPin2 = document.getElementById('modalNewPin2').value.trim();
 
   if (!isPinModalFirstTime && (!oldPin || oldPin.length < 4)) {
-    showA(dict.msg_err, "Lütfen mevcut şifrenizi girin.", false);
+    showA(dict.msg_err, dict.ble_pin_enter_curr || "Lütfen mevcut şifrenizi girin.", false);
     return;
   }
   if (!newPin || newPin.length < 4) {
@@ -4179,8 +4296,9 @@ function zbSaveDeviceEdit(idx, shortHex, roleSelId, nameInpId, closeNewCard) {
   });
   renderZbDeviceList();
   renderZbDynamicCards();
+  var dict = I18N[currentLang] || I18N.tr;
   var meta = zbGetRoleMeta(roleId);
-  showA('Zigbee Kaydedildi', (newName || meta.title) + ' (' + meta.title + ') olarak kaydedildi.', true);
+  showA(dict.zb_saved_title || 'Zigbee Kaydedildi', (dict.zb_saved_msg || '{name} ({role}) olarak kaydedildi.').replace('{name}', (newName || meta.title)).replace('{role}', meta.title), true);
 }
 
 function zbToggleShow(idx, shortHex, checked) {
@@ -4201,7 +4319,8 @@ function zbToggleInlineEdit(idx) {
 
 function zbDeleteDevice(idx, name) {
   if (!zbEnsureBle()) return;
-  if (!confirm('"' + name + '" cihazını Zigbee listesinden silmek istiyor musunuz?')) return;
+  var dict = I18N[currentLang] || I18N.tr;
+  if (!confirm((dict.zb_delete_confirm || '"{name}" cihazını Zigbee listesinden silmek istiyor musunuz?').replace('{name}', name))) return;
   sendBleCommand('zb:del:' + idx);
 }
 
@@ -4273,7 +4392,7 @@ function renderZbDeviceList() {
     var batTxt = (d.b !== undefined && d.b <= 100) ? (' • 🔋%' + d.b) : '';
     var safeDisp = dispName.replace(/'/g, "\\'").replace(/"/g, '&quot;');
     var showChk = (d.r === 5 || d.r === 6)
-      ? '<label style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted);cursor:pointer;background:rgba(255,255,255,0.05);padding:4px 7px;border-radius:7px;" title="Aydınlatmada Göster"><input type="checkbox" ' + (d.sh ? 'checked ' : '') + 'onchange="zbToggleShow(' + d.i + ',\'' + d.s + '\',this.checked)"><span>' + (dict.zb_show_lbl || 'Göster') + '</span></label>'
+      ? '<label style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted);cursor:pointer;background:rgba(255,255,255,0.05);padding:4px 7px;border-radius:7px;" title="' + (dict.zb_show_title || 'Aydınlatmada Göster') + '"><input type="checkbox" ' + (d.sh ? 'checked ' : '') + 'onchange="zbToggleShow(' + d.i + ',\'' + d.s + '\',this.checked)"><span>' + (dict.zb_show_lbl || 'Göster') + '</span></label>'
       : '';
     html +=
       '<div class="zb-dev-row" style="flex-direction:column;align-items:stretch;gap:8px;">' +
@@ -4642,28 +4761,30 @@ function zbSaveScenario() {
 }
 function zbEnsureBle() {
   if (!isBleConnected || !rxCharacteristic) {
-    showA('Bluetooth Bağlı Değil', 'Lütfen önce sağ üstten Bluetooth (Karavan_BLE) bağlantısını kurun.', false);
+    var dict = I18N[currentLang] || I18N.tr;
+    showA(dict.ble_not_connected_title || 'Bluetooth Bağlı Değil', dict.ble_not_connected_msg || 'Lütfen önce sağ üstten Bluetooth (Karavan_BLE) bağlantısını kurun.', false);
     return false;
   }
   return true;
 }
 function zbPair() {
   if (!zbEnsureBle()) return;
+  var dict = I18N[currentLang] || I18N.tr;
   var badge = document.getElementById('zb_badge');
   var pairBtn = document.getElementById('zb_pair_btn');
   if (zbState.pj) {
     zbState.pj = 0;
     zbExpectNewDevice = false;
     sendBleCommand('zb:close');
-    if (pairBtn) { pairBtn.className = 'womo-btn-action'; pairBtn.innerText = '+ Ürün Ekle (60s)'; }
-    showA('Zigbee', 'Eşleştirme penceresi kapatıldı.', true);
+    if (pairBtn) { pairBtn.className = 'womo-btn-action'; pairBtn.innerText = dict.zb_pair || '+ Ürün Ekle (60s)'; }
+    showA('Zigbee', dict.zb_pair_closed || 'Eşleştirme penceresi kapatıldı.', true);
   } else {
     zbState.pj = 1;
     zbExpectNewDevice = true;
     sendBleCommand('zb:pair:60');
-    if (badge) { badge.className = 'truma-badge wait'; badge.innerText = 'Eşleşme Açık (60s)'; }
-    if (pairBtn) { pairBtn.className = 'womo-btn-action active-orange'; pairBtn.innerText = 'Durdur (60s)'; }
-    showA('Zigbee Eşleştirme Açık', '60 saniye boyunca yeni cihazın eşleştirme tuşuna 5 sn basılı tutun.', true);
+    if (badge) { badge.className = 'truma-badge wait'; badge.innerText = (dict.zb_pair_open || 'Eşleşme Açık') + ' (60s)'; }
+    if (pairBtn) { pairBtn.className = 'womo-btn-action active-orange'; pairBtn.innerText = (dict.zb_pair_stop || 'Durdur') + ' (60s)'; }
+    showA(dict.zb_pair_open_title || 'Zigbee Eşleştirme Açık', dict.zb_pair_opened || '60 saniye boyunca yeni cihazın eşleştirme tuşuna 5 sn basılı tutun.', true);
   }
 }
 function zbEnsureSystemOn() {
@@ -5225,7 +5346,7 @@ function sifreGonder() {
   var p = document.getElementById('alarmInputPass').value.trim();
   if (!p) {
     var dict = I18N[currentLang] || I18N.tr;
-    showA(dict.msg_err || 'Hata', 'Lütfen alarm şifresini girin!', false);
+    showA(dict.msg_err || 'Hata', dict.alarm_enter_pin || 'Lütfen alarm şifresini girin!', false);
     return;
   }
   var gasVisible = (document.getElementById('gas-modal').style.display === 'flex');
@@ -5645,8 +5766,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.20';
-const PWA_CACHE_TAG = 'zigbee-v20';
+const PWA_APP_VERSION = 'v1.21';
+const PWA_CACHE_TAG = 'zigbee-v21';
 const PWA_BUILD_DATE = '2026-12-14';
 (function initAboutInfo() {
   var b = document.getElementById('pwa_version_badge');
