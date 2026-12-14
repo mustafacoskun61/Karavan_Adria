@@ -79,7 +79,7 @@
       user-select: none;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -457,33 +457,46 @@
     .ble-info-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
     .ble-info-row:last-child { border-bottom: none; }
 
-    /* Truma Combi 4E Kontrol Kartı */
-    .truma-section { background: var(--bg-control); border: 1px solid var(--border-card); border-radius: var(--radius-control); padding: 12px; margin-bottom: 10px; }
+    /* Truma Combi 4E Kontrol Kartı (Fitted & İkonlu) */
+    .truma-card-fit { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+    .truma-card-fit .womo-card-header { margin-bottom: 0; }
+    .truma-card-fit .womo-card-title { font-size: 16px; }
+    .truma-card-fit .climate-bar-grid { padding: 10px 8px; margin-bottom: 0 !important; }
+    .truma-card-fit .climate-val { font-size: 22px; margin-top: 2px; }
+    .truma-card-fit .climate-item .param-label { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; }
+    .truma-sections-grid { display: flex; flex-direction: column; gap: 8px; }
+    .truma-section { background: var(--bg-control); border: 1px solid var(--border-card); border-radius: var(--radius-control); padding: 10px 12px; margin-bottom: 0; }
     .truma-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .truma-pill-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .truma-pill-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
     .truma-pill-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .truma-pill-btn {
       background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-card);
-      border-radius: 12px; padding: 9px 6px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+      border-radius: 12px; padding: 8px 4px; min-height: 52px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; line-height: 1.15;
     }
+    .truma-pill-btn svg { width: 21px; height: 21px; flex-shrink: 0; opacity: 0.88; transition: transform 0.2s ease, opacity 0.2s ease; }
     .truma-pill-btn:active { transform: scale(0.96); }
     .truma-pill-btn.active-purple { background: var(--accent-gradient) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px var(--accent-primary-glow); }
     .truma-pill-btn.active-blue { background: var(--accent-blue) !important; border-color: var(--accent-blue) !important; color: #FFFFFF !important; box-shadow: 0 4px 14px var(--accent-blue-glow); }
     .truma-pill-btn.active-amber { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+    .truma-pill-btn.active-purple *, .truma-pill-btn.active-blue *, .truma-pill-btn.active-amber *,
+    body.light-mode .truma-pill-btn.active-purple *, body.light-mode .truma-pill-btn.active-blue *, body.light-mode .truma-pill-btn.active-amber * {
+      color: #FFFFFF !important; opacity: 1 !important;
+    }
     .truma-step-btn {
-      width: 34px; height: 34px; border-radius: 10px; background: var(--bg-card); color: var(--text-primary);
-      border: 1px solid var(--border-card); font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 11px; background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid var(--border-card); font-size: 20px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .truma-step-btn:active { transform: scale(0.94); }
-    .truma-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .truma-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
     .truma-badge.ok { background: rgba(16, 185, 129, 0.14); color: var(--accent-green); }
     .truma-badge.wait { background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); }
     .truma-badge.err { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
     .truma-err-banner {
       display: none; align-items: center; justify-content: space-between; gap: 8px;
       background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: var(--accent-red);
-      border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+      border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 0;
     }
     body.light-mode .truma-section {
       background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
@@ -493,6 +506,12 @@
     body.light-mode .truma-step-btn {
       background: #FFFFFF !important; border: 1px solid rgba(226, 232, 240, 0.85) !important; color: var(--text-primary) !important;
     }
+    /* Zigbee Akıllı Cihaz Kartı */
+    .zb-sensor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .zb-sensor-box { background: var(--bg-control); border: 1px solid var(--border-card); border-radius: 12px; padding: 9px 10px; text-align: center; }
+    .zb-color-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+    .zb-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); cursor: pointer; transition: transform 0.15s; }
+    .zb-swatch:active { transform: scale(0.9); }
 
     /* 220V Şebeke Üst Bar Rozeti */
     .ac220-pill {
@@ -697,8 +716,11 @@
         padding: 0 14px 14px 14px !important;
         align-items: start !important;
       }
-      #card-relays, #card-dimmers {
+      #card-relays, #card-dimmers, #card-zigbee {
         margin: 0 !important;
+      }
+      #card-zigbee {
+        grid-column: 1 / -1 !important;
       }
       .relay-grid {
         grid-template-columns: repeat(2, 1fr) !important;
@@ -727,7 +749,7 @@
         height: 120px;
       }
 
-      /* TAB 4: İKLİM & GÜVENLİK (Sol: Ortam + Alarm | Sağ: Truma Combi 4E) */
+      /* TAB 4: İKLİM (Sol: Ortam | Sağ: Truma Combi 4E) */
       #tab-climate.active {
         display: grid !important;
         grid-template-columns: 0.92fr 1.08fr !important;
@@ -740,14 +762,13 @@
         grid-row: 1 !important;
         margin: 0 !important;
       }
-      #card-alarm-security {
-        grid-column: 1 !important;
-        grid-row: 2 !important;
+      #tab-home #card-alarm-security {
+        grid-column: 1 / -1 !important;
         margin: 0 !important;
       }
       #card-truma-combi {
         grid-column: 2 !important;
-        grid-row: 1 / span 2 !important;
+        grid-row: 1 !important;
         margin: 0 !important;
       }
 
@@ -762,6 +783,171 @@
       #card-settings-ble, #card-settings-sys {
         margin: 0 !important;
       }
+    }
+
+    /* Zigbee 3.0 Profesyonel Ürün Ekleme & Cihaz Listesi */
+    @keyframes zbPulse {
+      0%   { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .zb-radar-box {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(59,130,246,0.08));
+      border: 1px solid rgba(245,158,11,0.38);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .zb-radar-icon {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .zb-radar-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px solid #f59e0b;
+      animation: zbPulse 1.5s ease-out infinite;
+    }
+    .zb-new-card {
+      display: none;
+      background: linear-gradient(135deg, rgba(34,197,94,0.16), rgba(16,185,129,0.06));
+      border: 1px solid rgba(34,197,94,0.45);
+      border-radius: 14px;
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .zb-dev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .zb-dev-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-track);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .zb-dev-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .zb-dev-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      color: var(--text-muted);
+    }
+    .zb-icon-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-main);
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .zb-icon-btn:hover { background: rgba(255,255,255,0.14); }
+    .zb-wheel-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 8px auto 4px auto;
+      touch-action: none;
+      user-select: none;
+      cursor: crosshair;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zb-wheel-ring {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    }
+    .zb-wheel-hole {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--bg-card, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .zb-wheel-center {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #00ff6e;
+      box-shadow: 0 0 22px rgba(0,255,110,0.7);
+      transition: background 0.08s linear, box-shadow 0.08s linear;
+      cursor: pointer;
+    }
+    .zb-wheel-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #00ff6e;
+      border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(0,255,110,0.9);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .zb-rgb-badges {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .zb-rgb-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-track);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .zb-rgb-tag {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
     }
   </style>
 </head>
@@ -947,6 +1133,55 @@
         <span style="font-size:15px; font-weight:700; color:var(--text-primary);" id="solarYield">0.00 kWh</span>
       </div>
     </div>
+
+    <!-- Güvenlik & Alarm Sistemi -->
+    <div class="womo-card" id="card-alarm-security">
+      <div class="womo-card-header">
+        <div class="womo-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="security">Güvenlik & Alarm</span>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-control); border-radius:14px; padding:14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:15px; font-weight:700; color:var(--text-primary);" id="alarmStatusText" data-i18n="alarm_state_off_title">Alarm Kapalı</div>
+          <div class="param-label" style="margin-top:3px;" id="alarmSubText" data-i18n="alarm_state_off_sub">Sistem devrede değil</div>
+          <div id="alarmTimeBadge" style="display:none; font-size:11px; font-weight:700; color:#EF4444; margin-top:4px;"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="kurAlarm()" id="btnAlarmKur" class="womo-btn-action active-orange" style="padding:10px 16px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer;" data-i18n="arm_alarm">Alarmı Kur</button>
+          <button type="button" onclick="kapatAlarmModalAc()" id="btnAlarmKapat" style="display:none; background:#ef4444; color:#fff; border:none; padding:10px 16px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer;" data-i18n="disarm_alarm">Alarmı Kapat</button>
+        </div>
+      </div>
+
+      <!-- Sensör Göstergeleri (Ayarlardan Tanımlananlar Görünür) -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(105px, 1fr)); gap:8px;">
+        <div id="box_ind_door" style="background:var(--bg-control); padding:10px; border-radius:12px; display:flex; flex-direction:column; gap:3px;">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="width:9px; height:9px; border-radius:50%; background:#22c55e; flex-shrink:0;" id="ind_h"></span>
+            <span style="font-size:11px; font-weight:600;" data-i18n="door_window">Kapı/Pencere</span>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:var(--accent-green); padding-left:16px;" id="ind_h_txt">--</div>
+          <div style="font-size:10px; color:var(--text-muted); padding-left:16px;" id="ind_h_bat"></div>
+        </div>
+        <div id="box_ind_pir" style="background:var(--bg-control); padding:10px; border-radius:12px; display:flex; flex-direction:column; gap:3px;">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="width:9px; height:9px; border-radius:50%; background:#22c55e; flex-shrink:0;" id="ind_pir"></span>
+            <span style="font-size:11px; font-weight:600;" data-i18n="pir_sensor">Hareket (PIR)</span>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:var(--accent-green); padding-left:16px;" id="ind_pir_txt">--</div>
+          <div style="font-size:10px; color:var(--text-muted); padding-left:16px;" id="ind_pir_bat"></div>
+        </div>
+        <div id="box_ind_gas" style="background:var(--bg-control); padding:10px; border-radius:12px; display:flex; flex-direction:column; gap:3px;">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="width:9px; height:9px; border-radius:50%; background:#22c55e; flex-shrink:0;" id="ind_g"></span>
+            <span style="font-size:11px; font-weight:600;" data-i18n="gas_sensor">Gaz Sensörü</span>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:var(--accent-green); padding-left:16px;" id="ind_g_txt">Normal</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ========================================== -->
@@ -969,7 +1204,7 @@
     </div>
 
     <!-- Dimmer Aydınlatma (WomoNet Sliders) -->
-    <div class="womo-card" id="card-dimmers">
+    <div class="womo-card" id="card-dimmers" style="display:none;">
       <div class="womo-card-header">
         <div class="womo-card-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -980,6 +1215,10 @@
         <!-- Dinamik p0 - p3 yüklenecek -->
       </div>
     </div>
+
+    <!-- Zigbee Aydınlatma Cihazları (Yalnızca Ayarlardan Tanımlananlar Görünür) -->
+    <!-- Zigbee Aydınlatma Cihazları (Ayarlar'dan Seçilen Tüm Modüller Dinamik Gösterilir) -->
+    <div id="zb_dynamic_cards" style="display:flex;flex-direction:column;gap:12px;"></div>
   </div>
 
   <!-- ========================================== -->
@@ -1063,45 +1302,11 @@
       </div>
     </div>
 
-    <!-- Güvenlik & Alarm Sistemi -->
-    <div class="womo-card" id="card-alarm-security">
+    <!-- Truma Combi 4E Kontrol Kartı (Fitted & İkonlu) -->
+    <div class="womo-card truma-card-fit" id="card-truma-combi">
       <div class="womo-card-header">
         <div class="womo-card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span data-i18n="security">Güvenlik & Alarm</span>
-        </div>
-      </div>
-
-      <div style="background:var(--bg-control); border-radius:14px; padding:14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:15px; font-weight:700; color:var(--text-primary);" id="alarmStatusText" data-i18n="alarm_state_off_title">Alarm Kapalı</div>
-          <div class="param-label" style="margin-top:3px;" id="alarmSubText" data-i18n="alarm_state_off_sub">Sistem devrede değil</div>
-          <div id="alarmTimeBadge" style="display:none; font-size:11px; font-weight:700; color:#EF4444; margin-top:4px;"></div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" onclick="kurAlarm()" id="btnAlarmKur" class="womo-btn-action active-orange" style="padding:10px 16px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer;" data-i18n="arm_alarm">Alarmı Kur</button>
-          <button type="button" onclick="kapatAlarmModalAc()" id="btnAlarmKapat" style="display:none; background:#ef4444; color:#fff; border:none; padding:10px 16px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer;" data-i18n="disarm_alarm">Alarmı Kapat</button>
-        </div>
-      </div>
-
-      <!-- Sensör Göstergeleri -->
-      <div style="display:flex; gap:10px;">
-        <div style="flex:1; background:var(--bg-control); padding:10px; border-radius:12px; display:flex; align-items:center; gap:8px;">
-          <span style="width:10px; height:10px; border-radius:50%; background:#22c55e;" id="ind_h"></span>
-          <span style="font-size:12px; font-weight:600;" data-i18n="door_window">Kapı/Pencere</span>
-        </div>
-        <div style="flex:1; background:var(--bg-control); padding:10px; border-radius:12px; display:flex; align-items:center; gap:8px;">
-          <span style="width:10px; height:10px; border-radius:50%; background:#22c55e;" id="ind_g"></span>
-          <span style="font-size:12px; font-weight:600;" data-i18n="gas_sensor">Gaz Sensörü</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Truma Combi 4E Kontrol Kartı -->
-    <div class="womo-card" id="card-truma-combi">
-      <div class="womo-card-header">
-        <div class="womo-card-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.2"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 2.5 1.5 4 4.2 4 7a8 8 0 1 1-16 0c0-4.5 3.5-8.2 8-11z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2.2"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 2.5 1.5 4 4.2 4 7a8 8 0 1 1-16 0c0-4.5 3.5-8.2 8-11z"/></svg>
           <span data-i18n="truma_title">Truma Combi 4E</span>
         </div>
         <span id="truma_cp_badge" class="truma-badge wait">
@@ -1111,18 +1316,27 @@
       </div>
 
       <!-- Canlı Sensör Telemetri Barı -->
-      <div class="climate-bar-grid" style="margin-bottom:10px;">
+      <div class="climate-bar-grid" style="margin-bottom:0;">
         <div class="climate-item">
-          <span class="param-label" data-i18n="truma_room_lbl">ODA</span>
+          <span class="param-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+            <span data-i18n="truma_room_lbl">ODA</span>
+          </span>
           <div class="climate-val"><span id="truma_rt">--</span><span class="stat-unit">°C</span></div>
         </div>
         <div class="climate-item" style="border-left:1px solid rgba(255,255,255,0.06); border-right:1px solid rgba(255,255,255,0.06);">
-          <span class="param-label" data-i18n="truma_water_lbl">BOYLER</span>
+          <span class="param-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span data-i18n="truma_water_lbl">BOYLER</span>
+          </span>
           <div class="climate-val" style="color:var(--accent-blue);"><span id="truma_wt">--</span><span class="stat-unit">°C</span></div>
         </div>
         <div class="climate-item">
-          <span class="param-label" data-i18n="truma_state_lbl">DURUM</span>
-          <div id="truma_op_lbl" style="font-size:13px;font-weight:800;margin-top:6px;color:var(--text-muted);" data-i18n="off">Kapalı</div>
+          <span class="param-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span data-i18n="truma_state_lbl">DURUM</span>
+          </span>
+          <div id="truma_op_lbl" style="font-size:15px;font-weight:800;margin-top:4px;color:var(--text-muted);" data-i18n="off">Kapalı</div>
         </div>
       </div>
 
@@ -1132,62 +1346,106 @@
         <span>CP Plus</span>
       </div>
 
-      <!-- Ortam Isıtma -->
-      <div class="truma-section">
-        <div class="truma-section-head" style="margin-bottom:10px;">
-          <div>
-            <div class="param-label" data-i18n="truma_room_heat">ORTAM ISITMA</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" data-i18n="truma_room_sub">5°C – 30°C hedef sıcaklık</div>
+      <div class="truma-sections-grid">
+        <!-- Ortam Isıtma -->
+        <div class="truma-section">
+          <div class="truma-section-head">
+            <div>
+              <div class="param-label" data-i18n="truma_room_heat">ORTAM ISITMA</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" data-i18n="truma_room_sub">5°C – 30°C hedef sıcaklık</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="truma-step-btn" onclick="trumaStepTemp(-1)">−</button>
+              <div style="min-width:54px;text-align:center;font-size:24px;font-weight:800;"><span id="truma_target_temp">22</span><span class="stat-unit">°C</span></div>
+              <button type="button" class="truma-step-btn" onclick="trumaStepTemp(1)">+</button>
+            </div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <button type="button" class="truma-step-btn" onclick="trumaStepTemp(-1)">−</button>
-            <div style="min-width:48px;text-align:center;font-size:18px;font-weight:800;"><span id="truma_target_temp">22</span><span class="stat-unit">°C</span></div>
-            <button type="button" class="truma-step-btn" onclick="trumaStepTemp(1)">+</button>
+          <div class="truma-pill-grid-4">
+            <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="0" onclick="trumaSetFan(0)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              <span data-i18n="off">Kapalı</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="1" onclick="trumaSetFan(1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              <span>Eco</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="10" onclick="trumaSetFan(10)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z"/></svg>
+              <span>High</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="11" onclick="trumaSetFan(11)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 2.5 1.5 4 4.2 4 7a8 8 0 1 1-16 0c0-4.5 3.5-8.2 8-11z"/></svg>
+              <span>Boost</span>
+            </button>
           </div>
         </div>
-        <div class="truma-pill-grid-4">
-          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="0" onclick="trumaSetFan(0)" data-i18n="off">Kapalı</button>
-          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="1" onclick="trumaSetFan(1)">Eco</button>
-          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="10" onclick="trumaSetFan(10)">High</button>
-          <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="11" onclick="trumaSetFan(11)">Boost</button>
+
+        <!-- Boyler (Sıcak Su) -->
+        <div class="truma-section">
+          <div class="truma-section-head">
+            <span class="param-label" data-i18n="truma_boiler">BOYLER (SICAK SU)</span>
+            <span id="truma_water_hint" style="font-size:12px;font-weight:700;color:var(--accent-blue);">--</span>
+          </div>
+          <div class="truma-pill-grid-4">
+            <button type="button" class="truma-pill-btn truma-water-btn" data-water="0" onclick="trumaSetWater(0)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              <span data-i18n="off">Kapalı</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-water-btn" data-water="40" onclick="trumaSetWater(40)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span>Eco 40°</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-water-btn" data-water="60" onclick="trumaSetWater(60)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              <span>Hot 60°</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-water-btn" data-water="200" onclick="trumaSetWater(200)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 2.5 1.5 4 4.2 4 7a8 8 0 1 1-16 0c0-4.5 3.5-8.2 8-11z"/></svg>
+              <span>Boost</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Enerji Kaynağı (Combi 4E) -->
+        <div class="truma-section truma-section-energy">
+          <div class="truma-section-head">
+            <span class="param-label" data-i18n="truma_energy">ENERJİ KAYNAĞI (COMBİ 4E)</span>
+            <span id="truma_ac_hint" style="font-size:12px;font-weight:700;color:var(--text-muted);">--</span>
+          </div>
+          <div class="truma-pill-grid-3">
+            <button type="button" class="truma-pill-btn truma-en-btn" data-en="gas" onclick="trumaSetEnergy('gas')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6 2.5 1.5 4 4.2 4 7a8 8 0 1 1-16 0c0-4.5 3.5-8.2 8-11z"/></svg>
+              <span data-i18n="truma_gas">Gaz</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-en-btn" data-en="el1" onclick="trumaSetEnergy('el1')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>El. 900W</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-en-btn" data-en="el2" onclick="trumaSetEnergy('el2')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/><path d="M18 3l-2 4h3l-2 4"/></svg>
+              <span>El. 1800W</span>
+            </button>
+          </div>
+          <div class="truma-pill-grid-2">
+            <button type="button" class="truma-pill-btn truma-en-btn" data-en="mix1" onclick="trumaSetEnergy('mix1')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span data-i18n="truma_mix1">Karma 900W (Gaz+El)</span>
+            </button>
+            <button type="button" class="truma-pill-btn truma-en-btn" data-en="mix2" onclick="trumaSetEnergy('mix2')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/><circle cx="19" cy="18" r="2"/></svg>
+              <span data-i18n="truma_mix2">Karma 1800W (Gaz+El)</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Boyler (Sıcak Su) -->
-      <div class="truma-section">
-        <div class="truma-section-head">
-          <span class="param-label" data-i18n="truma_boiler">BOYLER (SICAK SU)</span>
-          <span id="truma_water_hint" style="font-size:11px;font-weight:700;color:var(--accent-blue);">--</span>
-        </div>
-        <div class="truma-pill-grid-4">
-          <button type="button" class="truma-pill-btn truma-water-btn" data-water="0" onclick="trumaSetWater(0)" data-i18n="off">Kapalı</button>
-          <button type="button" class="truma-pill-btn truma-water-btn" data-water="40" onclick="trumaSetWater(40)">Eco 40°</button>
-          <button type="button" class="truma-pill-btn truma-water-btn" data-water="60" onclick="trumaSetWater(60)">Hot 60°</button>
-          <button type="button" class="truma-pill-btn truma-water-btn" data-water="200" onclick="trumaSetWater(200)">Boost</button>
-        </div>
-      </div>
-
-      <!-- Enerji Kaynağı (Combi 4E) -->
-      <div class="truma-section">
-        <div class="truma-section-head">
-          <span class="param-label" data-i18n="truma_energy">ENERJİ KAYNAĞI (COMBİ 4E)</span>
-          <span id="truma_ac_hint" style="font-size:11px;font-weight:700;color:var(--text-muted);">--</span>
-        </div>
-        <div class="truma-pill-grid-3">
-          <button type="button" class="truma-pill-btn truma-en-btn" data-en="gas" onclick="trumaSetEnergy('gas')" data-i18n="truma_gas">Gaz</button>
-          <button type="button" class="truma-pill-btn truma-en-btn" data-en="el1" onclick="trumaSetEnergy('el1')">El. 900W</button>
-          <button type="button" class="truma-pill-btn truma-en-btn" data-en="el2" onclick="trumaSetEnergy('el2')">El. 1800W</button>
-        </div>
-        <div class="truma-pill-grid-2">
-          <button type="button" class="truma-pill-btn truma-en-btn" data-en="mix1" onclick="trumaSetEnergy('mix1')" data-i18n="truma_mix1">Karma 900W (Gaz+El)</button>
-          <button type="button" class="truma-pill-btn truma-en-btn" data-en="mix2" onclick="trumaSetEnergy('mix2')" data-i18n="truma_mix2">Karma 1800W (Gaz+El)</button>
-        </div>
-      </div>
-
-      <!-- Alt Aksiyon -->
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">
+      <!-- Alt Aksiyon (Kompakt & Navbar Üstü) -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;">
         <span id="truma_sync_note" style="font-size:11px;font-weight:600;color:var(--text-muted);"></span>
-        <button type="button" onclick="trumaTurnOff()" class="womo-btn-action" style="width:auto;min-width:140px;" data-i18n="truma_off_all">Tümünü Kapat</button>
+        <button type="button" onclick="trumaTurnOff()" class="womo-btn-action" style="width:auto;min-width:116px;padding:8px 14px;font-size:12px;border-radius:10px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          <span data-i18n="truma_off_all">Tümünü Kapat</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1316,6 +1574,81 @@
             </div>
           </div>
 
+          <!-- Sensör & Zigbee Tanımlama -->
+          <div style="background:var(--bg-control); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div>
+                <div class="param-label" data-i18n="zb_mgr_title">Zigbee 3.0 Ürün Ekleme &amp; Sensörler</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-top:2px;" data-i18n="zb_mgr_sub">Cihaz ekle, yeniden adlandır ve aktif sensörleri seç</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span id="zb_badge" class="truma-badge wait" data-i18n="zb_wait_h2">H2 Bekleniyor</span>
+                <button type="button" onclick="zbFetchDevices(false)" class="zb-icon-btn" title="Refresh">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </button>
+                <button type="button" id="zb_pair_btn" onclick="zbPair()" class="womo-btn-action" style="width:auto;padding:5px 10px;font-size:11px;border-radius:8px;margin:0;" data-i18n="zb_pair">+ Ürün Ekle (60s)</button>
+              </div>
+            </div>
+
+            <!-- Canlı Tarama / Eşleştirme Banner -->
+            <div id="zb_discovery_banner" class="zb-radar-box">
+              <div class="zb-radar-icon">
+                <div class="zb-radar-ring"></div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.5" fill="#f59e0b"/></svg>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:12px; font-weight:700; color:#fbbf24;"><span data-i18n="zb_searching">Yeni Zigbee Ürün Aranıyor...</span> (<span id="zb_pair_rem">60</span>s)</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-top:2px;" data-i18n="zb_search_hint">Eklemek istediğiniz cihazın eşleştirme tuşuna 5 saniye basılı tutun.</div>
+              </div>
+            </div>
+
+            <!-- Yeni Ürün Bulundu Kartı -->
+            <div id="zb_new_found_card" class="zb-new-card"></div>
+
+            <!-- Kayıtlı Zigbee Cihazlar Listesi -->
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <span class="param-label" data-i18n="zb_paired_list">Eşleştirilmiş Zigbee Cihazlar</span>
+                <span id="zb_dev_count_lbl" style="font-size:10px; color:var(--text-muted);">0</span>
+              </div>
+              <div id="zb_dev_list" class="zb-dev-list"></div>
+            </div>
+            <div>
+              <label class="param-label" style="display:block; margin-bottom:4px;" data-i18n="zb_sensor_temp">İç Sıcaklık / Nem Sensörü</label>
+              <select id="cfg_s_temp" style="width:100%; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.06); padding:9px; border-radius:10px; font-weight:600;">
+                <option value="zb">Zigbee (ZSN-03P)</option>
+                <option value="dht" data-i18n="opt_wired_dht">Kablolu (DHT22)</option>
+                <option value="both" data-i18n="opt_both">Her İkisi</option>
+                <option value="none" data-i18n="opt_none">Yok (Gizle)</option>
+              </select>
+            </div>
+            <div>
+              <label class="param-label" style="display:block; margin-bottom:4px;" data-i18n="zb_sensor_door">Kapı / Pencere Sensörü</label>
+              <select id="cfg_s_door" style="width:100%; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.06); padding:9px; border-radius:10px; font-weight:600;">
+                <option value="zb">Zigbee (ZKS-01P)</option>
+                <option value="none" data-i18n="opt_none">Yok (Gizle)</option>
+              </select>
+            </div>
+            <div>
+              <label class="param-label" style="display:block; margin-bottom:4px;" data-i18n="zb_sensor_pir">Hareket (PIR) Sensörü</label>
+              <select id="cfg_s_pir" style="width:100%; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.06); padding:9px; border-radius:10px; font-weight:600;">
+                <option value="both" data-i18n="opt_wired_zb_pir">Kablolu (DI5) + Zigbee</option>
+                <option value="wired" data-i18n="opt_wired_pir">Sadece Kablolu (DI5)</option>
+                <option value="zb" data-i18n="opt_zb_only">Sadece Zigbee</option>
+                <option value="none" data-i18n="opt_none">Yok (Gizle)</option>
+              </select>
+            </div>
+            <div>
+              <label class="param-label" style="display:block; margin-bottom:4px;" data-i18n="zb_sensor_gas">Gaz Sensörü</label>
+              <select id="cfg_s_gas" style="width:100%; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.06); padding:9px; border-radius:10px; font-weight:600;">
+                <option value="both" data-i18n="opt_wired_zb_gas">Kablolu (DI6) + Zigbee</option>
+                <option value="wired" data-i18n="opt_wired_gas">Sadece Kablolu (DI6)</option>
+                <option value="zb" data-i18n="opt_zb_only">Sadece Zigbee</option>
+                <option value="none" data-i18n="opt_none">Yok (Gizle)</option>
+              </select>
+            </div>
+          </div>
+
           <!-- Röle İsimlendirmeleri -->
           <div style="background:var(--bg-control); border-radius:14px; padding:12px;">
             <div class="param-label" style="margin-bottom:8px;" data-i18n="relay_settings">Röle İsimlendirmeleri</div>
@@ -1323,7 +1656,7 @@
           </div>
 
           <!-- Dimmer İsimlendirmeleri -->
-          <div style="background:var(--bg-control); border-radius:14px; padding:12px;">
+          <div style="display:none; background:var(--bg-control); border-radius:14px; padding:12px;">
             <div class="param-label" style="margin-bottom:8px;" data-i18n="pwm_settings">Dimmer İsimlendirmeleri</div>
             <div id="pwmConfigContainer"></div>
           </div>
@@ -1356,7 +1689,7 @@
     </div>
     <div class="womo-tab" onclick="switchWomoTab('tab-climate')" id="tabBtn-climate">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-      <span data-i18n="womo_tab_climate">İklim & Alarm</span>
+      <span data-i18n="womo_tab_climate">İklim</span>
     </div>
     <div class="womo-tab" onclick="switchWomoTab('tab-settings')" id="tabBtn-settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l-.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1461,6 +1794,61 @@
     </div>
     <button type="button" onclick="setTimer(0)" style="background:rgba(239,68,68,0.15); color:#ef4444; border:none; padding:12px; border-radius:12px; font-weight:700; width:100%; margin-bottom:10px; cursor:pointer;" data-i18n="cancel_timer">Süresiz (İptal)</button>
     <button type="button" onclick="document.getElementById('timer-modal').style.display='none'" class="womo-btn-action" style="background:var(--bg-track);" data-i18n="btn_close">Kapat</button>
+  </div>
+</div>
+
+<!-- ZİGBEE DÖNGÜ / SAAT SENARYO MODALI -->
+<div id="zb-scen-modal" class="modal-overlay">
+  <div class="modal-box" style="max-width:370px;">
+    <h3 style="margin:0 0 4px 0; color:var(--text-primary);" id="zbScenTitle">Zigbee Senaryo</h3>
+    <p style="margin:0 0 14px 0; font-size:11px; color:var(--text-muted);" data-i18n="zb_scen_sub">Tiklenen senaryolar otomatik çalışır</p>
+
+    <!-- 1. Döngü Senaryosu (Tikli) -->
+    <div style="background:var(--bg-control); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:10px; margin-bottom:10px;">
+      <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; cursor:pointer; margin-bottom:8px;">
+        <input type="checkbox" id="zb_cyc_en">
+        <span data-i18n="zb_cyc_title">Döngü (Açık Kal / Kapalı Kal)</span>
+      </label>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label style="flex:1; font-size:11px; font-weight:600; text-align:left;" data-i18n="zb_scen_on">Açık Kal</label>
+          <input type="number" id="zb_scen_on_val" value="10" min="1" max="720" style="width:70px; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:6px; border-radius:8px; text-align:center; font-weight:700;">
+          <select id="zb_scen_on_unit" style="background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:6px; border-radius:8px; font-size:11px;">
+            <option value="60" data-i18n="unit_min">Dk</option>
+            <option value="1" data-i18n="unit_sec">Sn</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label style="flex:1; font-size:11px; font-weight:600; text-align:left;" data-i18n="zb_scen_off">Kapalı Kal</label>
+          <input type="number" id="zb_scen_off_val" value="20" min="1" max="720" style="width:70px; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:6px; border-radius:8px; text-align:center; font-weight:700;">
+          <select id="zb_scen_off_unit" style="background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:6px; border-radius:8px; font-size:11px;">
+            <option value="60" data-i18n="unit_min">Dk</option>
+            <option value="1" data-i18n="unit_sec">Sn</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Saat Programı (Tikli) -->
+    <div style="background:var(--bg-control); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:10px; margin-bottom:14px;">
+      <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; cursor:pointer; margin-bottom:8px;">
+        <input type="checkbox" id="zb_sched_en">
+        <span data-i18n="zb_sched_title">Saat Programı (Açıl / Kapan)</span>
+      </label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label style="display:block; font-size:10px; color:var(--text-muted); margin-bottom:3px; text-align:left;" data-i18n="zb_sched_on">Açılma Saati</label>
+          <input type="time" id="zb_sched_on" value="19:00" style="width:100%; box-sizing:border-box; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:7px; border-radius:8px; font-size:12px; font-weight:700;">
+        </div>
+        <div>
+          <label style="display:block; font-size:10px; color:var(--text-muted); margin-bottom:3px; text-align:left;" data-i18n="zb_sched_off">Kapanma Saati</label>
+          <input type="time" id="zb_sched_off" value="23:30" style="width:100%; box-sizing:border-box; background:var(--bg-track); color:#fff; border:1px solid rgba(255,255,255,0.1); padding:7px; border-radius:8px; font-size:12px; font-weight:700;">
+        </div>
+      </div>
+    </div>
+
+    <button type="button" onclick="zbSaveScenario()" class="womo-btn-action active-orange" style="margin-bottom:8px;" data-i18n="btn_save_short">Kaydet</button>
+    <button type="button" onclick="document.getElementById('zb-scen-modal').style.display='none'" class="womo-btn-action" style="background:var(--bg-track);" data-i18n="btn_close">Kapat</button>
   </div>
 </div>
 
@@ -1636,13 +2024,52 @@ var I18N = {
     tank_normal: "Normal",
     tank_empty: "Boş",
     tank_drain: "Dolu (Boşaltın)",
+    pir_sensor: "Hareket (PIR)",
+    zb_mgr_title: "Zigbee 3.0 Ürün Ekleme & Sensörler",
+    zb_mgr_sub: "Cihaz ekle, yeniden adlandır ve aktif sensörleri seç",
+    zb_pair: "+ Ürün Ekle (60s)",
+    zb_stop: "Durdur",
+    zb_wait_h2: "H2 Bekleniyor",
+    zb_conn: "Bağlı",
+    zb_pair_open: "Eşleşme Açık",
+    zb_searching: "Yeni Zigbee Ürün Aranıyor...",
+    zb_search_hint: "Eklemek istediğiniz cihazın eşleştirme tuşuna 5 saniye basılı tutun.",
+    zb_paired_list: "Eşleştirilmiş Zigbee Cihazlar",
+    zb_dev_unit: "cihaz",
+    zb_empty_list: "Henüz eşleşmiş Zigbee cihazı yok. \"+ Ürün Ekle\" butonunu kullanın.",
+    zb_new_found: "Yeni Ürün Bulundu!",
+    zb_sensor_temp: "İç Sıcaklık / Nem Sensörü",
+    zb_sensor_door: "Kapı / Pencere Sensörü",
+    zb_sensor_pir: "Hareket (PIR) Sensörü",
+    zb_sensor_gas: "Gaz Sensörü",
+    opt_wired_dht: "Kablolu (DHT22)",
+    opt_both: "Her İkisi",
+    opt_none: "Yok (Gizle)",
+    opt_wired_zb_pir: "Kablolu (DI5) + Zigbee",
+    opt_wired_pir: "Sadece Kablolu (DI5)",
+    opt_zb_only: "Sadece Zigbee",
+    opt_wired_zb_gas: "Kablolu (DI6) + Zigbee",
+    opt_wired_gas: "Sadece Kablolu (DI6)",
+    zb_show_lbl: "Göster",
+    btn_save_short: "Kaydet",
+    btn_cancel_short: "İptal",
+    btn_toggle: "Aç / Kapat",
+    st_open: "AÇIK", st_closed: "Kapalı", st_motion: "HAREKET", st_clear: "Boş", st_gas: "GAZ!", st_normal: "Normal", st_active: "Aktif", st_on: "AÇIK", st_off: "KAPALI", bat_lbl: "Pil:",
+    role_1: "Sıcaklık & Nem Sensörü", role_2: "Kapı / Pencere Sensörü", role_3: "Hareket (PIR) Sensörü", role_4: "Gaz / Duman Sensörü", role_5: "Kuru Kontak Röle (ZKM02)", role_6: "Zigbee RGB LED (ZLK-03)", role_0: "Zigbee Cihaz",
+    zb_wrong_pin: "Alarm şifresi hatalı!", zb_enter_pin: "Lütfen alarm şifresini girin!",
+    msg_relay_must_be_on: "Süre veya senaryo kurmak için önce cihazı açın!",
+    zb_scen_btn: "Senaryo", zb_scen_sub: "Tiklenen senaryolar otomatik çalışır",
+    zb_cyc_title: "Döngü (Açık Kal / Kapalı Kal)", zb_sched_title: "Saat Programı (Açıl / Kapan)",
+    zb_sched_on: "Açılma Saati", zb_sched_off: "Kapanma Saati",
+    zb_scen_on: "Açık Kal", zb_scen_off: "Kapalı Kal", zb_scen_start: "Senaryoyu Başlat", zb_scen_stop: "Senaryoyu Durdur",
+    unit_min: "Dk", unit_sec: "Sn",
     msg_sys_off: "Sistem Kapalı",
     msg_sys_off_desc: "Sistem kapalıyken cihaz açılamaz.",
     solar_states: ["Kapalı", "", "Arıza", "Bulk", "Absorpsiyon", "Float"],
     womo_tab_light: "Aydınlatma",
     womo_tab_energy: "Enerji & Durum",
     womo_tab_water: "Su & Tank",
-    womo_tab_climate: "İklim & Alarm",
+    womo_tab_climate: "İklim",
     womo_tab_settings: "Ayarlar",
     alarm_detected_at: "Algılanma Saati:",
     alarm_state_muted_title: "Giriş Algılandı (Siren Susturuldu)",
@@ -1812,13 +2239,52 @@ var I18N = {
     tank_normal: "Normal",
     tank_empty: "Empty",
     tank_drain: "Full (Drain)",
+    pir_sensor: "Motion (PIR)",
+    zb_mgr_title: "Zigbee 3.0 Devices & Sensors",
+    zb_mgr_sub: "Add devices, rename & select active sensors",
+    zb_pair: "+ Add Device (60s)",
+    zb_stop: "Stop",
+    zb_wait_h2: "Waiting H2",
+    zb_conn: "Connected",
+    zb_pair_open: "Pairing Open",
+    zb_searching: "Searching for Zigbee devices...",
+    zb_search_hint: "Hold the pairing button on your device for 5 seconds.",
+    zb_paired_list: "Paired Zigbee Devices",
+    zb_dev_unit: "devices",
+    zb_empty_list: "No paired Zigbee devices yet. Use \"+ Add Device\".",
+    zb_new_found: "New Device Found!",
+    zb_sensor_temp: "Indoor Temp / Humidity Sensor",
+    zb_sensor_door: "Door / Window Sensor",
+    zb_sensor_pir: "Motion (PIR) Sensor",
+    zb_sensor_gas: "Gas Sensor",
+    opt_wired_dht: "Wired (DHT22)",
+    opt_both: "Both",
+    opt_none: "None (Hide)",
+    opt_wired_zb_pir: "Wired (DI5) + Zigbee",
+    opt_wired_pir: "Wired Only (DI5)",
+    opt_zb_only: "Zigbee Only",
+    opt_wired_zb_gas: "Wired (DI6) + Zigbee",
+    opt_wired_gas: "Wired Only (DI6)",
+    zb_show_lbl: "Show",
+    btn_save_short: "Save",
+    btn_cancel_short: "Cancel",
+    btn_toggle: "On / Off",
+    st_open: "OPEN", st_closed: "Closed", st_motion: "MOTION", st_clear: "Clear", st_gas: "GAS!", st_normal: "Normal", st_active: "Active", st_on: "ON", st_off: "OFF", bat_lbl: "Bat:",
+    role_1: "Temp & Humidity Sensor", role_2: "Door / Window Sensor", role_3: "Motion (PIR) Sensor", role_4: "Gas / Smoke Sensor", role_5: "Dry Contact Relay (ZKM02)", role_6: "Zigbee RGB LED (ZLK-03)", role_0: "Zigbee Device",
+    zb_wrong_pin: "Incorrect alarm password!", zb_enter_pin: "Please enter the alarm password!",
+    msg_relay_must_be_on: "Turn on the device first before setting a timer!",
+    zb_scen_btn: "Cycle", zb_scen_sub: "Checked scenarios run automatically",
+    zb_cyc_title: "Cycle (Stay On / Stay Off)", zb_sched_title: "Time Schedule (On / Off)",
+    zb_sched_on: "Turn On At", zb_sched_off: "Turn Off At",
+    zb_scen_on: "Stay On", zb_scen_off: "Stay Off", zb_scen_start: "Start Scenario", zb_scen_stop: "Stop Scenario",
+    unit_min: "Min", unit_sec: "Sec",
     msg_sys_off: "System Off",
     msg_sys_off_desc: "Cannot operate devices while system is off.",
     solar_states: ["Off", "", "Fault", "Bulk", "Absorption", "Float"],
     womo_tab_light: "Lighting",
     womo_tab_energy: "Energy & Status",
     womo_tab_water: "Water & Tanks",
-    womo_tab_climate: "Climate & Alarm",
+    womo_tab_climate: "Climate",
     womo_tab_settings: "Settings",
     alarm_detected_at: "Detected At:",
     alarm_state_muted_title: "Entry Detected (Siren Muted)",
@@ -1988,6 +2454,45 @@ var I18N = {
     tank_normal: "Normal",
     tank_empty: "Leer",
     tank_drain: "Voll (Entleeren)",
+    pir_sensor: "Bewegung (PIR)",
+    zb_mgr_title: "Zigbee 3.0 Geräte & Sensoren",
+    zb_mgr_sub: "Geräte hinzufügen, umbenennen & Sensoren wählen",
+    zb_pair: "+ Gerät (60s)",
+    zb_stop: "Stopp",
+    zb_wait_h2: "Warte auf H2",
+    zb_conn: "Verbunden",
+    zb_pair_open: "Kopplung Aktiv",
+    zb_searching: "Suche nach Zigbee-Geräten...",
+    zb_search_hint: "Halten Sie die Kopplungstaste am Gerät 5 Sekunden gedrückt.",
+    zb_paired_list: "Gekoppelte Zigbee-Geräte",
+    zb_dev_unit: "Geräte",
+    zb_empty_list: "Noch keine Zigbee-Geräte gekoppelt. \"+ Gerät\" nutzen.",
+    zb_new_found: "Neues Gerät gefunden!",
+    zb_sensor_temp: "Innentemperatur / Feuchte",
+    zb_sensor_door: "Tür- / Fenstersensor",
+    zb_sensor_pir: "Bewegungsmelder (PIR)",
+    zb_sensor_gas: "Gassensor",
+    opt_wired_dht: "Kabel (DHT22)",
+    opt_both: "Beide",
+    opt_none: "Keine (Ausblenden)",
+    opt_wired_zb_pir: "Kabel (DI5) + Zigbee",
+    opt_wired_pir: "Nur Kabel (DI5)",
+    opt_zb_only: "Nur Zigbee",
+    opt_wired_zb_gas: "Kabel (DI6) + Zigbee",
+    opt_wired_gas: "Nur Kabel (DI6)",
+    zb_show_lbl: "Anzeigen",
+    btn_save_short: "Speichern",
+    btn_cancel_short: "Abbrechen",
+    btn_toggle: "Ein / Aus",
+    st_open: "OFFEN", st_closed: "Geschlossen", st_motion: "BEWEGUNG", st_clear: "Frei", st_gas: "GAS!", st_normal: "Normal", st_active: "Aktiv", st_on: "EIN", st_off: "AUS", bat_lbl: "Batt:",
+    role_1: "Temp.- & Feuchtesensor", role_2: "Tür- / Fenstersensor", role_3: "Bewegungsmelder (PIR)", role_4: "Gas- / Rauchmelder", role_5: "Potentialfreies Relais (ZKM02)", role_6: "Zigbee RGB LED (ZLK-03)", role_0: "Zigbee-Gerät",
+    zb_wrong_pin: "Alarm-PIN ist falsch!", zb_enter_pin: "Bitte Alarm-PIN eingeben!",
+    msg_relay_must_be_on: "Schalten Sie das Gerät zuerst ein, um einen Timer zu setzen!",
+    zb_scen_btn: "Zyklus", zb_scen_sub: "Aktivierte Szenarien laufen automatisch",
+    zb_cyc_title: "Zyklus (Ein / Aus)", zb_sched_title: "Zeitplan (Ein / Aus)",
+    zb_sched_on: "Einschalten um", zb_sched_off: "Ausschalten um",
+    zb_scen_on: "Ein bleiben", zb_scen_off: "Aus bleiben", zb_scen_start: "Szenario starten", zb_scen_stop: "Szenario stoppen",
+    unit_min: "Min", unit_sec: "Sek",
     msg_sys_off: "System Aus",
     msg_sys_off_desc: "Geräte blockiert, System ist aus.",
     solar_states: ["Aus", "", "Fehler", "Bulk", "Absorption", "Float"],
@@ -2164,6 +2669,45 @@ var I18N = {
     tank_normal: "Normal",
     tank_empty: "Vacío",
     tank_drain: "Lleno (Vaciar)",
+    pir_sensor: "Movimiento (PIR)",
+    zb_mgr_title: "Zigbee 3.0 Dispositivos y Sensores",
+    zb_mgr_sub: "Añadir dispositivos, renombrar y elegir sensores",
+    zb_pair: "+ Añadir (60s)",
+    zb_stop: "Parar",
+    zb_wait_h2: "Esperando H2",
+    zb_conn: "Conectado",
+    zb_pair_open: "Emparejando",
+    zb_searching: "Buscando dispositivos Zigbee...",
+    zb_search_hint: "Mantén pulsado el botón de emparejamiento 5 segundos.",
+    zb_paired_list: "Dispositivos Zigbee",
+    zb_dev_unit: "disp.",
+    zb_empty_list: "Aún no hay dispositivos Zigbee. Pulsa \"+ Añadir\".",
+    zb_new_found: "¡Nuevo dispositivo encontrado!",
+    zb_sensor_temp: "Sensor Temp / Humedad Interior",
+    zb_sensor_door: "Sensor Puerta / Ventana",
+    zb_sensor_pir: "Sensor Movimiento (PIR)",
+    zb_sensor_gas: "Sensor de Gas",
+    opt_wired_dht: "Cableado (DHT22)",
+    opt_both: "Ambos",
+    opt_none: "Ninguno (Ocultar)",
+    opt_wired_zb_pir: "Cable (DI5) + Zigbee",
+    opt_wired_pir: "Solo Cable (DI5)",
+    opt_zb_only: "Solo Zigbee",
+    opt_wired_zb_gas: "Cable (DI6) + Zigbee",
+    opt_wired_gas: "Solo Cable (DI6)",
+    zb_show_lbl: "Mostrar",
+    btn_save_short: "Guardar",
+    btn_cancel_short: "Cancelar",
+    btn_toggle: "Encender / Apagar",
+    st_open: "ABIERTO", st_closed: "Cerrado", st_motion: "MOVIMIENTO", st_clear: "Libre", st_gas: "¡GAS!", st_normal: "Normal", st_active: "Activo", st_on: "ON", st_off: "OFF", bat_lbl: "Bat:",
+    role_1: "Sensor Temp y Humedad", role_2: "Sensor Puerta / Ventana", role_3: "Sensor Movimiento (PIR)", role_4: "Sensor Gas / Humo", role_5: "Relé Contacto Seco (ZKM02)", role_6: "LED RGB Zigbee (ZLK-03)", role_0: "Dispositivo Zigbee",
+    zb_wrong_pin: "¡Contraseña de alarma incorrecta!", zb_enter_pin: "¡Introduce la contraseña de alarma!",
+    msg_relay_must_be_on: "¡Enciende el dispositivo primero antes de programar un temporizador!",
+    zb_scen_btn: "Ciclo", zb_scen_sub: "Los escenarios marcados se ejecutan automáticamente",
+    zb_cyc_title: "Ciclo (Encendido / Apagado)", zb_sched_title: "Horario (Encender / Apagar)",
+    zb_sched_on: "Encender a las", zb_sched_off: "Apagar a las",
+    zb_scen_on: "Encendido", zb_scen_off: "Apagado", zb_scen_start: "Iniciar Escenario", zb_scen_stop: "Detener Escenario",
+    unit_min: "Min", unit_sec: "Seg",
     msg_sys_off: "Sistema Apagado",
     msg_sys_off_desc: "Sistema apagado.",
     solar_states: ["Apagado", "", "Fallo", "Bulk", "Absorción", "Flotación"],
@@ -2340,6 +2884,45 @@ var I18N = {
     tank_normal: "Normale",
     tank_empty: "Vuoto",
     tank_drain: "Pieno (Svuotare)",
+    pir_sensor: "Movimento (PIR)",
+    zb_mgr_title: "Zigbee 3.0 Dispositivi e Sensori",
+    zb_mgr_sub: "Aggiungi dispositivi, rinomina e scegli sensori",
+    zb_pair: "+ Aggiungi (60s)",
+    zb_stop: "Stop",
+    zb_wait_h2: "In attesa H2",
+    zb_conn: "Connesso",
+    zb_pair_open: "Accoppiamento",
+    zb_searching: "Ricerca dispositivi Zigbee...",
+    zb_search_hint: "Tieni premuto il tasto di accoppiamento per 5 secondi.",
+    zb_paired_list: "Dispositivi Zigbee Associati",
+    zb_dev_unit: "disp.",
+    zb_empty_list: "Nessun dispositivo Zigbee associato. Usa \"+ Aggiungi\".",
+    zb_new_found: "Nuovo dispositivo trovato!",
+    zb_sensor_temp: "Sensore Temp / Umidità Interna",
+    zb_sensor_door: "Sensore Porta / Finestra",
+    zb_sensor_pir: "Sensore Movimento (PIR)",
+    zb_sensor_gas: "Sensore Gas",
+    opt_wired_dht: "Cablato (DHT22)",
+    opt_both: "Entrambi",
+    opt_none: "Nessuno (Nascondi)",
+    opt_wired_zb_pir: "Cablato (DI5) + Zigbee",
+    opt_wired_pir: "Solo Cablato (DI5)",
+    opt_zb_only: "Solo Zigbee",
+    opt_wired_zb_gas: "Cablato (DI6) + Zigbee",
+    opt_wired_gas: "Solo Cablato (DI6)",
+    zb_show_lbl: "Mostra",
+    btn_save_short: "Salva",
+    btn_cancel_short: "Annulla",
+    btn_toggle: "Accendi / Spegni",
+    st_open: "APERTO", st_closed: "Chiuso", st_motion: "MOVIMENTO", st_clear: "Libero", st_gas: "GAS!", st_normal: "Normale", st_active: "Attivo", st_on: "ON", st_off: "OFF", bat_lbl: "Batt:",
+    role_1: "Sensore Temp e Umidità", role_2: "Sensore Porta / Finestra", role_3: "Sensore Movimento (PIR)", role_4: "Sensore Gas / Fumo", role_5: "Relè Contatto Pulito (ZKM02)", role_6: "LED RGB Zigbee (ZLK-03)", role_0: "Dispositivo Zigbee",
+    zb_wrong_pin: "Password allarme errata!", zb_enter_pin: "Inserisci la password dell'allarme!",
+    msg_relay_must_be_on: "Accendi prima il dispositivo per impostare un timer!",
+    zb_scen_btn: "Ciclo", zb_scen_sub: "Gli scenari selezionati vengono eseguiti automaticamente",
+    zb_cyc_title: "Ciclo (Acceso / Spento)", zb_sched_title: "Programma Orario (Accendi / Spegni)",
+    zb_sched_on: "Accendi alle", zb_sched_off: "Spegni alle",
+    zb_scen_on: "Resta Acceso", zb_scen_off: "Resta Spento", zb_scen_start: "Avvia Scenario", zb_scen_stop: "Ferma Scenario",
+    unit_min: "Min", unit_sec: "Sec",
     msg_sys_off: "Sistema Spento",
     msg_sys_off_desc: "Sistema spento.",
     solar_states: ["Spento", "", "Guasto", "Bulk", "Assorbimento", "Float"],
@@ -2436,6 +3019,9 @@ function switchWomoTab(tabId) {
   var btn = document.getElementById(btnId);
   if (btn) btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tabId === 'tab-settings' && typeof isBleConnected !== 'undefined' && isBleConnected) {
+    zbFetchDevices(false);
+  }
 }
 
 // ==========================================
@@ -2495,6 +3081,7 @@ function applyLanguage(lang) {
   updateInverterUI(invState);
   var pumpState = (lastStatusData && lastStatusData.r && lastStatusData.r[0] == 1);
   updatePumpUI(pumpState);
+  if (typeof renderZbDeviceList === 'function') renderZbDeviceList();
   if (lastStatusData) paintStatus(lastStatusData);
 }
 
@@ -2975,11 +3562,32 @@ function parseBleMessage(msg) {
       if (data.pNm && Array.isArray(data.pNm)) {
         data.pNm = data.pNm.map(safeDecodeName);
       }
+      if (data.zbRelNm) data.zbRelNm = safeDecodeName(data.zbRelNm);
+      if (data.zbRgbNm) data.zbRgbNm = safeDecodeName(data.zbRgbNm);
       lastConfigData = data;
       localStorage.setItem('karavan_config', JSON.stringify(data));
       applyConfigToUI(data);
+      zbSyncTimeToEsp();
+      setTimeout(function(){ zbFetchDevices(false); }, 150);
     } else if (data.type === 'cfg_saved') {
       showA(dict.msg_success, dict.save_settings + " - " + dict.msg_success, true);
+    } else if (data.type === 'alarm_ok') {
+      var pM = document.getElementById('pass-modal'); if (pM) pM.style.display = 'none';
+      var gM = document.getElementById('gas-modal'); if (gM) gM.style.display = 'none';
+      if (data.op === 'gaz_sustur') {
+        isGasSilenced = true;
+        showA(dict.msg_success, dict.msg_gas_silent, true);
+      } else {
+        showA(dict.msg_success, dict.msg_alarm_off, true);
+      }
+    } else if (data.type === 'alarm_err') {
+      var pInp = document.getElementById('alarmInputPass'); if (pInp) pInp.value = '';
+      var gInp = document.getElementById('gasAlarmPassInput'); if (gInp) gInp.value = '';
+      showA(dict.msg_err || 'Hata', dict.zb_wrong_pin || 'Alarm şifresi hatalı!', false);
+    } else if (data.type === 'zb_list') {
+      handleZbDeviceList(data.devs || []);
+    } else if (data.type === 'zb_renamed') {
+      zbFetchDevices(false);
     } else if (data.r !== undefined || data.sistem !== undefined) {
       lastStatusData = data;
       paintStatus(data);
@@ -3142,8 +3750,10 @@ function paintStatus(res) {
   try {
     // 1. Ana Sistem Şalteri (Çok Dilli Dinamik Durum)
     var isSys = (res.sistem === 'on' || res.sistem === true || res.sistem === 1);
-    isSystemOn = isSys;
-    updateSystemSwitchUI(isSys);
+    if (!(relayLockUntil['sistem'] && Date.now() < relayLockUntil['sistem'])) {
+      isSystemOn = isSys;
+      updateSystemSwitchUI(isSys);
+    }
 
     // 1b. Dışarıdan 220V Şebeke Algılama
     var has220 = (res.ac220 === 1 || res.ac220 === '1' || res.ac220 === true);
@@ -3154,7 +3764,10 @@ function paintStatus(res) {
 
   // 2. Röleler (r0 - r6)
   if (res.r) {
+    var nowMs = Date.now();
     for (var i = 0; i < 7; i++) {
+      var rid = 'r' + i;
+      if (relayLockUntil[rid] && nowMs < relayLockUntil[rid]) continue;
       var tile = document.getElementById('card_r' + i);
       var stEl = document.getElementById('st_r' + i);
       var swEl = document.getElementById('sw_r' + i);
@@ -3171,9 +3784,12 @@ function paintStatus(res) {
     }
   }
 
-  var invOn = (res.r && res.r[1] == 1); updateInverterUI(invOn);
-
-  var pumpOn = (res.r && res.r[0] == 1); updatePumpUI(pumpOn);
+  if (!relayLockUntil['r1'] || Date.now() >= relayLockUntil['r1']) {
+    var invOn = (res.r && res.r[1] == 1); updateInverterUI(invOn);
+  }
+  if (!relayLockUntil['r0'] || Date.now() >= relayLockUntil['r0']) {
+    var pumpOn = (res.r && res.r[0] == 1); updatePumpUI(pumpOn);
+  }
 
   // 3. Dimmerlar (p0 - p3)
   if (res.p) {
@@ -3337,14 +3953,801 @@ function paintStatus(res) {
     setTimeout(function(){ playTone(700, 'square', 0.5); }, 500);
   }
 
-  if (res.h_raw !== undefined && document.getElementById('ind_h')) document.getElementById('ind_h').style.background = (res.h_raw == 0) ? '#ef4444' : '#22c55e';
-  if (res.g_raw !== undefined && document.getElementById('ind_g')) document.getElementById('ind_g').style.background = (res.g_raw == 0) ? '#ef4444' : '#22c55e';
+  var sc = lastConfigData || {};
+  var sDoor = sc.sDoor || 'zb';
+  var sPir = sc.sPir || 'both';
+  var sGas = sc.sGas || 'both';
+  var zb = res.zb || {};
 
-  // 9. Truma Combi 4E
+  var zDict = I18N[currentLang] || I18N.tr;
+  // Kapı / Pencere (Zigbee ZKS-01P)
+  if (sDoor !== 'none' && document.getElementById('ind_h')) {
+    var dDot = document.getElementById('ind_h'), dTxt = document.getElementById('ind_h_txt'), dBat = document.getElementById('ind_h_bat');
+    if (zb.dr === 1) {
+      dDot.style.background = '#ef4444';
+      if (dTxt) { dTxt.innerText = zDict.st_open || 'AÇIK'; dTxt.style.color = '#ef4444'; }
+    } else if (zb.dr === 0) {
+      dDot.style.background = '#22c55e';
+      if (dTxt) { dTxt.innerText = zDict.st_closed || 'Kapalı'; dTxt.style.color = '#22c55e'; }
+    } else {
+      dDot.style.background = '#64748b';
+      if (dTxt) { dTxt.innerText = '--'; dTxt.style.color = 'var(--text-muted)'; }
+    }
+    if (dBat) dBat.innerText = (zb.db !== null && zb.db !== undefined) ? ((zDict.bat_lbl || 'Pil:') + ' %' + zb.db) : '';
+  }
+
+  // Hareket / PIR (Kablolu DI5 ve/veya Zigbee ZHS-02)
+  if (sPir !== 'none' && document.getElementById('ind_pir')) {
+    var pDot = document.getElementById('ind_pir'), pTxt = document.getElementById('ind_pir_txt'), pBat = document.getElementById('ind_pir_bat');
+    var wiredPir = (sPir === 'wired' || sPir === 'both') && (res.h_raw === 0);
+    var zbPir = (sPir === 'zb' || sPir === 'both') && (zb.pir === 1);
+    var hasPirSource = ((sPir === 'wired' || sPir === 'both') && res.h_raw !== undefined) || ((sPir === 'zb' || sPir === 'both') && (zb.pir === 0 || zb.pir === 1));
+    if (wiredPir || zbPir) {
+      pDot.style.background = '#f59e0b';
+      if (pTxt) { pTxt.innerText = zDict.st_motion || 'HAREKET'; pTxt.style.color = '#f59e0b'; }
+    } else if (hasPirSource) {
+      pDot.style.background = '#22c55e';
+      if (pTxt) { pTxt.innerText = zDict.st_clear || 'Boş'; pTxt.style.color = '#22c55e'; }
+    } else {
+      pDot.style.background = '#64748b';
+      if (pTxt) { pTxt.innerText = '--'; pTxt.style.color = 'var(--text-muted)'; }
+    }
+    if (pBat) pBat.innerText = ((sPir === 'zb' || sPir === 'both') && zb.pb !== null && zb.pb !== undefined) ? ((zDict.bat_lbl || 'Pil:') + ' %' + zb.pb) : '';
+  }
+
+  // Gaz Sensörü (Kablolu DI6 ve/veya Zigbee)
+  if (sGas !== 'none' && document.getElementById('ind_g')) {
+    var gDot = document.getElementById('ind_g'), gTxt = document.getElementById('ind_g_txt');
+    var wiredGas = (sGas === 'wired' || sGas === 'both') && (res.g_raw === 0);
+    var zbGas = (sGas === 'zb' || sGas === 'both') && (zb.zg === 1);
+    var hasGasSource = ((sGas === 'wired' || sGas === 'both') && res.g_raw !== undefined) || ((sGas === 'zb' || sGas === 'both') && (zb.zg === 0 || zb.zg === 1));
+    if (wiredGas || zbGas) {
+      gDot.style.background = '#ef4444';
+      if (gTxt) { gTxt.innerText = zDict.st_gas || 'GAZ!'; gTxt.style.color = '#ef4444'; }
+    } else if (hasGasSource) {
+      gDot.style.background = '#22c55e';
+      if (gTxt) { gTxt.innerText = zDict.st_normal || 'Normal'; gTxt.style.color = '#22c55e'; }
+    } else {
+      gDot.style.background = '#64748b';
+      if (gTxt) { gTxt.innerText = '--'; gTxt.style.color = 'var(--text-muted)'; }
+    }
+  }
+
+  // 9. Truma Combi 4E & Zigbee
   paintTrumaStatus(res);
+  paintZigbeeStatus(res.zb);
   } catch(err) {
     console.error("paintStatus execution error:", err);
   }
+}
+
+var zbState = { rel: 0, rgbOn: 0, r: 255, g: 220, b: 160, lvl: 200, pj: 0 };
+var zbLastCount = -1;
+var zbDeviceList = [];
+var zbKnownAddrs = null;
+var zbExpectNewDevice = false;
+
+function zbGetRoleMeta(roleId) {
+  var dict = I18N[currentLang] || I18N.tr;
+  switch (roleId) {
+    case 1: return {
+      title: dict.role_1 || 'Sıcaklık & Nem Sensörü', color: '#38bdf8', bg: 'rgba(56,189,248,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M12 7v6"/><circle cx="12" cy="15" r="2.2" fill="#38bdf8"/><path d="M8 7h1m6 0h1"/></svg>'
+    };
+    case 2: return {
+      title: dict.role_2 || 'Kapı / Pencere Sensörü', color: '#22c55e', bg: 'rgba(34,197,94,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="4" y="4" width="8" height="16" rx="2"/><rect x="15" y="7" width="5" height="10" rx="1.5"/><circle cx="8" cy="12" r="1" fill="#22c55e"/></svg>'
+    };
+    case 3: return {
+      title: dict.role_3 || 'Hareket (PIR) Sensörü', color: '#f59e0b', bg: 'rgba(245,158,11,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="11" r="5"/><path d="M5 18c2-2.5 4.5-3.5 7-3.5s5 1 7 3.5"/><path d="M7.5 6.5L5.5 4.5M16.5 6.5l2-2"/></svg>'
+    };
+    case 4: return {
+      title: dict.role_4 || 'Gaz / Duman Sensörü', color: '#ef4444', bg: 'rgba(239,68,68,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="13" r="7"/><path d="M9 13c0-2 1.5-3 3-4.5 1.5 1.5 3 2.5 3 4.5a3 3 0 1 1-6 0z"/><path d="M9 4h6"/></svg>'
+    };
+    case 5: return {
+      title: dict.role_5 || 'Kuru Kontak Röle', color: '#a855f7', bg: 'rgba(168,85,247,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9 12h6M12 9v6"/><circle cx="7" cy="8" r="1" fill="#a855f7"/></svg>'
+    };
+    case 6: return {
+      title: dict.role_6 || 'Zigbee RGB LED', color: '#ec4899', bg: 'rgba(236,72,153,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.87c.6.45 1 1.13 1 1.88V16h5v-.25c0-.75.4-1.43 1-1.88A6 6 0 0 0 12 3z"/></svg>'
+    };
+    default: return {
+      title: dict.role_0 || 'Zigbee Cihaz', color: '#94a3b8', bg: 'rgba(148,163,184,0.14)',
+      svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M9 12h6M12 9v6"/></svg>'
+    };
+  }
+}
+
+function zbStateLabel(d) {
+  var dict = I18N[currentLang] || I18N.tr;
+  if (d.r === 2) return d.v === 1 ? { t: dict.st_open || 'AÇIK', c: '#ef4444' } : { t: dict.st_closed || 'Kapalı', c: '#22c55e' };
+  if (d.r === 3) return d.v === 1 ? { t: dict.st_motion || 'HAREKET', c: '#f59e0b' } : { t: dict.st_clear || 'Boş', c: '#22c55e' };
+  if (d.r === 4) return d.v === 1 ? { t: dict.st_gas || 'GAZ!', c: '#ef4444' } : { t: dict.st_normal || 'Normal', c: '#22c55e' };
+  if (d.r === 5 || d.r === 6) return d.v === 1 ? { t: dict.st_on || 'AÇIK', c: '#f59e0b' } : { t: dict.st_off || 'Kapalı', c: '#94a3b8' };
+  if (d.r === 1) return { t: dict.st_active || 'Aktif', c: '#38bdf8' };
+  return { t: dict.zb_conn || 'Bağlı', c: '#94a3b8' };
+}
+
+function zbFetchDevices(fromPair) {
+  if (!isBleConnected || !rxCharacteristic) return;
+  if (fromPair) zbExpectNewDevice = true;
+  sendBleCommand('zb:list');
+}
+
+function zbRoleOptionsHtml(selId) {
+  var dict = I18N[currentLang] || I18N.tr;
+  var opts = [
+    [1, dict.role_1 || 'Sıcaklık & Nem Sensörü'],
+    [2, dict.role_2 || 'Kapı / Pencere Sensörü'],
+    [3, dict.role_3 || 'Hareket (PIR) Sensörü'],
+    [4, dict.role_4 || 'Gaz / Duman Sensörü'],
+    [5, dict.role_5 || 'Kuru Kontak Röle (ZKM02)'],
+    [6, dict.role_6 || 'Zigbee RGB LED (ZLK-03)']
+  ];
+  return opts.map(function(o) {
+    return '<option value="' + o[0] + '"' + (Number(selId) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+  }).join('');
+}
+
+function zbPreviewNewRole(roleId) {
+  var wrap = document.getElementById('zb_new_icon_wrap');
+  var meta = zbGetRoleMeta(Number(roleId));
+  if (wrap) {
+    wrap.style.background = meta.bg;
+    wrap.style.borderColor = meta.color + '44';
+    wrap.innerHTML = meta.svg;
+  }
+}
+
+function zbSaveDeviceEdit(idx, shortHex, roleSelId, nameInpId, closeNewCard) {
+  var roleSel = document.getElementById(roleSelId);
+  var nameInp = document.getElementById(nameInpId);
+  var roleId = roleSel ? Number(roleSel.value) : 0;
+  var newName = nameInp ? nameInp.value.trim() : '';
+  var hexKey = shortHex.replace(/^0x/i, '').toUpperCase();
+  if (newName) {
+    var cache = JSON.parse(localStorage.getItem('zb_dev_names') || '{}');
+    cache[hexKey] = newName;
+    localStorage.setItem('zb_dev_names', JSON.stringify(cache));
+    if (isBleConnected) sendBleCommand('zb:rename:' + hexKey + ':' + newName);
+  }
+  if (roleId >= 1 && roleId <= 6 && isBleConnected) {
+    sendBleCommand('zb:role:' + idx + ':' + roleId);
+  }
+  if (closeNewCard) {
+    var card = document.getElementById('zb_new_found_card');
+    if (card) card.style.display = 'none';
+  }
+  zbDeviceList.forEach(function(d) {
+    if (d.i === idx) {
+      if (newName) d.n = newName;
+      if (roleId >= 1 && roleId <= 6) d.r = roleId;
+    }
+  });
+  renderZbDeviceList();
+  renderZbDynamicCards();
+  var meta = zbGetRoleMeta(roleId);
+  showA('Zigbee Kaydedildi', (newName || meta.title) + ' (' + meta.title + ') olarak kaydedildi.', true);
+}
+
+function zbToggleShow(idx, shortHex, checked) {
+  var hexKey = shortHex.replace(/^0x/i, '').toUpperCase();
+  var scache = JSON.parse(localStorage.getItem('zb_dev_show') || '{}');
+  scache[hexKey] = checked ? 1 : 0;
+  localStorage.setItem('zb_dev_show', JSON.stringify(scache));
+  zbDeviceList.forEach(function(d) { if (d.i === idx) d.sh = checked ? 1 : 0; });
+  if (isBleConnected) sendBleCommand('zb:show:' + hexKey + ':' + (checked ? 1 : 0));
+  renderZbDynamicCards();
+}
+
+function zbToggleInlineEdit(idx) {
+  var box = document.getElementById('zb_edit_box_' + idx);
+  if (!box) return;
+  box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function zbDeleteDevice(idx, name) {
+  if (!zbEnsureBle()) return;
+  if (!confirm('"' + name + '" cihazını Zigbee listesinden silmek istiyor musunuz?')) return;
+  sendBleCommand('zb:del:' + idx);
+}
+
+function handleZbDeviceList(devs) {
+  var cache = JSON.parse(localStorage.getItem('zb_dev_names') || '{}');
+  var scache = JSON.parse(localStorage.getItem('zb_dev_show') || '{}');
+  var newDevs = [];
+  devs.forEach(function(d) {
+    var hexKey = (d.s || '').replace(/^0x/i, '').toUpperCase();
+    if (!d.n && cache[hexKey]) d.n = cache[hexKey];
+    if (d.sh === undefined && scache[hexKey] !== undefined) d.sh = scache[hexKey];
+    if (zbKnownAddrs !== null && zbKnownAddrs.indexOf(d.s) === -1) {
+      newDevs.push(d);
+    }
+  });
+  zbKnownAddrs = devs.map(function(d){ return d.s; });
+  zbDeviceList = devs;
+  renderZbDeviceList();
+  renderZbDynamicCards();
+
+  if (newDevs.length > 0 && zbExpectNewDevice) {
+    zbExpectNewDevice = false;
+    showZbNewFoundCard(newDevs[newDevs.length - 1]);
+  }
+}
+
+function showZbNewFoundCard(d) {
+  var card = document.getElementById('zb_new_found_card');
+  if (!card) return;
+  var dict = I18N[currentLang] || I18N.tr;
+  var meta = zbGetRoleMeta(d.r);
+  var defName = d.n || meta.title;
+  card.innerHTML =
+    '<div style="display:flex;align-items:center;gap:10px;">' +
+      '<div id="zb_new_icon_wrap" class="zb-dev-icon" style="background:' + meta.bg + ';border:1px solid ' + meta.color + '44;">' + meta.svg + '</div>' +
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font-size:12px;font-weight:800;color:#4ade80;">' + (dict.zb_new_found || 'Yeni Ürün Bulundu!') + '</div>' +
+        '<div style="font-size:11px;color:var(--text-main);font-weight:600;">Model: ' + (d.m || 'Zigbee') + ' • <span style="color:var(--text-muted);">' + d.s + '</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:6px;">' +
+      '<select id="zb_new_role_sel" onchange="zbPreviewNewRole(this.value)" style="width:100%;background:var(--bg-track);color:#fff;border:1px solid rgba(255,255,255,0.12);padding:8px 10px;border-radius:9px;font-size:12px;font-weight:600;">' +
+        zbRoleOptionsHtml(d.r) +
+      '</select>' +
+      '<div style="display:flex;gap:6px;">' +
+        '<input type="text" id="zb_new_name_inp" value="' + defName.replace(/"/g,'&quot;') + '" style="flex:1;background:var(--bg-track);color:#fff;border:1px solid rgba(255,255,255,0.12);padding:8px 10px;border-radius:9px;font-size:12px;">' +
+        '<button type="button" onclick="zbSaveDeviceEdit(' + d.i + ',\'' + d.s + '\',\'zb_new_role_sel\',\'zb_new_name_inp\',true)" class="womo-btn-action" style="width:auto;padding:8px 14px;font-size:12px;border-radius:9px;margin:0;">' + (dict.btn_save_short || 'Kaydet') + '</button>' +
+      '</div>' +
+    '</div>';
+  card.style.display = 'flex';
+  showA(dict.zb_new_found || 'Yeni Ürün Bulundu!', meta.title + ' (' + (d.m || d.s) + ')', true);
+}
+
+function renderZbDeviceList() {
+  var dict = I18N[currentLang] || I18N.tr;
+  var listEl = document.getElementById('zb_dev_list');
+  var cntEl = document.getElementById('zb_dev_count_lbl');
+  if (cntEl) cntEl.innerText = zbDeviceList.length + ' ' + (dict.zb_dev_unit || 'cihaz');
+  if (!listEl) return;
+  if (!zbDeviceList.length) {
+    listEl.innerHTML = '<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:12px;background:var(--bg-track);border-radius:10px;">' + (dict.zb_empty_list || 'Henüz eşleşmiş Zigbee cihazı yok.') + '</div>';
+    return;
+  }
+  var html = '';
+  zbDeviceList.forEach(function(d) {
+    var meta = zbGetRoleMeta(d.r);
+    var st = zbStateLabel(d);
+    var dispName = d.n || meta.title;
+    var batTxt = (d.b !== undefined && d.b <= 100) ? (' • 🔋%' + d.b) : '';
+    var safeDisp = dispName.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    var showChk = (d.r === 5 || d.r === 6)
+      ? '<label style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-muted);cursor:pointer;background:rgba(255,255,255,0.05);padding:4px 7px;border-radius:7px;" title="Aydınlatmada Göster"><input type="checkbox" ' + (d.sh ? 'checked ' : '') + 'onchange="zbToggleShow(' + d.i + ',\'' + d.s + '\',this.checked)"><span>' + (dict.zb_show_lbl || 'Göster') + '</span></label>'
+      : '';
+    html +=
+      '<div class="zb-dev-row" style="flex-direction:column;align-items:stretch;gap:8px;">' +
+        '<div style="display:flex;align-items:center;gap:8px;">' +
+          '<div class="zb-dev-icon" style="background:' + meta.bg + ';">' + meta.svg + '</div>' +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + dispName + '</div>' +
+            '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">' + meta.title + ' • ' + (d.m || 'Zigbee') + ' (' + d.s + ')' + batTxt + '</div>' +
+          '</div>' +
+          showChk +
+          '<span class="zb-dev-pill" style="color:' + st.c + ';">' + st.t + '</span>' +
+          '<button type="button" class="zb-icon-btn" onclick="zbToggleInlineEdit(' + d.i + ')">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+          '</button>' +
+          '<button type="button" class="zb-icon-btn" onclick="zbDeleteDevice(' + d.i + ',\'' + safeDisp + '\')" style="color:#f87171;">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div id="zb_edit_box_' + d.i + '" style="display:none;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.07);">' +
+          '<select id="zb_edit_role_' + d.i + '" style="width:100%;background:var(--bg-control);color:#fff;border:1px solid rgba(255,255,255,0.1);padding:7px 9px;border-radius:8px;font-size:11px;font-weight:600;">' +
+            zbRoleOptionsHtml(d.r) +
+          '</select>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<input type="text" id="zb_edit_name_' + d.i + '" value="' + dispName.replace(/"/g,'&quot;') + '" style="flex:1;background:var(--bg-control);color:#fff;border:1px solid rgba(255,255,255,0.1);padding:7px 9px;border-radius:8px;font-size:11px;">' +
+            '<button type="button" onclick="zbSaveDeviceEdit(' + d.i + ',\'' + d.s + '\',\'zb_edit_role_' + d.i + '\',\'zb_edit_name_' + d.i + '\',false)" class="womo-btn-action" style="width:auto;padding:6px 12px;font-size:11px;border-radius:8px;margin:0;">' + (dict.btn_save_short || 'Kaydet') + '</button>' +
+            '<button type="button" onclick="zbToggleInlineEdit(' + d.i + ')" class="zb-icon-btn" style="width:auto;padding:0 10px;font-size:11px;">' + (dict.btn_cancel_short || 'İptal') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  });
+  listEl.innerHTML = html;
+}
+
+function paintZigbeeStatus(zb) {
+  var dict = I18N[currentLang] || I18N.tr;
+  var badge = document.getElementById('zb_badge');
+  var pairBtn = document.getElementById('zb_pair_btn');
+  var radar = document.getElementById('zb_discovery_banner');
+  var remEl = document.getElementById('zb_pair_rem');
+  if (!badge) return;
+  if (!zb || !zb.ok) {
+    zbState.pj = 0;
+    badge.className = 'truma-badge wait';
+    badge.innerText = dict.zb_wait_h2 || 'H2 Bekleniyor';
+    if (radar) radar.style.display = 'none';
+    if (pairBtn) {
+      pairBtn.className = 'womo-btn-action';
+      pairBtn.innerText = dict.zb_pair || '+ Ürün Ekle (60s)';
+    }
+    return;
+  }
+  if (zb.pj === 1) {
+    zbState.pj = 1;
+    badge.className = 'truma-badge wait';
+    badge.innerText = (dict.zb_pair_open || 'Eşleşme Açık') + ' (' + (zb.rem || 0) + 's)';
+    if (radar) radar.style.display = 'flex';
+    if (remEl) remEl.innerText = (zb.rem || 0);
+    if (pairBtn) {
+      pairBtn.className = 'womo-btn-action active-orange';
+      pairBtn.innerText = (dict.zb_stop || 'Durdur') + ' (' + (zb.rem || 0) + 's)';
+    }
+  } else {
+    zbState.pj = 0;
+    badge.className = 'truma-badge ok';
+    badge.innerText = (dict.zb_conn || 'Bağlı') + ' (' + (zb.cnt || 0) + ' ' + (dict.zb_dev_unit || 'cihaz') + ')';
+    if (radar) radar.style.display = 'none';
+    if (pairBtn) {
+      pairBtn.className = 'womo-btn-action';
+      pairBtn.innerText = dict.zb_pair || '+ Ürün Ekle (60s)';
+    }
+  }
+  if (zb.cnt !== undefined && zb.cnt !== zbLastCount) {
+    var increased = (zbLastCount >= 0 && zb.cnt > zbLastCount);
+    zbLastCount = zb.cnt;
+    if (isBleConnected) zbFetchDevices(increased);
+  }
+  var tEl = document.getElementById('zb_temp');
+  var hEl = document.getElementById('zb_hum');
+  var tbEl = document.getElementById('zb_temp_bat');
+  if (tEl) tEl.innerText = (zb.t !== null && zb.t !== undefined) ? (zb.t.toFixed(1) + '°C') : '--';
+  if (hEl) hEl.innerText = (zb.h !== null && zb.h !== undefined) ? (zb.h + '%') : '--';
+  if (tbEl) tbEl.innerText = 'Pil: ' + ((zb.tb !== null && zb.tb !== undefined) ? (zb.tb + '%') : '--');
+
+  var dEl = document.getElementById('zb_door'), dbEl = document.getElementById('zb_door_bat');
+  if (dEl) {
+    if (zb.dr === 1) { dEl.innerText = 'AÇIK'; dEl.style.color = '#ef4444'; }
+    else if (zb.dr === 0) { dEl.innerText = 'Kapalı'; dEl.style.color = '#22c55e'; }
+    else { dEl.innerText = '--'; dEl.style.color = 'var(--text-muted)'; }
+  }
+  if (dbEl) dbEl.innerText = 'Pil: ' + ((zb.db !== null && zb.db !== undefined) ? (zb.db + '%') : '--');
+
+  var pEl = document.getElementById('zb_pir'), pbEl = document.getElementById('zb_pir_bat');
+  if (pEl) {
+    if (zb.pir === 1) { pEl.innerText = 'HAREKET'; pEl.style.color = '#f59e0b'; }
+    else if (zb.pir === 0) { pEl.innerText = 'Boş'; pEl.style.color = '#22c55e'; }
+    else { pEl.innerText = '--'; pEl.style.color = 'var(--text-muted)'; }
+  }
+  if (pbEl) pbEl.innerText = 'Pil: ' + ((zb.pb !== null && zb.pb !== undefined) ? (zb.pb + '%') : '--');
+
+  var relBtn = document.getElementById('zb_rel_btn'), relSub = document.getElementById('zb_rel_sub');
+  if (zb.rel !== null && zb.rel !== undefined && Date.now() >= (zbState.relLockUntil || 0)) {
+    zbState.rel = zb.rel ? 1 : 0;
+    if (relSub) relSub.innerText = zbState.rel ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI');
+    if (relBtn) relBtn.className = 'womo-btn-action' + (zbState.rel ? ' active-orange' : '');
+  }
+  var rgbBtn = document.getElementById('zb_rgb_btn'), rgbSub = document.getElementById('zb_rgb_sub'), lvlEl = document.getElementById('zb_rgb_lvl');
+  if (zb.rgb !== null && zb.rgb !== undefined && Date.now() >= (zbState.rgbLockUntil || 0)) {
+    zbState.rgbOn = zb.rgb ? 1 : 0;
+    if (zb.r || zb.g || zb.b) { zbState.r = zb.r; zbState.g = zb.g; zbState.b = zb.b; }
+    if (zb.lvl) zbState.lvl = zb.lvl;
+    if (rgbSub) rgbSub.innerText = zbState.rgbOn ? ((dict.st_on || 'AÇIK') + ' • %' + Math.round((zbState.lvl || 254) * 100 / 254)) : (dict.st_off || 'KAPALI');
+    if (rgbBtn) rgbBtn.className = 'womo-btn-action' + (zbState.rgbOn ? ' active-orange' : '');
+    if (lvlEl && zb.lvl) lvlEl.value = zb.lvl;
+    if (typeof zbUpdateWheelVisual === 'function') zbUpdateWheelVisual(zbState.r, zbState.g, zbState.b);
+  }
+  zbState.relScen = (zb.rs && zb.rs[0] === 1);
+  zbState.rgbScen = (zb.gs && zb.gs[0] === 1);
+  zbState.relSched = zb.rsh || [0, 1140, 1410];
+  zbState.rgbSched = zb.gsh || [0, 1140, 1410];
+  var fmtRem = function(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; };
+  var fmtHm = function(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; };
+  var rsLbl = document.querySelectorAll('.zb-rel-scen-lbl');
+  var rParts = [];
+  if (zb.rs && zb.rs[0] === 1) rParts.push('⏱️ ' + (zb.rs[1] ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI')) + ' • ' + fmtRem(zb.rs[2] || 0));
+  if (zb.rsh && zb.rsh[0] === 1) rParts.push('🕒 ' + fmtHm(zb.rsh[1]) + '→' + fmtHm(zb.rsh[2]));
+  rsLbl.forEach(function(el) { el.style.display = rParts.length ? 'block' : 'none'; el.innerText = rParts.join('  |  '); });
+  var gsLbl = document.querySelectorAll('.zb-rgb-scen-lbl');
+  var gParts = [];
+  if (zb.gs && zb.gs[0] === 1) gParts.push('⏱️ ' + (zb.gs[1] ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI')) + ' • ' + fmtRem(zb.gs[2] || 0));
+  if (zb.gsh && zb.gsh[0] === 1) gParts.push('🕒 ' + fmtHm(zb.gsh[1]) + '→' + fmtHm(zb.gsh[2]));
+  gsLbl.forEach(function(el) { el.style.display = gParts.length ? 'block' : 'none'; el.innerText = gParts.join('  |  '); });
+  if (zb.rel !== null && zb.rel !== undefined && Date.now() >= (zbState.relLockUntil || 0)) {
+    document.querySelectorAll('.zb-dyn-rel-btn').forEach(function(b){ b.className = 'womo-btn-action zb-dyn-rel-btn' + (zbState.rel ? ' active-orange' : ''); });
+    document.querySelectorAll('.zb-dyn-rel-sub').forEach(function(s){ s.innerText = zbState.rel ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI'); });
+  }
+  if (zb.rgb !== null && zb.rgb !== undefined && Date.now() >= (zbState.rgbLockUntil || 0)) {
+    document.querySelectorAll('.zb-dyn-rgb-btn').forEach(function(b){ b.className = 'womo-btn-action zb-dyn-rgb-btn' + (zbState.rgbOn ? ' active-orange' : ''); });
+    document.querySelectorAll('.zb-dyn-rgb-sub').forEach(function(s){ s.innerText = zbState.rgbOn ? ((dict.st_on || 'AÇIK') + ' • %' + Math.round((zbState.lvl || 254) * 100 / 254)) : (dict.st_off || 'KAPALI'); });
+  }
+}
+
+function renderZbDynamicCards() {
+  var wrap = document.getElementById('zb_dynamic_cards');
+  if (!wrap) return;
+  var dict = I18N[currentLang] || I18N.tr;
+  var shown = (zbDeviceList || []).filter(function(d) { return (d.r === 5 || d.r === 6) && d.sh === 1; });
+  if (!shown.length) { wrap.innerHTML = ''; return; }
+  var html = '';
+  shown.forEach(function(d) {
+    var meta = zbGetRoleMeta(d.r);
+    var title = d.n || meta.title;
+    if (d.r === 5) {
+      var isOn = (d.v === 1);
+      html +=
+        '<div class="womo-card" id="zb_dyn_card_' + d.i + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:14px;font-weight:700;">' + title + '</div>' +
+              '<div style="font-size:11px;color:var(--text-muted);" class="zb-dyn-rel-sub" id="zb_dyn_sub_' + d.i + '">' + (isOn ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI')) + '</div>' +
+              '<div style="font-size:10px;color:#fbbf24;font-weight:700;margin-top:2px;display:none;" class="zb-rel-scen-lbl"></div>' +
+            '</div>' +
+            '<button type="button" onclick="zbOpenScenarioModal(0)" class="zb-icon-btn" style="width:auto;padding:7px 10px;gap:4px;font-size:11px;font-weight:600;"><span>⏱️</span><span>' + (dict.zb_scen_btn || 'Senaryo') + '</span></button>' +
+            '<button type="button" id="zb_dyn_btn_' + d.i + '" onclick="zbToggleDevRel(' + d.i + ')" class="womo-btn-action zb-dyn-rel-btn' + (isOn ? ' active-orange' : '') + '" style="width:auto;min-width:86px;padding:8px 12px;font-size:12px;border-radius:10px;margin:0;">' + (dict.btn_toggle || 'Aç / Kapat') + '</button>' +
+          '</div>' +
+        '</div>';
+    } else if (d.r === 6) {
+      var isRgbOn = (d.v === 1);
+      html +=
+        '<div class="womo-card" id="zb_dyn_card_' + d.i + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:14px;font-weight:700;">' + title + '</div>' +
+              '<div style="font-size:11px;color:var(--text-muted);" class="zb-dyn-rgb-sub" id="zb_dyn_sub_' + d.i + '">' + (isRgbOn ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI')) + '</div>' +
+              '<div style="font-size:10px;color:#fbbf24;font-weight:700;margin-top:2px;display:none;" class="zb-rgb-scen-lbl"></div>' +
+            '</div>' +
+            '<button type="button" onclick="zbOpenScenarioModal(1)" class="zb-icon-btn" style="width:auto;padding:7px 10px;gap:4px;font-size:11px;font-weight:600;"><span>⏱️</span><span>' + (dict.zb_scen_btn || 'Senaryo') + '</span></button>' +
+            '<button type="button" id="zb_dyn_btn_' + d.i + '" onclick="zbToggleDevRgb(' + d.i + ')" class="womo-btn-action zb-dyn-rgb-btn' + (isRgbOn ? ' active-orange' : '') + '" style="width:auto;min-width:86px;padding:8px 12px;font-size:12px;border-radius:10px;margin:0;">' + (dict.btn_toggle || 'Aç / Kapat') + '</button>' +
+          '</div>' +
+          '<div class="zb-wheel-wrap" id="zb_wheel_' + d.i + '">' +
+            '<svg width="176" height="176" viewBox="0 0 176 176" style="position:absolute;inset:0;pointer-events:none;"><circle cx="88" cy="88" r="82" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/></svg>' +
+            '<div class="zb-wheel-ring"><div class="zb-wheel-hole"><div class="zb-wheel-center" id="zb_wheel_center_' + d.i + '" onclick="event.stopPropagation(); zbToggleDevRgb(' + d.i + ');"></div></div></div>' +
+            '<div class="zb-wheel-dot" id="zb_wheel_dot_' + d.i + '" style="left:170px;top:88px;"></div>' +
+          '</div>' +
+          '<div class="zb-rgb-badges">' +
+            '<div class="zb-rgb-pill"><span class="zb-rgb-tag" style="background:#ef4444;">R</span><span id="zb_val_r_' + d.i + '">' + zbState.r + '</span></div>' +
+            '<div class="zb-rgb-pill"><span class="zb-rgb-tag" style="background:#22c55e;">G</span><span id="zb_val_g_' + d.i + '">' + zbState.g + '</span></div>' +
+            '<div class="zb-rgb-pill"><span class="zb-rgb-tag" style="background:#3b82f6;">B</span><span id="zb_val_b_' + d.i + '">' + zbState.b + '</span></div>' +
+            '<button type="button" class="zb-swatch" style="background:#FFF3C4;width:24px;height:24px;margin-left:4px;" onclick="zbDevRgbPreset(' + d.i + ',255,220,160)"></button>' +
+          '</div>' +
+          '<div class="zb-color-row" style="margin-top:8px;"><span style="font-size:11px;color:var(--text-muted);">☀️</span>' +
+            '<input type="range" min="5" max="254" value="' + (zbState.lvl || 200) + '" onchange="zbDevRgbLevel(' + d.i + ',this.value)" style="flex:1;min-width:90px;accent-color:var(--accent-primary);">' +
+          '</div>' +
+        '</div>';
+    }
+  });
+  wrap.innerHTML = html;
+  shown.forEach(function(d) {
+    if (d.r === 6) {
+      zbAttachDevWheel(d.i);
+      zbUpdateDevWheel(d.i, zbState.r, zbState.g, zbState.b);
+    }
+  });
+}
+
+function zbToggleDevRel(idx) {
+  if (!zbEnsureBle()) return;
+  var dev = zbDeviceList.find(function(x){ return x.i === idx; });
+  var curOn = dev ? (dev.v === 1) : (zbState.rel === 1);
+  if (!curOn && !zbEnsureSystemOn()) return;
+  var nextOn = !curOn;
+  if (dev) dev.v = nextOn ? 1 : 0;
+  zbState.rel = nextOn ? 1 : 0;
+  zbState.relLockUntil = Date.now() + 1800;
+  var dict = I18N[currentLang] || I18N.tr;
+  var btn = document.getElementById('zb_dyn_btn_' + idx), sub = document.getElementById('zb_dyn_sub_' + idx);
+  if (sub) sub.innerText = nextOn ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI');
+  if (btn) btn.className = 'womo-btn-action zb-dyn-rel-btn' + (nextOn ? ' active-orange' : '');
+  sendBleCommand('zb:dev_rel:' + idx + ':' + (nextOn ? 'on' : 'off'));
+}
+
+function zbToggleDevRgb(idx) {
+  if (!zbEnsureBle()) return;
+  var dev = zbDeviceList.find(function(x){ return x.i === idx; });
+  var curOn = dev ? (dev.v === 1) : (zbState.rgbOn === 1);
+  if (!curOn && !zbEnsureSystemOn()) return;
+  var nextOn = !curOn;
+  if (dev) dev.v = nextOn ? 1 : 0;
+  zbState.rgbOn = nextOn ? 1 : 0;
+  zbState.rgbLockUntil = Date.now() + 1800;
+  var dict = I18N[currentLang] || I18N.tr;
+  var btn = document.getElementById('zb_dyn_btn_' + idx), sub = document.getElementById('zb_dyn_sub_' + idx);
+  if (sub) sub.innerText = nextOn ? ((dict.st_on || 'AÇIK') + ' • %' + Math.round((zbState.lvl || 254) * 100 / 254)) : (dict.st_off || 'KAPALI');
+  if (btn) btn.className = 'womo-btn-action zb-dyn-rgb-btn' + (nextOn ? ' active-orange' : '');
+  zbUpdateDevWheel(idx, zbState.r, zbState.g, zbState.b);
+  if (nextOn) {
+    if (!zbState.r && !zbState.g && !zbState.b) { zbState.r = 255; zbState.g = 220; zbState.b = 160; }
+    sendBleCommand('zb:dev_rgb:' + idx + ':' + zbState.r + ',' + zbState.g + ',' + zbState.b + ',' + (zbState.lvl || 200));
+  } else {
+    sendBleCommand('zb:dev_rgb:' + idx + ':off');
+  }
+}
+
+function zbDevRgbPreset(idx, r, g, b) {
+  if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+  var dev = zbDeviceList.find(function(x){ return x.i === idx; });
+  if (dev) dev.v = 1;
+  zbState.r = r; zbState.g = g; zbState.b = b; zbState.rgbOn = 1;
+  zbState.rgbLockUntil = Date.now() + 1800;
+  zbUpdateDevWheel(idx, r, g, b);
+  sendBleCommand('zb:dev_rgb:' + idx + ':' + r + ',' + g + ',' + b + ',' + (zbState.lvl || 200));
+}
+
+function zbDevRgbLevel(idx, v) {
+  if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+  var dev = zbDeviceList.find(function(x){ return x.i === idx; });
+  if (dev) dev.v = 1;
+  zbState.lvl = parseInt(v, 10) || 200; zbState.rgbOn = 1;
+  zbState.rgbLockUntil = Date.now() + 1800;
+  if (!zbState.r && !zbState.g && !zbState.b) { zbState.r = 255; zbState.g = 220; zbState.b = 160; }
+  zbUpdateDevWheel(idx, zbState.r, zbState.g, zbState.b);
+  sendBleCommand('zb:dev_rgb:' + idx + ':' + zbState.r + ',' + zbState.g + ',' + zbState.b + ',' + zbState.lvl);
+}
+
+function zbUpdateDevWheel(idx, r, g, b) {
+  var cEl = document.getElementById('zb_wheel_center_' + idx);
+  var dEl = document.getElementById('zb_wheel_dot_' + idx);
+  var vr = document.getElementById('zb_val_r_' + idx), vg = document.getElementById('zb_val_g_' + idx), vb = document.getElementById('zb_val_b_' + idx);
+  if (vr) vr.innerText = r; if (vg) vg.innerText = g; if (vb) vb.innerText = b;
+  var col = 'rgb(' + r + ',' + g + ',' + b + ')';
+  if (cEl) { cEl.style.background = col; cEl.style.boxShadow = zbState.rgbOn ? ('0 0 24px ' + col) : 'none'; cEl.style.opacity = zbState.rgbOn ? '1' : '0.45'; }
+  if (dEl) {
+    var deg = zbRgbToHueDeg(r, g, b), rad = (deg - 90) * Math.PI / 180;
+    dEl.style.left = (88 + 82 * Math.cos(rad)).toFixed(1) + 'px';
+    dEl.style.top  = (88 + 82 * Math.sin(rad)).toFixed(1) + 'px';
+    dEl.style.background = col; dEl.style.boxShadow = '0 0 10px ' + col;
+  }
+}
+
+function zbAttachDevWheel(idx) {
+  var wheel = document.getElementById('zb_wheel_' + idx);
+  if (!wheel || wheel.dataset.bound) return;
+  wheel.dataset.bound = '1';
+  var dragging = false, lastSend = 0;
+  function pick(e, forceSend) {
+    var rect = wheel.getBoundingClientRect();
+    var dx = e.clientX - (rect.left + rect.width / 2), dy = e.clientY - (rect.top + rect.height / 2);
+    if (!dragging && Math.hypot(dx, dy) < 34) return;
+    var deg = (Math.atan2(dy, dx) * 180 / Math.PI + 90 + 360) % 360;
+    var rgb = zbHueDegToRgb(deg);
+    zbState.r = rgb[0]; zbState.g = rgb[1]; zbState.b = rgb[2]; zbState.rgbOn = 1;
+    zbState.rgbLockUntil = Date.now() + 1800;
+    var dev = zbDeviceList.find(function(x){ return x.i === idx; }); if (dev) dev.v = 1;
+    zbUpdateDevWheel(idx, zbState.r, zbState.g, zbState.b);
+    var now = Date.now();
+    if ((forceSend || now - lastSend > 200) && isBleConnected) {
+      lastSend = now;
+      sendBleCommand('zb:dev_rgb:' + idx + ':' + zbState.r + ',' + zbState.g + ',' + zbState.b + ',' + (zbState.lvl || 200));
+    }
+  }
+  wheel.addEventListener('pointerdown', function(e) {
+    var rect = wheel.getBoundingClientRect();
+    if (Math.hypot(e.clientX - (rect.left + rect.width / 2), e.clientY - (rect.top + rect.height / 2)) < 32) return;
+    if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+    dragging = true;
+    try { wheel.setPointerCapture(e.pointerId); } catch(err) {}
+    pick(e, false);
+  });
+  wheel.addEventListener('pointermove', function(e) { if (dragging) pick(e, false); });
+  wheel.addEventListener('pointerup', function(e) { if (dragging) { dragging = false; pick(e, true); } });
+  wheel.addEventListener('pointercancel', function() { dragging = false; });
+}
+var currentZbScenIdx = 0;
+function zbSyncTimeToEsp() {
+  if (!isBleConnected) return;
+  var d = new Date();
+  var secOfDay = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+  sendBleCommand('time:' + secOfDay);
+}
+function zbOpenScenarioModal(idx) {
+  if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+  currentZbScenIdx = idx;
+  var dict = I18N[currentLang] || I18N.tr;
+  var titleEl = document.getElementById(idx === 0 ? 'zb_rel_title' : 'zb_rgb_title');
+  var modalTitle = document.getElementById('zbScenTitle');
+  if (modalTitle) modalTitle.innerText = (titleEl ? titleEl.innerText : 'Zigbee') + ' (' + (dict.zb_scen_btn || 'Senaryo') + ')';
+  var cycEn = document.getElementById('zb_cyc_en');
+  if (cycEn) cycEn.checked = (idx === 0) ? !!zbState.relScen : !!zbState.rgbScen;
+  var sh = (idx === 0) ? (zbState.relSched || [0, 1140, 1410]) : (zbState.rgbSched || [0, 1140, 1410]);
+  var fmtHm = function(m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; };
+  var shEn = document.getElementById('zb_sched_en'); if (shEn) shEn.checked = (sh[0] === 1);
+  var shOn = document.getElementById('zb_sched_on'); if (shOn) shOn.value = fmtHm(sh[1] || 1140);
+  var shOff = document.getElementById('zb_sched_off'); if (shOff) shOff.value = fmtHm(sh[2] || 1410);
+  document.getElementById('zb-scen-modal').style.display = 'flex';
+}
+function zbSaveScenario() {
+  if (!zbEnsureBle()) return;
+  var dict = I18N[currentLang] || I18N.tr;
+  var cycChecked = document.getElementById('zb_cyc_en').checked;
+  var schedChecked = document.getElementById('zb_sched_en').checked;
+  if (cycChecked) {
+    var isOnNow = (currentZbScenIdx === 0) ? (zbState.rel === 1) : (zbState.rgbOn === 1);
+    if (!isOnNow) {
+      showA(dict.msg_err || 'Hata', dict.msg_relay_must_be_on || 'Döngü için önce cihazı açın!', false);
+      return;
+    }
+    var onVal = parseInt(document.getElementById('zb_scen_on_val').value, 10) || 1;
+    var onUnit = parseInt(document.getElementById('zb_scen_on_unit').value, 10) || 60;
+    var offVal = parseInt(document.getElementById('zb_scen_off_val').value, 10) || 1;
+    var offUnit = parseInt(document.getElementById('zb_scen_off_unit').value, 10) || 60;
+    sendBleCommand('zb:scen:' + currentZbScenIdx + ':' + Math.max(5, Math.min(43200, onVal * onUnit)) + ':' + Math.max(5, Math.min(43200, offVal * offUnit)));
+  } else {
+    sendBleCommand('zb:scen:' + currentZbScenIdx + ':0:0');
+  }
+  zbSyncTimeToEsp();
+  var parseHm = function(v, defM) {
+    if (!v || v.indexOf(':') === -1) return defM;
+    var p = v.split(':'); return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+  };
+  var onM = parseHm(document.getElementById('zb_sched_on').value, 1140);
+  var offM = parseHm(document.getElementById('zb_sched_off').value, 1410);
+  setTimeout(function() {
+    sendBleCommand('zb:sched:' + currentZbScenIdx + ':' + (schedChecked ? 1 : 0) + ':' + onM + ':' + offM);
+  }, 60);
+  document.getElementById('zb-scen-modal').style.display = 'none';
+  showA(dict.msg_success, (dict.zb_scen_btn || 'Senaryo') + ' ✓', true);
+}
+function zbEnsureBle() {
+  if (!isBleConnected || !rxCharacteristic) {
+    showA('Bluetooth Bağlı Değil', 'Lütfen önce sağ üstten Bluetooth (Karavan_BLE) bağlantısını kurun.', false);
+    return false;
+  }
+  return true;
+}
+function zbPair() {
+  if (!zbEnsureBle()) return;
+  var badge = document.getElementById('zb_badge');
+  var pairBtn = document.getElementById('zb_pair_btn');
+  if (zbState.pj) {
+    zbState.pj = 0;
+    zbExpectNewDevice = false;
+    sendBleCommand('zb:close');
+    if (pairBtn) { pairBtn.className = 'womo-btn-action'; pairBtn.innerText = '+ Ürün Ekle (60s)'; }
+    showA('Zigbee', 'Eşleştirme penceresi kapatıldı.', true);
+  } else {
+    zbState.pj = 1;
+    zbExpectNewDevice = true;
+    sendBleCommand('zb:pair:60');
+    if (badge) { badge.className = 'truma-badge wait'; badge.innerText = 'Eşleşme Açık (60s)'; }
+    if (pairBtn) { pairBtn.className = 'womo-btn-action active-orange'; pairBtn.innerText = 'Durdur (60s)'; }
+    showA('Zigbee Eşleştirme Açık', '60 saniye boyunca yeni cihazın eşleştirme tuşuna 5 sn basılı tutun.', true);
+  }
+}
+function zbEnsureSystemOn() {
+  var sysActive = isSystemOn || (!(relayLockUntil['sistem'] && Date.now() < relayLockUntil['sistem']) && lastStatusData && (lastStatusData.sistem === 'on' || lastStatusData.sistem === true || lastStatusData.sistem === 1));
+  if (!sysActive) {
+    var dict = I18N[currentLang] || I18N.tr;
+    showA(dict.msg_sys_off, dict.msg_sys_off_desc, false);
+    return false;
+  }
+  return true;
+}
+function zbToggleRel() {
+  if (!zbEnsureBle()) return;
+  if (!zbState.rel && !zbEnsureSystemOn()) return;
+  var next = zbState.rel ? 'off' : 'on';
+  zbState.rel = (next === 'on') ? 1 : 0;
+  zbState.relLockUntil = Date.now() + 1800;
+  var dict = I18N[currentLang] || I18N.tr;
+  var relBtn = document.getElementById('zb_rel_btn'), relSub = document.getElementById('zb_rel_sub');
+  if (relSub) relSub.innerText = zbState.rel ? (dict.st_on || 'AÇIK') : (dict.st_off || 'KAPALI');
+  if (relBtn) relBtn.className = 'womo-btn-action' + (zbState.rel ? ' active-orange' : '');
+  sendBleCommand('zb:rel:' + next);
+}
+function zbPaintRgbOptimistic() {
+  var dict = I18N[currentLang] || I18N.tr;
+  var rgbBtn = document.getElementById('zb_rgb_btn'), rgbSub = document.getElementById('zb_rgb_sub');
+  if (rgbSub) rgbSub.innerText = zbState.rgbOn ? ((dict.st_on || 'AÇIK') + ' • %' + Math.round((zbState.lvl || 254) * 100 / 254)) : (dict.st_off || 'KAPALI');
+  if (rgbBtn) rgbBtn.className = 'womo-btn-action' + (zbState.rgbOn ? ' active-orange' : '');
+  zbUpdateWheelVisual(zbState.r, zbState.g, zbState.b);
+}
+function zbRgbToHueDeg(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  if (d === 0) return 35;
+  var h = (max === r) ? ((g - b) / d + (g < b ? 6 : 0)) : (max === g ? ((b - r) / d + 2) : ((r - g) / d + 4));
+  return Math.round(h * 60) % 360;
+}
+function zbHueDegToRgb(deg) {
+  var h = ((deg % 360) + 360) % 360 / 60;
+  var x = Math.round(255 * (1 - Math.abs((h % 2) - 1)));
+  if (h < 1) return [255, x, 0];
+  if (h < 2) return [x, 255, 0];
+  if (h < 3) return [0, 255, x];
+  if (h < 4) return [0, x, 255];
+  if (h < 5) return [x, 0, 255];
+  return [255, 0, x];
+}
+function zbUpdateWheelVisual(r, g, b) {
+  var cEl = document.getElementById('zb_wheel_center');
+  var dEl = document.getElementById('zb_wheel_dot');
+  var vr = document.getElementById('zb_val_r'), vg = document.getElementById('zb_val_g'), vb = document.getElementById('zb_val_b');
+  if (vr) vr.innerText = r;
+  if (vg) vg.innerText = g;
+  if (vb) vb.innerText = b;
+  var col = 'rgb(' + r + ',' + g + ',' + b + ')';
+  if (cEl) {
+    cEl.style.background = col;
+    cEl.style.boxShadow = zbState.rgbOn ? ('0 0 24px ' + col) : 'none';
+    cEl.style.opacity = zbState.rgbOn ? '1' : '0.45';
+  }
+  if (dEl) {
+    var deg = zbRgbToHueDeg(r, g, b);
+    var rad = (deg - 90) * Math.PI / 180;
+    dEl.style.left = (88 + 82 * Math.cos(rad)).toFixed(1) + 'px';
+    dEl.style.top  = (88 + 82 * Math.sin(rad)).toFixed(1) + 'px';
+    dEl.style.background = col;
+    dEl.style.boxShadow = '0 0 10px ' + col;
+  }
+}
+(function initZbColorWheel() {
+  var wheel = document.getElementById('zb_color_wheel');
+  if (!wheel) return;
+  var dragging = false;
+  var lastSend = 0;
+  function pickFromEvent(e, forceSend) {
+    var rect = wheel.getBoundingClientRect();
+    var dx = e.clientX - (rect.left + rect.width / 2);
+    var dy = e.clientY - (rect.top + rect.height / 2);
+    var dist = Math.hypot(dx, dy);
+    if (!dragging && dist < 34) return;
+    var deg = (Math.atan2(dy, dx) * 180 / Math.PI + 90 + 360) % 360;
+    var rgb = zbHueDegToRgb(deg);
+    zbState.r = rgb[0]; zbState.g = rgb[1]; zbState.b = rgb[2]; zbState.rgbOn = 1;
+    zbState.rgbLockUntil = Date.now() + 1800;
+    zbPaintRgbOptimistic();
+    var now = Date.now();
+    if ((forceSend || now - lastSend > 200) && isBleConnected) {
+      lastSend = now;
+      sendBleCommand('zb:rgb:' + zbState.r + ',' + zbState.g + ',' + zbState.b + ',' + (zbState.lvl || 200));
+    }
+  }
+  wheel.addEventListener('pointerdown', function(e) {
+    var rect = wheel.getBoundingClientRect();
+    var dist = Math.hypot(e.clientX - (rect.left + rect.width / 2), e.clientY - (rect.top + rect.height / 2));
+    if (dist < 32) return;
+    if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+    dragging = true;
+    try { wheel.setPointerCapture(e.pointerId); } catch(err) {}
+    pickFromEvent(e, false);
+  });
+  wheel.addEventListener('pointermove', function(e) { if (dragging) pickFromEvent(e, false); });
+  wheel.addEventListener('pointerup', function(e) { if (dragging) { dragging = false; pickFromEvent(e, true); } });
+  wheel.addEventListener('pointercancel', function() { dragging = false; });
+})();
+function zbRgbToggle() {
+  if (!zbEnsureBle()) return;
+  if (!zbState.rgbOn && !zbEnsureSystemOn()) return;
+  zbState.rgbLockUntil = Date.now() + 1800;
+  if (zbState.rgbOn) {
+    zbState.rgbOn = 0;
+    zbPaintRgbOptimistic();
+    sendBleCommand('zb:rgb:off');
+  } else {
+    if (!zbState.r && !zbState.g && !zbState.b) { zbState.r = 255; zbState.g = 220; zbState.b = 160; }
+    zbState.rgbOn = 1;
+    zbPaintRgbOptimistic();
+    sendBleCommand('zb:rgb:' + zbState.r + ',' + zbState.g + ',' + zbState.b + ',' + (zbState.lvl || 200));
+  }
+}
+function zbRgbPreset(r, g, b) {
+  if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+  zbState.rgbLockUntil = Date.now() + 1800;
+  zbState.r = r; zbState.g = g; zbState.b = b; zbState.rgbOn = 1;
+  zbPaintRgbOptimistic();
+  sendBleCommand('zb:rgb:' + r + ',' + g + ',' + b + ',' + (zbState.lvl || 200));
+}
+function zbRgbLevel(v) {
+  if (!zbEnsureBle() || !zbEnsureSystemOn()) return;
+  zbState.rgbLockUntil = Date.now() + 1800;
+  zbState.lvl = parseInt(v, 10) || 200;
+  zbState.rgbOn = 1;
+  zbPaintRgbOptimistic();
+  if (!zbState.r && !zbState.g && !zbState.b) { zbState.r = 255; zbState.g = 220; zbState.b = 160; }
+  sendBleCommand('zb:rgb:' + zbState.r + ',' + zbState.g + ',' + zbState.b + ',' + zbState.lvl);
 }
 
 // ==========================================
@@ -3619,6 +5022,7 @@ function updateAlarmUI(aSt, aT, isMuted) {
 // ==========================================
 // KONTROL AKSİYONLARI (RELAY & DIMMER)
 // ==========================================
+var relayLockUntil = {};
 function toggleRelay(id) {
   var dict = I18N[currentLang] || I18N.tr;
   if (id !== 'sistem' && !isSystemOn) {
@@ -3631,8 +5035,18 @@ function toggleRelay(id) {
   var wantOn = false;
   if (id === 'sistem') {
     wantOn = !isSystemOn;
+    isSystemOn = wantOn;
+    updateSystemSwitchUI(wantOn);
+    if (!wantOn) {
+      zbState.rel = 0; zbState.rgbOn = 0; zbState.relScen = false; zbState.rgbScen = false;
+      zbState.relLockUntil = Date.now() + 2000;
+      zbState.rgbLockUntil = Date.now() + 2000;
+      var relBtn = document.getElementById('zb_rel_btn'), relSub = document.getElementById('zb_rel_sub');
+      if (relSub) relSub.innerText = dict.st_off || 'KAPALI';
+      if (relBtn) relBtn.className = 'womo-btn-action';
+      if (typeof zbPaintRgbOptimistic === 'function') zbPaintRgbOptimistic();
+    }
   } else if (id === 'r0') {
-    // Fiziki Röle 1: Su Pompası (Hidrofor)
     var pumpBtn = document.getElementById('btn_pump');
     var isPumpOn = pumpBtn ? (pumpBtn.classList.contains('active-orange') || pumpBtn.classList.contains('active-magenta') || pumpBtn.classList.contains('active-blue')) : false;
     wantOn = !isPumpOn;
@@ -3641,19 +5055,29 @@ function toggleRelay(id) {
       relayBusy[id] = false;
       return;
     }
+    updatePumpUI(wantOn);
   } else if (id === 'r1') {
-    // Fiziki Röle 2: İnvertör (220V)
     var invBtn = document.getElementById('btn_inverter');
     var isInvOn = invBtn ? (invBtn.classList.contains('active-orange') || invBtn.classList.contains('active-magenta')) : false;
     wantOn = !isInvOn;
+    updateInverterUI(wantOn);
   } else {
     var card = document.getElementById('card_' + id);
     var wasOn = card ? card.classList.contains('active') : false;
     wantOn = !wasOn;
+    if (card) {
+      if (wantOn) card.classList.add('active');
+      else card.classList.remove('active');
+    }
+    var swEl = document.getElementById('sw_' + id);
+    var stEl = document.getElementById('st_' + id);
+    if (swEl) swEl.innerText = wantOn ? dict.on : dict.off;
+    if (stEl) stEl.innerText = wantOn ? dict.on : dict.off;
   }
 
+  relayLockUntil[id] = Date.now() + 900;
   sendBleCommand('cihaz:' + id + ':' + (wantOn ? 'on' : 'off'));
-  setTimeout(function() { relayBusy[id] = false; }, 350);
+  setTimeout(function() { relayBusy[id] = false; }, 120);
 }
 
 var pwmTimers = {};
@@ -3687,8 +5111,17 @@ function eR(e, id) {
 function cR() { clearTimeout(rT); }
 
 function openTimerModal(id, name) {
-  currentTimerId = id;
   var dict = I18N[currentLang] || I18N.tr;
+  if (id && id.startsWith('r')) {
+    var idx = parseInt(id.substring(1), 10);
+    var isOn = (lastStatusData && lastStatusData.r && lastStatusData.r[idx] == 1);
+    var hasTimer = (lastStatusData && lastStatusData.rt && lastStatusData.rt[idx] > 0);
+    if (!isOn && !hasTimer) {
+      showA(dict.msg_err || 'Hata', dict.msg_relay_must_be_on || 'Süre kurmak için önce röleyi açın!', false);
+      return;
+    }
+  }
+  currentTimerId = id;
   document.getElementById('timerTitle').innerText = name + ' (' + dict.timer + ')';
   document.getElementById('timer-modal').style.display = 'flex';
 }
@@ -3736,28 +5169,21 @@ function susturGasAlarmDirect() {
     kapatAlarmModalAc();
     return;
   }
-  isGasSilenced = true;
   sendBleCommand('alarm:gaz_sustur:' + p);
-  var gM = document.getElementById('gas-modal'); if (gM) gM.style.display = 'none';
-  var pM = document.getElementById('pass-modal'); if (pM) pM.style.display = 'none';
-  var dict = I18N[currentLang] || I18N.tr;
-  showA(dict.msg_success, dict.msg_gas_silent, true);
 }
 function sifreGonder() {
   var p = document.getElementById('alarmInputPass').value.trim();
-  var dict = I18N[currentLang] || I18N.tr;
+  if (!p) {
+    var dict = I18N[currentLang] || I18N.tr;
+    showA(dict.msg_err || 'Hata', 'Lütfen alarm şifresini girin!', false);
+    return;
+  }
   var gasVisible = (document.getElementById('gas-modal').style.display === 'flex');
   if (gasVisible) {
-    isGasSilenced = true;
     sendBleCommand('alarm:gaz_sustur:' + p);
-    document.getElementById('pass-modal').style.display = 'none';
-    document.getElementById('gas-modal').style.display = 'none';
-    showA(dict.msg_success, dict.msg_gas_silent, true);
     return;
   }
   sendBleCommand('alarm:kapat:' + p);
-  document.getElementById('pass-modal').style.display = 'none';
-  showA(dict.msg_success, dict.msg_alarm_off, true);
 }
 
 // ==========================================
@@ -3922,6 +5348,33 @@ function applyConfigToUI(cfg) {
   if (cfg.alPass !== undefined && document.getElementById('cfg_al_pass')) document.getElementById('cfg_al_pass').value = cfg.alPass;
   if (cfg.alCikis !== undefined && document.getElementById('cfg_al_cikis')) document.getElementById('cfg_al_cikis').value = cfg.alCikis;
   if (cfg.alGiris !== undefined && document.getElementById('cfg_al_giris')) document.getElementById('cfg_al_giris').value = cfg.alGiris;
+  if (cfg.sTemp !== undefined && document.getElementById('cfg_s_temp')) document.getElementById('cfg_s_temp').value = cfg.sTemp;
+  if (cfg.sDoor !== undefined && document.getElementById('cfg_s_door')) document.getElementById('cfg_s_door').value = cfg.sDoor;
+  if (cfg.sPir  !== undefined && document.getElementById('cfg_s_pir'))  document.getElementById('cfg_s_pir').value  = cfg.sPir;
+  if (cfg.sGas  !== undefined && document.getElementById('cfg_s_gas'))  document.getElementById('cfg_s_gas').value  = cfg.sGas;
+  if (cfg.zbRelEn !== undefined && document.getElementById('cfg_zb_rel_en')) document.getElementById('cfg_zb_rel_en').checked = !!cfg.zbRelEn;
+  if (cfg.zbRgbEn !== undefined && document.getElementById('cfg_zb_rgb_en')) document.getElementById('cfg_zb_rgb_en').checked = !!cfg.zbRgbEn;
+  if (cfg.zbRelNm && document.getElementById('cfg_zb_rel_nm')) document.getElementById('cfg_zb_rel_nm').value = safeDecodeName(cfg.zbRelNm);
+  if (cfg.zbRgbNm && document.getElementById('cfg_zb_rgb_nm')) document.getElementById('cfg_zb_rgb_nm').value = safeDecodeName(cfg.zbRgbNm);
+  applySensorVisibility(cfg);
+}
+
+function applySensorVisibility(cfg) {
+  cfg = cfg || {};
+  var boxDoor = document.getElementById('box_ind_door');
+  var boxPir  = document.getElementById('box_ind_pir');
+  var boxGas  = document.getElementById('box_ind_gas');
+  var cardZbRel = document.getElementById('card-zb-rel');
+  var cardZbRgb = document.getElementById('card-zb-rgb');
+  var relTit = document.getElementById('zb_rel_title');
+  var rgbTit = document.getElementById('zb_rgb_title');
+  if (boxDoor) boxDoor.style.display = ((cfg.sDoor || 'zb') !== 'none') ? 'flex' : 'none';
+  if (boxPir)  boxPir.style.display  = ((cfg.sPir  || 'both') !== 'none') ? 'flex' : 'none';
+  if (boxGas)  boxGas.style.display  = ((cfg.sGas  || 'both') !== 'none') ? 'flex' : 'none';
+  if (cardZbRel) cardZbRel.style.display = cfg.zbRelEn ? 'block' : 'none';
+  if (cardZbRgb) cardZbRgb.style.display = cfg.zbRgbEn ? 'block' : 'none';
+  if (relTit && cfg.zbRelNm) relTit.innerText = safeDecodeName(cfg.zbRelNm);
+  if (rgbTit && cfg.zbRgbNm) rgbTit.innerText = safeDecodeName(cfg.zbRgbNm);
 }
 
 // ==========================================
@@ -3942,6 +5395,14 @@ function kaydetAyarlar() {
     alPass: document.getElementById('cfg_al_pass').value,
     alCikis: parseInt(document.getElementById('cfg_al_cikis').value) || 30,
     alGiris: parseInt(document.getElementById('cfg_al_giris').value) || 30,
+    sTemp: document.getElementById('cfg_s_temp') ? document.getElementById('cfg_s_temp').value : 'zb',
+    sDoor: document.getElementById('cfg_s_door') ? document.getElementById('cfg_s_door').value : 'zb',
+    sPir:  document.getElementById('cfg_s_pir')  ? document.getElementById('cfg_s_pir').value  : 'both',
+    sGas:  document.getElementById('cfg_s_gas')  ? document.getElementById('cfg_s_gas').value  : 'both',
+    zbRelEn: document.getElementById('cfg_zb_rel_en') ? document.getElementById('cfg_zb_rel_en').checked : false,
+    zbRgbEn: document.getElementById('cfg_zb_rgb_en') ? document.getElementById('cfg_zb_rgb_en').checked : false,
+    zbRelNm: safeDecodeName(document.getElementById('cfg_zb_rel_nm') ? document.getElementById('cfg_zb_rel_nm').value.trim() : '') || 'ZKM02 Zigbee Röle',
+    zbRgbNm: safeDecodeName(document.getElementById('cfg_zb_rgb_nm') ? document.getElementById('cfg_zb_rgb_nm').value.trim() : '') || 'ZLK-03 Zigbee RGB LED',
     lang: currentLang,
     gMod: true,
     rEn: [], rNm: [], pEn: [], pNm: []
@@ -3964,6 +5425,14 @@ function kaydetAyarlar() {
   payload += 'alPass=' + cfgObj.alPass + ';';
   payload += 'alCikis=' + cfgObj.alCikis + ';';
   payload += 'alGiris=' + cfgObj.alGiris + ';';
+  payload += 'sTemp=' + cfgObj.sTemp + ';';
+  payload += 'sDoor=' + cfgObj.sDoor + ';';
+  payload += 'sPir=' + cfgObj.sPir + ';';
+  payload += 'sGas=' + cfgObj.sGas + ';';
+  payload += 'zbRelEn=' + (cfgObj.zbRelEn ? '1' : '0') + ';';
+  payload += 'zbRgbEn=' + (cfgObj.zbRgbEn ? '1' : '0') + ';';
+  payload += 'zbRelNm=' + encodeURIComponent(cfgObj.zbRelNm) + ';';
+  payload += 'zbRgbNm=' + encodeURIComponent(cfgObj.zbRgbNm) + ';';
   payload += 'lang=' + cfgObj.lang + ';';
   payload += 'gMod=1;';
 
