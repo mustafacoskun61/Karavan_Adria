@@ -1,5 +1,5 @@
-// Adria Karavan PWA Service Worker (Offline Cache)
-const CACHE_NAME = 'adria-karavan-v7';
+// Adria Karavan PWA Service Worker (Network-First + Offline Cache)
+const CACHE_NAME = 'adria-karavan-zigbee-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -27,11 +27,16 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
+    fetch(event.request).then((networkResponse) => {
+      if (networkResponse && networkResponse.status === 200) {
+        const respClone = networkResponse.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, respClone));
+      }
+      return networkResponse;
     }).catch(() => {
-      return caches.match('./index.html');
+      return caches.match(event.request).then((cached) => cached || caches.match('./index.html'));
     })
   );
 });
