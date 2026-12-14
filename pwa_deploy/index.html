@@ -1668,6 +1668,31 @@
           </button>
         </div>
       </form>
+
+      <!-- Hakkında / Sürüm Bilgisi -->
+      <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.19</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
+          <div style="display:flex; justify-content:space-between;">
+            <span data-i18n="about_app_name">Uygulama</span>
+            <span style="color:var(--text-primary); font-weight:600;">Adria Karavan Kontrol</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.19 (zigbee-v19)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
+            <span id="pwa_build_date" style="color:var(--text-primary); font-weight:600;">2026-12-14</span>
+          </div>
+        </div>
+        <button type="button" onclick="refreshPwaApp()" class="womo-btn-action" style="margin-top:12px; width:100%; background:rgba(255,255,255,0.06); color:var(--text-primary); border:1px solid rgba(255,255,255,0.1); padding:10px; font-size:12px;">
+          <span data-i18n="about_refresh_btn">Güncellemeleri Kontrol Et / Önbelleği Yenile</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1969,6 +1994,11 @@ var I18N = {
     exit_delay: "Çıkış Gecikmesi (sn)",
     entry_delay: "Giriş Gecikmesi (sn)",
     save_settings: "Ayarları Kaydet",
+    about_title: "Hakkında",
+    about_app_name: "Uygulama",
+    about_version_lbl: "Sürüm / Önbellek",
+    about_date_lbl: "Güncelleme Tarihi",
+    about_refresh_btn: "Güncellemeleri Kontrol Et / Önbelleği Yenile",
     on: "Açık",
     off: "Kapalı",
     timer: "Zamanlayıcı",
@@ -2184,6 +2214,11 @@ var I18N = {
     exit_delay: "Exit Delay (sec)",
     entry_delay: "Entry Delay (sec)",
     save_settings: "Save Settings",
+    about_title: "About",
+    about_app_name: "Application",
+    about_version_lbl: "Version / Cache",
+    about_date_lbl: "Build Date",
+    about_refresh_btn: "Check Updates / Clear Cache",
     on: "On",
     off: "Off",
     timer: "Timer",
@@ -2399,6 +2434,11 @@ var I18N = {
     exit_delay: "Ausgangsverzögerung (s)",
     entry_delay: "Eingangsverzögerung (s)",
     save_settings: "Einstellungen speichern",
+    about_title: "Über",
+    about_app_name: "Anwendung",
+    about_version_lbl: "Version / Cache",
+    about_date_lbl: "Stand",
+    about_refresh_btn: "Updates prüfen / Cache leeren",
     on: "Ein",
     off: "Aus",
     timer: "Timer",
@@ -2614,6 +2654,11 @@ var I18N = {
     exit_delay: "Retardo Salida (s)",
     entry_delay: "Retardo Entrada (s)",
     save_settings: "Guardar Ajustes",
+    about_title: "Acerca de",
+    about_app_name: "Aplicación",
+    about_version_lbl: "Versión / Caché",
+    about_date_lbl: "Fecha",
+    about_refresh_btn: "Buscar actualizaciones / Limpiar caché",
     on: "Encendido",
     off: "Apagado",
     timer: "Temporizador",
@@ -2829,6 +2874,11 @@ var I18N = {
     exit_delay: "Ritardo Uscita (s)",
     entry_delay: "Ritardo Entrata (s)",
     save_settings: "Salva Impostazioni",
+    about_title: "Informazioni",
+    about_app_name: "Applicazione",
+    about_version_lbl: "Versione / Cache",
+    about_date_lbl: "Data",
+    about_refresh_btn: "Verifica aggiornamenti / Svuota cache",
     on: "Acceso",
     off: "Spento",
     timer: "Timer",
@@ -5595,10 +5645,35 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
+const PWA_APP_VERSION = 'v1.19';
+const PWA_CACHE_TAG = 'zigbee-v19';
+const PWA_BUILD_DATE = '2026-12-14';
+(function initAboutInfo() {
+  var b = document.getElementById('pwa_version_badge');
+  var d = document.getElementById('pwa_version_detail');
+  var dt = document.getElementById('pwa_build_date');
+  if (b) b.textContent = PWA_APP_VERSION;
+  if (d) d.textContent = PWA_APP_VERSION + ' (' + PWA_CACHE_TAG + ')';
+  if (dt) dt.textContent = PWA_BUILD_DATE;
+})();
+window.refreshPwaApp = async function() {
+  try {
+    if ('caches' in window) {
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function(k) { return caches.delete(k); }));
+    }
+    if ('serviceWorker' in navigator) {
+      var regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(function(r) { return r.unregister(); }));
+    }
+  } catch (e) { console.warn('Refresh PWA err:', e); }
+  window.location.reload();
+};
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
       navigator.serviceWorker.register('sw.js').then(function(reg) {
         console.log('SW Registered:', reg.scope);
+        if (reg.update) reg.update();
       }).catch(function(err) {
         console.warn('SW Fail:', err);
       });
