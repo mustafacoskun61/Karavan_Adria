@@ -1673,7 +1673,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.23</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.24</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1682,7 +1682,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.23 (zigbee-v23)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.24 (zigbee-v24)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -3512,6 +3512,9 @@ async function connectBleDevice(dev) {
   if (!dev || !dev.gatt) return false;
   try {
     updateBleUI(false, (I18N[currentLang] && I18N[currentLang].ble_connecting) || "Bağlanıyor...");
+    bleIncomingBuffer = '';
+    bleWriteQueue = [];
+    isBleWriting = false;
     bleDevice = dev;
     bleDevice.removeEventListener('gattserverdisconnected', onBleDisconnected);
     bleDevice.addEventListener('gattserverdisconnected', onBleDisconnected);
@@ -3644,6 +3647,7 @@ async function onBleDisconnected() {
   isBleAuthenticated = false;
   rxCharacteristic = null;
   txCharacteristic = null;
+  bleIncomingBuffer = '';
   bleWriteQueue = [];
   isBleWriting = false;
   updateBleUI(false, (I18N[currentLang] && I18N[currentLang].ble_disconnected_short) || "Koptu");
@@ -3741,6 +3745,8 @@ function handleBleNotification(event) {
 
 function parseBleMessage(msg) {
   try {
+    var jStart = msg.indexOf('{"type":');
+    if (jStart > 0) msg = msg.substring(jStart);
     var data = JSON.parse(msg);
     var dict = I18N[currentLang] || I18N.tr;
 
@@ -5823,8 +5829,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.23';
-const PWA_CACHE_TAG = 'zigbee-v23';
+const PWA_APP_VERSION = 'v1.24';
+const PWA_CACHE_TAG = 'zigbee-v24';
 const PWA_BUILD_DATE = '2026-12-14';
 var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
 function sendNativeAlert(key, title, body, urgent) {
