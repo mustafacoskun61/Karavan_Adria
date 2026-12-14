@@ -1673,7 +1673,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.22</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.23</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1682,7 +1682,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.22 (zigbee-v22)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.23 (zigbee-v23)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -2022,6 +2022,16 @@ var I18N = {
     zb_pair_open_title: "Zigbee Eşleştirme Açık",
     zb_pair_opened: "60 saniye boyunca yeni cihazın eşleştirme tuşuna 5 sn basılı tutun.",
     zb_show_title: "Aydınlatmada Göster",
+    crit_gas_title: "🚨 GAZ KAÇAĞI ALARMI!",
+    crit_gas_body: "Karavanda tehlikeli gaz algılandı! Derhal havalandırın ve vanaları kapatın.",
+    crit_alarm_title: "🚨 GÜVENLİK ALARMI ÇALIYOR!",
+    crit_alarm_body: "Karavanda izinsiz giriş veya hareket algılandı! Lütfen kontrol edin.",
+    crit_bat_title: "⚠️ Kritik Akü Seviyesi",
+    crit_bat_body: "Akü seviyesi kritik düzeyde: %{pct} ({v}V)",
+    crit_fresh_title: "💧 Kritik Temiz Su",
+    crit_fresh_body: "Temiz su deposu bitmek üzere: %{pct}",
+    crit_grey_title: "⚠️ Pis Su Deposu Doluyor",
+    crit_grey_body: "Pis su deposu dolmak üzere: %{pct}",
     on: "Açık",
     off: "Kapalı",
     timer: "Zamanlayıcı",
@@ -2265,6 +2275,16 @@ var I18N = {
     zb_pair_open_title: "Zigbee Pairing Open",
     zb_pair_opened: "Hold the pairing button on the new device for 5 seconds within 60s.",
     zb_show_title: "Show in Lighting",
+    crit_gas_title: "🚨 GAS LEAK ALARM!",
+    crit_gas_body: "Hazardous gas detected in the caravan! Ventilate immediately and shut off valves.",
+    crit_alarm_title: "🚨 SECURITY ALARM TRIGGERED!",
+    crit_alarm_body: "Unauthorized entry or motion detected in the caravan!",
+    crit_bat_title: "⚠️ Critical Battery Level",
+    crit_bat_body: "Battery is critically low: {pct}% ({v}V)",
+    crit_fresh_title: "💧 Critical Fresh Water",
+    crit_fresh_body: "Fresh water tank is running low: {pct}%",
+    crit_grey_title: "⚠️ Grey Water Tank Full",
+    crit_grey_body: "Grey water tank is almost full: {pct}%",
     on: "On",
     off: "Off",
     timer: "Timer",
@@ -2508,6 +2528,16 @@ var I18N = {
     zb_pair_open_title: "Zigbee-Kopplung offen",
     zb_pair_opened: "Halten Sie die Kopplungstaste des neuen Geräts innerhalb von 60 Sek. 5 Sek. lang gedrückt.",
     zb_show_title: "In Beleuchtung anzeigen",
+    crit_gas_title: "🚨 GASALARM!",
+    crit_gas_body: "Gefährliches Gas im Wohnwagen erkannt! Sofort lüften und Ventile schließen.",
+    crit_alarm_title: "🚨 SICHERHEITSALARM!",
+    crit_alarm_body: "Unbefugter Zutritt oder Bewegung im Wohnwagen erkannt!",
+    crit_bat_title: "⚠️ Kritischer Batteriestand",
+    crit_bat_body: "Batterie kritisch niedrig: {pct}% ({v}V)",
+    crit_fresh_title: "💧 Wenig Frischwasser",
+    crit_fresh_body: "Frischwassertank fast leer: {pct}%",
+    crit_grey_title: "⚠️ Abwassertank voll",
+    crit_grey_body: "Abwassertank ist fast voll: {pct}%",
     on: "Ein",
     off: "Aus",
     timer: "Timer",
@@ -2751,6 +2781,16 @@ var I18N = {
     zb_pair_open_title: "Emparejamiento Zigbee abierto",
     zb_pair_opened: "Mantenga pulsado el botón de emparejamiento del nuevo dispositivo 5 s durante 60 s.",
     zb_show_title: "Mostrar en Iluminación",
+    crit_gas_title: "🚨 ¡ALARMA DE GAS!",
+    crit_gas_body: "¡Gas peligroso detectado en la caravana! Ventile de inmediato y cierre las válvulas.",
+    crit_alarm_title: "🚨 ¡ALARMA DE SEGURIDAD!",
+    crit_alarm_body: "¡Entrada no autorizada o movimiento detectado en la caravana!",
+    crit_bat_title: "⚠️ Nivel Crítico de Batería",
+    crit_bat_body: "La batería está muy baja: {pct}% ({v}V)",
+    crit_fresh_title: "💧 Agua Limpia Crítica",
+    crit_fresh_body: "El depósito de agua limpia está bajo: {pct}%",
+    crit_grey_title: "⚠️ Agua Gris Llena",
+    crit_grey_body: "El depósito de aguas grises está casi lleno: {pct}%",
     on: "Encendido",
     off: "Apagado",
     timer: "Temporizador",
@@ -2994,6 +3034,16 @@ var I18N = {
     zb_pair_open_title: "Abbinamento Zigbee aperto",
     zb_pair_opened: "Tieni premuto il tasto di abbinamento del nuovo dispositivo per 5 s entro 60 s.",
     zb_show_title: "Mostra in Illuminazione",
+    crit_gas_title: "🚨 ALLARME GAS!",
+    crit_gas_body: "Gas pericoloso rilevato nel camper! Aerare subito e chiudere le valvole.",
+    crit_alarm_title: "🚨 ALLARME SICUREZZA!",
+    crit_alarm_body: "Ingresso non autorizzato o movimento rilevato nel camper!",
+    crit_bat_title: "⚠️ Livello Batteria Critico",
+    crit_bat_body: "La batteria è molto scarica: {pct}% ({v}V)",
+    crit_fresh_title: "💧 Acqua Chiara Critica",
+    crit_fresh_body: "Il serbatoio di acqua chiara è quasi vuoto: {pct}%",
+    crit_grey_title: "⚠️ Acque Grigie Piene",
+    crit_grey_body: "Il serbatoio delle acque grigie è quasi pieno: {pct}%",
     on: "Acceso",
     off: "Spento",
     timer: "Timer",
@@ -3477,6 +3527,9 @@ async function connectBleDevice(dev) {
     isBleConnected = true;
     updateBleUI(true);
     localStorage.setItem('karavan_ble_paired', '1');
+    if (window.KaravanNative && window.KaravanNative.startMonitor) {
+      try { window.KaravanNative.startMonitor(); } catch(e) {}
+    }
 
     var pin = localStorage.getItem('karavan_ble_pin') || '123456';
     sendBleCommand('auth:' + pin);
@@ -3576,6 +3629,9 @@ async function connectBle(forcePrompt) {
 
 function disconnectBle() {
   localStorage.removeItem('karavan_ble_paired');
+  if (window.KaravanNative && window.KaravanNative.stopMonitor) {
+    try { window.KaravanNative.stopMonitor(); } catch(e) {}
+  }
   if (bleDevice && bleDevice.gatt.connected) {
     bleDevice.gatt.disconnect();
   }
@@ -4119,6 +4175,7 @@ function paintStatus(res) {
     playTone(900, 'square', 0.5);
     setTimeout(function(){ playTone(700, 'square', 0.5); }, 500);
   }
+  checkCriticalAlerts(res, isGaz, gAlarmState);
 
   var sc = lastConfigData || {};
   var sDoor = sc.sDoor || 'zb';
@@ -5766,9 +5823,82 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.22';
-const PWA_CACHE_TAG = 'zigbee-v22';
+const PWA_APP_VERSION = 'v1.23';
+const PWA_CACHE_TAG = 'zigbee-v23';
 const PWA_BUILD_DATE = '2026-12-14';
+var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
+function sendNativeAlert(key, title, body, urgent) {
+  if (window.KaravanNative && window.KaravanNative.notifyCritical) {
+    try { window.KaravanNative.notifyCritical(key, title, body, !!urgent); } catch(e) {}
+  } else if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, { body: body, tag: 'karavan_' + key }); } catch(e) {}
+  }
+}
+function checkCriticalAlerts(res, isGaz, alarmState) {
+  var now = Date.now();
+  var dict = I18N[currentLang] || I18N.tr;
+  // 1. Gaz Uyarısı
+  if (isGaz && !isGasSilenced) {
+    if (!_critState.gas || (now - (_critState.lastTs.gas || 0) > 30000)) {
+      _critState.lastTs.gas = now;
+      sendNativeAlert('gas', dict.crit_gas_title || '🚨 GAZ KAÇAĞI ALARMI!', dict.crit_gas_body || 'Karavanda gaz algılandı!', true);
+    }
+    _critState.gas = true;
+  } else {
+    _critState.gas = false;
+  }
+  // 2. Güvenlik Alarmı
+  if (alarmState == 4 && !isSirenMuted) {
+    if (!_critState.alarm || (now - (_critState.lastTs.alarm || 0) > 30000)) {
+      _critState.lastTs.alarm = now;
+      sendNativeAlert('alarm', dict.crit_alarm_title || '🚨 GÜVENLİK ALARMI!', dict.crit_alarm_body || 'Karavanda izinsiz giriş algılandı!', true);
+    }
+    _critState.alarm = true;
+  } else {
+    _critState.alarm = false;
+  }
+  // 3. Kritik Akü (%15 altı veya <11.4V)
+  if (res.aku_v !== undefined || res.aku_y !== undefined) {
+    var bPct = Math.round(parseFloat(res.aku_y !== undefined ? res.aku_y : (res.ayuzde !== undefined ? res.ayuzde : 100)) || 0);
+    var bVolt = parseFloat(res.aku_v) || 0;
+    var isBatCrit = (bPct <= 15) || (bVolt > 1.0 && bVolt < 11.4);
+    if (isBatCrit) {
+      if (!_critState.bat && (now - (_critState.lastTs.bat || 0) > 600000)) {
+        _critState.lastTs.bat = now;
+        sendNativeAlert('battery', dict.crit_bat_title || '⚠️ Kritik Akü Seviyesi', (dict.crit_bat_body || 'Akü: %{pct} ({v}V)').replace('{pct}', bPct).replace('{v}', bVolt.toFixed(1)), false);
+      }
+      _critState.bat = true;
+    } else if (bPct > 20 && (bVolt === 0 || bVolt >= 11.8)) {
+      _critState.bat = false;
+    }
+  }
+  // 4. Kritik Temiz Su (%15 ve altı)
+  if (res.temiz_su !== undefined) {
+    var tVal = parseInt(res.temiz_su, 10);
+    if (!isNaN(tVal) && tVal <= 15) {
+      if (!_critState.fresh && (now - (_critState.lastTs.fresh || 0) > 600000)) {
+        _critState.lastTs.fresh = now;
+        sendNativeAlert('water_fresh', dict.crit_fresh_title || '💧 Kritik Temiz Su', (dict.crit_fresh_body || 'Temiz su: %{pct}').replace('{pct}', tVal), false);
+      }
+      _critState.fresh = true;
+    } else if (tVal > 22) {
+      _critState.fresh = false;
+    }
+  }
+  // 5. Kritik Pis Su (%85 ve üstü)
+  if (res.gri_su !== undefined) {
+    var gVal = parseInt(res.gri_su, 10);
+    if (!isNaN(gVal) && gVal >= 85) {
+      if (!_critState.grey && (now - (_critState.lastTs.grey || 0) > 600000)) {
+        _critState.lastTs.grey = now;
+        sendNativeAlert('water_grey', dict.crit_grey_title || '⚠️ Pis Su Deposu Doluyor', (dict.crit_grey_body || 'Pis su: %{pct}').replace('{pct}', gVal), false);
+      }
+      _critState.grey = true;
+    } else if (gVal < 75) {
+      _critState.grey = false;
+    }
+  }
+}
 (function initAboutInfo() {
   var b = document.getElementById('pwa_version_badge');
   var d = document.getElementById('pwa_version_detail');
