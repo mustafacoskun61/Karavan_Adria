@@ -2,7 +2,7 @@
   "id": "adria-karavan-panel",
   "name": "Adria Karavan Akıllı Kontrol",
   "short_name": "Adria Karavan",
-  "description": "Adria Karavan WomoNet Bluetooth Akıllı Yönetim ve Kontrol Paneli",
+  "description": "Adria Karavan Bluetooth Akıllı Yönetim ve Kontrol Paneli",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",
