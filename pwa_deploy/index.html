@@ -1586,7 +1586,7 @@
                 <button type="button" onclick="zbFetchDevices(false)" class="zb-icon-btn" title="Refresh">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
                 </button>
-                <button type="button" id="zb_pair_btn" onclick="zbPair()" class="womo-btn-action" style="width:auto;padding:5px 10px;font-size:11px;border-radius:8px;margin:0;" data-i18n="zb_pair">+ Ürün Ekle (60s)</button>
+                <button type="button" id="zb_pair_btn" onclick="zbPair()" class="womo-btn-action" style="width:auto;padding:5px 10px;font-size:11px;border-radius:8px;margin:0;" data-i18n="zb_pair">+ Zigbee Ekle (60s)</button>
               </div>
             </div>
 
@@ -1673,7 +1673,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.21</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.22</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1682,7 +1682,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.21 (zigbee-v21)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.22 (zigbee-v22)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -2080,7 +2080,7 @@ var I18N = {
     pir_sensor: "Hareket (PIR)",
     zb_mgr_title: "Zigbee 3.0 Ürün Ekleme & Sensörler",
     zb_mgr_sub: "Cihaz ekle, yeniden adlandır ve aktif sensörleri seç",
-    zb_pair: "+ Ürün Ekle (60s)",
+    zb_pair: "+ Zigbee Ekle (60s)",
     zb_stop: "Durdur",
     zb_wait_h2: "H2 Bekleniyor",
     zb_conn: "Bağlı",
@@ -2089,7 +2089,7 @@ var I18N = {
     zb_search_hint: "Eklemek istediğiniz cihazın eşleştirme tuşuna 5 saniye basılı tutun.",
     zb_paired_list: "Eşleştirilmiş Zigbee Cihazlar",
     zb_dev_unit: "cihaz",
-    zb_empty_list: "Henüz eşleşmiş Zigbee cihazı yok. \"+ Ürün Ekle\" butonunu kullanın.",
+    zb_empty_list: "Henüz eşleşmiş Zigbee cihazı yok. \"+ Zigbee Ekle\" butonunu kullanın.",
     zb_new_found: "Yeni Ürün Bulundu!",
     zb_sensor_temp: "İç Sıcaklık / Nem Sensörü",
     zb_sensor_door: "Kapı / Pencere Sensörü",
@@ -2323,7 +2323,7 @@ var I18N = {
     pir_sensor: "Motion (PIR)",
     zb_mgr_title: "Zigbee 3.0 Devices & Sensors",
     zb_mgr_sub: "Add devices, rename & select active sensors",
-    zb_pair: "+ Add Device (60s)",
+    zb_pair: "+ Add Zigbee (60s)",
     zb_stop: "Stop",
     zb_wait_h2: "Waiting H2",
     zb_conn: "Connected",
@@ -2332,7 +2332,7 @@ var I18N = {
     zb_search_hint: "Hold the pairing button on your device for 5 seconds.",
     zb_paired_list: "Paired Zigbee Devices",
     zb_dev_unit: "devices",
-    zb_empty_list: "No paired Zigbee devices yet. Use \"+ Add Device\".",
+    zb_empty_list: "No paired Zigbee devices yet. Use \"+ Add Zigbee\".",
     zb_new_found: "New Device Found!",
     zb_sensor_temp: "Indoor Temp / Humidity Sensor",
     zb_sensor_door: "Door / Window Sensor",
@@ -2566,7 +2566,7 @@ var I18N = {
     pir_sensor: "Bewegung (PIR)",
     zb_mgr_title: "Zigbee 3.0 Geräte & Sensoren",
     zb_mgr_sub: "Geräte hinzufügen, umbenennen & Sensoren wählen",
-    zb_pair: "+ Gerät (60s)",
+    zb_pair: "+ Zigbee hinzufügen (60s)",
     zb_stop: "Stopp",
     zb_wait_h2: "Warte auf H2",
     zb_conn: "Verbunden",
@@ -2575,7 +2575,7 @@ var I18N = {
     zb_search_hint: "Halten Sie die Kopplungstaste am Gerät 5 Sekunden gedrückt.",
     zb_paired_list: "Gekoppelte Zigbee-Geräte",
     zb_dev_unit: "Geräte",
-    zb_empty_list: "Noch keine Zigbee-Geräte gekoppelt. \"+ Gerät\" nutzen.",
+    zb_empty_list: "Noch keine Zigbee-Geräte gekoppelt. \"+ Zigbee hinzufügen\" nutzen.",
     zb_new_found: "Neues Gerät gefunden!",
     zb_sensor_temp: "Innentemperatur / Feuchte",
     zb_sensor_door: "Tür- / Fenstersensor",
@@ -2809,7 +2809,7 @@ var I18N = {
     pir_sensor: "Movimiento (PIR)",
     zb_mgr_title: "Zigbee 3.0 Dispositivos y Sensores",
     zb_mgr_sub: "Añadir dispositivos, renombrar y elegir sensores",
-    zb_pair: "+ Añadir (60s)",
+    zb_pair: "+ Añadir Zigbee (60s)",
     zb_stop: "Parar",
     zb_wait_h2: "Esperando H2",
     zb_conn: "Conectado",
@@ -2818,7 +2818,7 @@ var I18N = {
     zb_search_hint: "Mantén pulsado el botón de emparejamiento 5 segundos.",
     zb_paired_list: "Dispositivos Zigbee",
     zb_dev_unit: "disp.",
-    zb_empty_list: "Aún no hay dispositivos Zigbee. Pulsa \"+ Añadir\".",
+    zb_empty_list: "Aún no hay dispositivos Zigbee. Pulsa \"+ Añadir Zigbee\".",
     zb_new_found: "¡Nuevo dispositivo encontrado!",
     zb_sensor_temp: "Sensor Temp / Humedad Interior",
     zb_sensor_door: "Sensor Puerta / Ventana",
@@ -3052,7 +3052,7 @@ var I18N = {
     pir_sensor: "Movimento (PIR)",
     zb_mgr_title: "Zigbee 3.0 Dispositivi e Sensori",
     zb_mgr_sub: "Aggiungi dispositivi, rinomina e scegli sensori",
-    zb_pair: "+ Aggiungi (60s)",
+    zb_pair: "+ Aggiungi Zigbee (60s)",
     zb_stop: "Stop",
     zb_wait_h2: "In attesa H2",
     zb_conn: "Connesso",
@@ -3061,7 +3061,7 @@ var I18N = {
     zb_search_hint: "Tieni premuto il tasto di accoppiamento per 5 secondi.",
     zb_paired_list: "Dispositivi Zigbee Associati",
     zb_dev_unit: "disp.",
-    zb_empty_list: "Nessun dispositivo Zigbee associato. Usa \"+ Aggiungi\".",
+    zb_empty_list: "Nessun dispositivo Zigbee associato. Usa \"+ Aggiungi Zigbee\".",
     zb_new_found: "Nuovo dispositivo trovato!",
     zb_sensor_temp: "Sensore Temp / Umidità Interna",
     zb_sensor_door: "Sensore Porta / Finestra",
@@ -4440,7 +4440,7 @@ function paintZigbeeStatus(zb) {
     if (radar) radar.style.display = 'none';
     if (pairBtn) {
       pairBtn.className = 'womo-btn-action';
-      pairBtn.innerText = dict.zb_pair || '+ Ürün Ekle (60s)';
+      pairBtn.innerText = dict.zb_pair || '+ Zigbee Ekle (60s)';
     }
     return;
   }
@@ -4461,7 +4461,7 @@ function paintZigbeeStatus(zb) {
     if (radar) radar.style.display = 'none';
     if (pairBtn) {
       pairBtn.className = 'womo-btn-action';
-      pairBtn.innerText = dict.zb_pair || '+ Ürün Ekle (60s)';
+      pairBtn.innerText = dict.zb_pair || '+ Zigbee Ekle (60s)';
     }
   }
   if (zb.cnt !== undefined && zb.cnt !== zbLastCount) {
@@ -4776,7 +4776,7 @@ function zbPair() {
     zbState.pj = 0;
     zbExpectNewDevice = false;
     sendBleCommand('zb:close');
-    if (pairBtn) { pairBtn.className = 'womo-btn-action'; pairBtn.innerText = dict.zb_pair || '+ Ürün Ekle (60s)'; }
+    if (pairBtn) { pairBtn.className = 'womo-btn-action'; pairBtn.innerText = dict.zb_pair || '+ Zigbee Ekle (60s)'; }
     showA('Zigbee', dict.zb_pair_closed || 'Eşleştirme penceresi kapatıldı.', true);
   } else {
     zbState.pj = 1;
@@ -5766,8 +5766,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.21';
-const PWA_CACHE_TAG = 'zigbee-v21';
+const PWA_APP_VERSION = 'v1.22';
+const PWA_CACHE_TAG = 'zigbee-v22';
 const PWA_BUILD_DATE = '2026-12-14';
 (function initAboutInfo() {
   var b = document.getElementById('pwa_version_badge');
