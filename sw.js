@@ -1,12 +1,14 @@
 // VanConnect PWA Service Worker (Network-First + Offline Cache)
-const CACHE_NAME = 'vanconnect-zigbee-v35';
+const CACHE_NAME = 'vanconnect-zigbee-v36';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './logo-vanconnect.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './truma_circles_red.png',
+  './truma_circles_white.png'
 ];
 
 self.addEventListener('install', (event) => {

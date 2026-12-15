@@ -469,16 +469,74 @@
     .ble-info-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
     .ble-info-row:last-child { border-bottom: none; }
 
-    /* Truma Combi 4E Kontrol Kartı (Fitted & İkonlu) */
-    .truma-card-fit { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+    /* Truma Combi 4E Kontrol Kartı (iNet X Tarzı & İkonlu) */
+    .truma-card-fit {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px; padding: 14px;
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .truma-card-fit::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: url('truma_circles_white.png');
+      background-repeat: no-repeat; background-position: right -30px top -30px; background-size: 240px auto;
+      opacity: 0.07; transition: opacity 0.4s ease, background-image 0.4s ease;
+    }
+    .truma-card-fit > * { position: relative; z-index: 1; }
+    .truma-card-fit.mode-heat {
+      background: linear-gradient(155deg, rgba(185, 28, 28, 0.30) 0%, rgba(234, 88, 12, 0.12) 48%, var(--bg-card) 100%);
+      border-color: rgba(249, 115, 22, 0.45);
+      box-shadow: 0 8px 28px rgba(234, 88, 12, 0.16);
+    }
+    .truma-card-fit.mode-heat::before {
+      background-image: url('truma_circles_red.png');
+      opacity: 0.28;
+    }
+    .truma-card-fit.mode-water {
+      background: linear-gradient(155deg, rgba(14, 116, 144, 0.32) 0%, rgba(37, 99, 235, 0.14) 48%, var(--bg-card) 100%);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 8px 28px rgba(14, 165, 233, 0.16);
+    }
+    .truma-card-fit.mode-water::before {
+      background-image: url('truma_circles_white.png');
+      opacity: 0.16;
+    }
     .truma-card-fit .womo-card-header { margin-bottom: 0; }
     .truma-card-fit .womo-card-title { font-size: 16px; }
-    .truma-card-fit .climate-bar-grid { padding: 10px 8px; margin-bottom: 0 !important; }
+    .truma-card-fit .climate-bar-grid { padding: 10px 8px; margin-bottom: 0 !important; background: rgba(11, 19, 30, 0.55); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; }
     .truma-card-fit .climate-val { font-size: 22px; margin-top: 2px; }
     .truma-card-fit .climate-item .param-label { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; }
-    .truma-sections-grid { display: flex; flex-direction: column; gap: 8px; }
-    .truma-section { background: var(--bg-control); border: 1px solid var(--border-card); border-radius: var(--radius-control); padding: 10px 12px; margin-bottom: 0; }
+    .truma-sections-grid { display: flex; flex-direction: column; gap: 10px; }
+    .truma-section {
+      background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-control);
+      padding: 12px; margin-bottom: 0;
+    }
     .truma-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    /* iNet X Termostat Yay Kadranı */
+    .truma-dial-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      margin: 4px 0 10px 0; position: relative;
+    }
+    .truma-dial-box {
+      position: relative; width: 170px; height: 104px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding-bottom: 4px;
+    }
+    .truma-dial-svg { position: absolute; top: 0; left: 0; width: 170px; height: 104px; overflow: visible; }
+    .truma-dial-temp { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; color: var(--text-primary); }
+    .truma-dial-temp .stat-unit { font-size: 16px; font-weight: 700; color: var(--text-muted); margin-left: 2px; }
+    .truma-dial-sub { font-size: 10px; font-weight: 600; color: var(--text-muted); margin-top: 3px; }
+    /* Boyler İlerleme Barı */
+    .truma-water-track {
+      width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 10px;
+    }
+    .truma-water-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #0284C7 0%, #38BDF8 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      transition: width 0.5s ease;
+    }
     .truma-pill-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .truma-pill-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
     .truma-pill-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -492,15 +550,18 @@
     .truma-pill-btn.active-purple { background: var(--accent-gradient) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px var(--accent-primary-glow); }
     .truma-pill-btn.active-blue { background: var(--accent-blue) !important; border-color: var(--accent-blue) !important; color: #FFFFFF !important; box-shadow: 0 4px 14px var(--accent-blue-glow); }
     .truma-pill-btn.active-amber { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
-    .truma-pill-btn.active-purple *, .truma-pill-btn.active-blue *, .truma-pill-btn.active-amber *,
-    body.light-mode .truma-pill-btn.active-purple *, body.light-mode .truma-pill-btn.active-blue *, body.light-mode .truma-pill-btn.active-amber * {
+    .truma-pill-btn.active-heat { background: linear-gradient(135deg, #DC2626 0%, #F97316 100%) !important; border-color: transparent !important; color: #FFFFFF !important; box-shadow: 0 4px 14px rgba(249,115,22,0.40); }
+    .truma-pill-btn.active-purple *, .truma-pill-btn.active-blue *, .truma-pill-btn.active-amber *, .truma-pill-btn.active-heat *,
+    body.light-mode .truma-pill-btn.active-purple *, body.light-mode .truma-pill-btn.active-blue *, body.light-mode .truma-pill-btn.active-amber *, body.light-mode .truma-pill-btn.active-heat * {
       color: #FFFFFF !important; opacity: 1 !important;
     }
     .truma-step-btn {
-      width: 40px; height: 40px; border-radius: 11px; background: var(--bg-card); color: var(--text-primary);
-      border: 1px solid var(--border-card); font-size: 20px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 50%; background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid rgba(255,255,255,0.14); font-size: 22px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .truma-step-btn:active { transform: scale(0.94); }
+    .truma-step-btn:active { transform: scale(0.92); }
     .truma-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
     .truma-badge.ok { background: rgba(16, 185, 129, 0.14); color: var(--accent-green); }
     .truma-badge.wait { background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); }
@@ -510,11 +571,13 @@
       background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: var(--accent-red);
       border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; margin-bottom: 0;
     }
+    body.light-mode .truma-card-fit .climate-bar-grid { background: rgba(255,255,255,0.8); border-color: rgba(226,232,240,0.9); }
+    body.light-mode .truma-water-track { background: rgba(15,23,42,0.1); }
     body.light-mode .truma-section {
       background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
       border: 1px solid rgba(226, 232, 240, 0.65) !important;
     }
-    body.light-mode .truma-pill-btn:not(.active-purple):not(.active-blue):not(.active-amber),
+    body.light-mode .truma-pill-btn:not(.active-purple):not(.active-blue):not(.active-amber):not(.active-heat),
     body.light-mode .truma-step-btn {
       background: #FFFFFF !important; border: 1px solid rgba(226, 232, 240, 0.85) !important; color: var(--text-primary) !important;
     }
@@ -1360,18 +1423,32 @@
       </div>
 
       <div class="truma-sections-grid">
-        <!-- Ortam Isıtma -->
+        <!-- Ortam Isıtma (iNet X Termostat Kadranı) -->
         <div class="truma-section">
           <div class="truma-section-head">
-            <div>
-              <div class="param-label" data-i18n="truma_room_heat">ORTAM ISITMA</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;" data-i18n="truma_room_sub">5°C – 30°C hedef sıcaklık</div>
+            <div class="param-label" data-i18n="truma_room_heat">ORTAM ISITMA</div>
+            <div id="truma_heat_badge" style="font-size:11px;font-weight:700;color:var(--text-muted);" data-i18n="truma_room_sub">5°C – 30°C hedef sıcaklık</div>
+          </div>
+          <div class="truma-dial-wrap">
+            <button type="button" class="truma-step-btn" onclick="trumaStepTemp(-1)" aria-label="Sıcaklığı azalt">−</button>
+            <div class="truma-dial-box">
+              <svg class="truma-dial-svg" viewBox="0 0 170 104">
+                <defs>
+                  <linearGradient id="trumaArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="50%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#EF4444"/>
+                  </linearGradient>
+                </defs>
+                <!-- Arka plan yayı (radius=70, merkez=(85,84), 180° yarım daire, uzunluk=219.9) -->
+                <path d="M 15 84 A 70 70 0 0 1 155 84" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="10" stroke-linecap="round"/>
+                <!-- Aktif sıcaklık yayı -->
+                <path id="truma_arc_fill" d="M 15 84 A 70 70 0 0 1 155 84" fill="none" stroke="url(#trumaArcGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="70" style="transition: stroke-dashoffset 0.35s ease, opacity 0.3s ease;"/>
+              </svg>
+              <div class="truma-dial-temp"><span id="truma_target_temp">22</span><span class="stat-unit">°C</span></div>
+              <div class="truma-dial-sub">5°C — 30°C</div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <button type="button" class="truma-step-btn" onclick="trumaStepTemp(-1)">−</button>
-              <div style="min-width:54px;text-align:center;font-size:24px;font-weight:800;"><span id="truma_target_temp">22</span><span class="stat-unit">°C</span></div>
-              <button type="button" class="truma-step-btn" onclick="trumaStepTemp(1)">+</button>
-            </div>
+            <button type="button" class="truma-step-btn" onclick="trumaStepTemp(1)" aria-label="Sıcaklığı artır">+</button>
           </div>
           <div class="truma-pill-grid-4">
             <button type="button" class="truma-pill-btn truma-fan-btn" data-fan="0" onclick="trumaSetFan(0)">
@@ -1398,6 +1475,9 @@
           <div class="truma-section-head">
             <span class="param-label" data-i18n="truma_boiler">BOYLER (SICAK SU)</span>
             <span id="truma_water_hint" style="font-size:12px;font-weight:700;color:var(--accent-blue);">--</span>
+          </div>
+          <div class="truma-water-track">
+            <div id="truma_water_bar" class="truma-water-fill"></div>
           </div>
           <div class="truma-pill-grid-4">
             <button type="button" class="truma-pill-btn truma-water-btn" data-water="0" onclick="trumaSetWater(0)">
@@ -1624,7 +1704,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.35</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.36</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1633,7 +1713,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.35 (zigbee-v35)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.36 (zigbee-v36)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -5154,10 +5234,27 @@ function trumaRenderControls() {
   var tEl = document.getElementById('truma_target_temp');
   if (tEl) tEl.innerText = trumaUI.temp;
 
+  // iNet X Termostat Yay Kadranı (5..30°C -> 220px yay)
+  var arcEl = document.getElementById('truma_arc_fill');
+  if (arcEl) {
+    var ratio = Math.max(0, Math.min(1, (trumaUI.temp - 5) / 25));
+    arcEl.style.strokeDashoffset = (220 * (1 - ratio)).toFixed(1);
+    arcEl.style.opacity = trumaUI.fan > 0 ? '1' : '0.45';
+  }
+
+  // Dinamik iNet X Kart Atmosferi
+  var cardEl = document.getElementById('card-truma-combi');
+  if (cardEl) {
+    cardEl.classList.remove('mode-heat', 'mode-water');
+    if (trumaUI.fan > 0) cardEl.classList.add('mode-heat');
+    else if (trumaUI.water >= 40) cardEl.classList.add('mode-water');
+  }
+
   document.querySelectorAll('.truma-fan-btn').forEach(function(btn) {
-    btn.classList.remove('active-purple');
-    if (parseInt(btn.getAttribute('data-fan'), 10) === trumaUI.fan) {
-      btn.classList.add('active-purple');
+    btn.classList.remove('active-purple', 'active-heat');
+    var f = parseInt(btn.getAttribute('data-fan'), 10);
+    if (f === trumaUI.fan) {
+      btn.classList.add(f >= 10 ? 'active-heat' : 'active-purple');
     }
   });
 
@@ -5175,10 +5272,10 @@ function trumaRenderControls() {
   }
 
   document.querySelectorAll('.truma-en-btn').forEach(function(btn) {
-    btn.classList.remove('active-purple', 'active-amber');
+    btn.classList.remove('active-purple', 'active-amber', 'active-heat');
     var e = btn.getAttribute('data-en');
     if (e === trumaUI.energy) {
-      btn.classList.add(e === 'gas' ? 'active-purple' : 'active-amber');
+      btn.classList.add(e === 'gas' ? 'active-heat' : 'active-amber');
     }
   });
 }
@@ -5233,6 +5330,12 @@ function paintTrumaStatus(res) {
   var wtEl = document.getElementById('truma_wt');
   if (rtEl) rtEl.innerText = (t.on && t.init) ? Number(t.rt || 0).toFixed(1) : '--';
   if (wtEl) wtEl.innerText = (t.on && t.init) ? Number(t.wt || 0).toFixed(1) : '--';
+  var wBar = document.getElementById('truma_water_bar');
+  if (wBar) {
+    var wtNum = (t.on && t.init) ? Number(t.wt || 0) : 0;
+    var pct = Math.max(0, Math.min(100, (wtNum / 70) * 100));
+    wBar.style.width = pct.toFixed(0) + '%';
+  }
 
   var badge = document.getElementById('truma_cp_badge');
   var bText = document.getElementById('truma_cp_text');
@@ -5944,8 +6047,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.35';
-const PWA_CACHE_TAG = 'zigbee-v35';
+const PWA_APP_VERSION = 'v1.36';
+const PWA_CACHE_TAG = 'zigbee-v36';
 const PWA_BUILD_DATE = '2026-12-15';
 var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
 function sendNativeAlert(key, title, body, urgent) {
