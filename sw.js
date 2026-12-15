@@ -1,5 +1,5 @@
 // VanConnect PWA Service Worker (Network-First + Offline Cache)
-const CACHE_NAME = 'vanconnect-zigbee-v34-png';
+const CACHE_NAME = 'vanconnect-zigbee-v35';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

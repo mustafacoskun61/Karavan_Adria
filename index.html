@@ -195,33 +195,43 @@
     .tank-ring-svg { width: 100px; height: 100px; overflow: visible; }
 
     /* Üst Bar (Header) */
-    .womo-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; height: 64px; }
-    .womo-header-left { display: flex; align-items: center; gap: 10px; }
+    .womo-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; min-height: 64px; height: auto; }
+    .womo-header-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .logo-vanconnect {
-      height: 44px;
+      height: 48px;
       width: auto;
+      max-width: 140px;
       object-fit: contain;
-      border-radius: 10px;
+      flex-shrink: 0;
       display: block;
-    }
-    body:not(.light-mode) .logo-vanconnect {
-      mix-blend-mode: lighten;
     }
     body.light-mode .logo-vanconnect {
       background: #0e131f;
-      padding: 3px 8px;
+      padding: 4px 10px;
+      border-radius: 10px;
     }
-    .womo-header-right { display: flex; align-items: center; gap: 8px; }
+    .womo-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    /* BLE Rozeti */
-    .ble-pill {
-      display: flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border-card);
-      padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 11px; font-weight: 700; color: var(--text-primary);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.3); transition: all 0.2s ease;
+    /* BLE İkonu */
+    .ble-icon-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s ease; flex-shrink: 0;
+      background: transparent; border: 2px solid var(--text-muted); color: var(--text-muted);
     }
-    .ble-pill:active { transform: scale(0.96); }
-    .ble-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-red); display: inline-block; transition: background 0.3s; }
-    .ble-dot.connected { background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); }
+    .ble-icon-btn:active { transform: scale(0.92); }
+    .ble-icon-btn.connected {
+      background: #007AFF; border-color: #007AFF; color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 122, 255, 0.45);
+    }
+    .ble-icon-btn.connecting {
+      border-color: #007AFF; color: #007AFF;
+      animation: pulseBle 1.2s infinite;
+    }
+    @keyframes pulseBle {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(0, 122, 255, 0); }
+    }
 
     .header-icon-btn {
       width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center;
@@ -972,9 +982,10 @@
         </svg>
         <span>220V</span>
       </div>
-      <div class="ble-pill" id="blePillBtn" onclick="openBleModal()" title="Bluetooth Bağlantı Merkezi">
-        <span class="ble-dot" id="bleDot"></span>
-        <span id="blePillText">BLE</span>
+      <div class="ble-icon-btn" id="blePillBtn" onclick="openBleModal()" title="Bluetooth Bağlantı Merkezi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/>
+        </svg>
       </div>
       <div class="header-icon-btn" onclick="switchWomoTab('tab-settings')" title="Ayarlar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1613,7 +1624,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.34</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.35</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1622,11 +1633,11 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.34 (zigbee-v34)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.35 (zigbee-v35)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
-            <span id="pwa_build_date" style="color:var(--text-primary); font-weight:600;">2026-12-14</span>
+            <span id="pwa_build_date" style="color:var(--text-primary); font-weight:600;">2026-12-15</span>
           </div>
         </div>
         <button type="button" onclick="refreshPwaApp()" class="womo-btn-action" style="margin-top:12px; width:100%; background:rgba(255,255,255,0.06); color:var(--text-primary); border:1px solid rgba(255,255,255,0.1); padding:10px; font-size:12px;">
@@ -3541,16 +3552,18 @@ async function startBleFromModal() {
 }
 
 function updateBleUI(connected, customText) {
-  var dot = document.getElementById('bleDot');
-  var pillText = document.getElementById('blePillText');
-  var dict = I18N[currentLang] || I18N.tr;
-
-  if (connected) {
-    if (dot) dot.classList.add('connected');
-    if (pillText) pillText.innerText = "BLE OK";
-  } else {
-    if (dot) dot.classList.remove('connected');
-    if (pillText) pillText.innerText = customText || "BLE";
+  var btn = document.getElementById('blePillBtn');
+  if (btn) {
+    btn.classList.remove('connected', 'connecting');
+    if (connected) {
+      btn.classList.add('connected');
+      btn.title = 'Bluetooth Bağlı (BLE OK)';
+    } else if (customText && customText !== 'BLE') {
+      btn.classList.add('connecting');
+      btn.title = customText;
+    } else {
+      btn.title = 'Bluetooth Bağlı Değil';
+    }
   }
   updateBleModalUI();
 }
@@ -5931,9 +5944,9 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.34';
-const PWA_CACHE_TAG = 'zigbee-v34';
-const PWA_BUILD_DATE = '2026-12-14';
+const PWA_APP_VERSION = 'v1.35';
+const PWA_CACHE_TAG = 'zigbee-v35';
+const PWA_BUILD_DATE = '2026-12-15';
 var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
 function sendNativeAlert(key, title, body, urgent) {
   if (window.KaravanNative && window.KaravanNative.notifyCritical) {
