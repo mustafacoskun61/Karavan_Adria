@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Adria Karavan Kontrol</title>
+  <title>VanConnect</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -197,17 +197,19 @@
     /* Üst Bar (Header) */
     .womo-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; height: 64px; }
     .womo-header-left { display: flex; align-items: center; gap: 10px; }
-    .logo-adria {
-      width: 130px;
-      height: 26px;
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: left center;
-      background-image: url('data:image/png;base64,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');
-      transition: background-image 0.2s ease;
+    .logo-vanconnect {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
     }
-    body.light-mode .logo-adria {
-      background-image: url('data:image/png;base64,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');
+    body:not(.light-mode) .logo-vanconnect {
+      mix-blend-mode: lighten;
+    }
+    body.light-mode .logo-vanconnect {
+      background: #0e131f;
+      padding: 3px 8px;
     }
     .womo-header-right { display: flex; align-items: center; gap: 8px; }
 
@@ -959,7 +961,7 @@
   <!-- ========================================== -->
   <header class="womo-header">
     <div class="womo-header-left">
-      <div class="logo-adria"></div>
+      <img src="logo-vanconnect.png" alt="VanConnect" class="logo-vanconnect">
     </div>
     <div class="womo-header-right">
       <div class="ac220-pill" id="badge_220v" title="220V Şebeke Bağlı">
@@ -1611,16 +1613,16 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.33</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.34</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_app_name">Uygulama</span>
-            <span style="color:var(--text-primary); font-weight:600;">Adria Karavan Kontrol</span>
+            <span style="color:var(--text-primary); font-weight:600;">VanConnect</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.33 (zigbee-v33)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.34 (zigbee-v34)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -5929,8 +5931,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.33';
-const PWA_CACHE_TAG = 'zigbee-v33';
+const PWA_APP_VERSION = 'v1.34';
+const PWA_CACHE_TAG = 'zigbee-v34';
 const PWA_BUILD_DATE = '2026-12-14';
 var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
 function sendNativeAlert(key, title, body, urgent) {

@@ -1,8 +1,8 @@
 {
   "id": "adria-karavan-panel",
-  "name": "Adria Karavan Akıllı Kontrol",
-  "short_name": "Adria Karavan",
-  "description": "Adria Karavan Bluetooth Akıllı Yönetim ve Kontrol Paneli",
+  "name": "VanConnect Akıllı Kontrol",
+  "short_name": "VanConnect",
+  "description": "VanConnect Bluetooth Akıllı Yönetim ve Kontrol Paneli",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",

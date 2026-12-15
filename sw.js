@@ -1,9 +1,10 @@
-// Adria Karavan PWA Service Worker (Network-First + Offline Cache)
-const CACHE_NAME = 'adria-karavan-zigbee-v33';
+// VanConnect PWA Service Worker (Network-First + Offline Cache)
+const CACHE_NAME = 'vanconnect-zigbee-v34';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './logo-vanconnect.png',
   './icon-192.png',
   './icon-512.png'
 ];
