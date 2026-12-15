@@ -1,5 +1,5 @@
 // Adria Karavan PWA Service Worker (Network-First + Offline Cache)
-const CACHE_NAME = 'adria-karavan-zigbee-v30';
+const CACHE_NAME = 'adria-karavan-zigbee-v31';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
