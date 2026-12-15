@@ -1584,7 +1584,7 @@
               <button type="button" id="zb_pair_btn" onclick="zbOpenMenu(true)" class="womo-btn-action active-orange" style="flex:1; min-width:0; padding:9px 6px; font-size:11px; white-space:nowrap; border-radius:10px; margin:0;" data-i18n="zb_pair">+ Zigbee Ekle (60s)</button>
               <button type="button" id="zb_open_menu_btn" onclick="zbOpenMenu(false)" class="womo-btn-action" style="flex:1; min-width:0; padding:9px 6px; font-size:11px; white-space:nowrap; border-radius:10px; margin:0;"><span data-i18n="zb_open_menu_btn">📋 Ürünleri Gör</span> <span id="zb_dev_count_lbl" style="opacity:0.85;">(0)</span></button>
             </div>
-            <button type="button" onclick="sensorOpenMenu()" class="womo-btn-action" style="width:100%; padding:10px; font-size:12px; border-radius:10px; margin:0; background:rgba(255,255,255,0.06);" data-i18n="sensor_settings_btn">⚙️ Sensör Ayarları</button>
+            <button type="button" onclick="sensorOpenMenu()" class="womo-btn-action" style="width:100%; padding:10px; font-size:12px; border-radius:10px; margin:0; background:rgba(255,255,255,0.06);" data-i18n="sensor_settings_btn">⚙️ Zigbee Röle &amp; Sensör Ayarları</button>
           </div>
 
           <!-- Röle İsimlendirmeleri -->
@@ -1611,7 +1611,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.32</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.33</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1620,7 +1620,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.32 (zigbee-v32)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.33 (zigbee-v33)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -1833,7 +1833,7 @@
   <div style="width:100%; max-width:520px; margin:0 auto; height:100%; display:flex; flex-direction:column; padding:14px; box-sizing:border-box; overflow-y:auto; gap:14px;">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);">
       <button type="button" onclick="sensorCloseMenu()" class="zb-icon-btn" style="width:auto; padding:6px 12px; font-size:12px; font-weight:700;" data-i18n="zb_back_btn">← Geri</button>
-      <div style="font-size:14px; font-weight:800; color:var(--text-primary); flex:1; text-align:center;" data-i18n="sensor_settings_title">Sensör Ayarları</div>
+      <div style="font-size:14px; font-weight:800; color:var(--text-primary); flex:1; text-align:center;" data-i18n="sensor_settings_title">Zigbee Röle &amp; Sensör Ayarları</div>
       <div style="width:60px;"></div>
     </div>
 
@@ -2061,8 +2061,8 @@ var I18N = {
     crit_grey_body: "Pis su deposu dolmak üzere: %{pct}",
     zb_open_menu_btn: "📋 Ürünleri Gör",
     zb_back_btn: "← Geri",
-    sensor_settings_btn: "⚙️ Sensör Ayarları",
-    sensor_settings_title: "Sensör Ayarları",
+    sensor_settings_btn: "⚙️ Zigbee Röle & Sensör Ayarları",
+    sensor_settings_title: "Zigbee Röle & Sensör Ayarları",
     on: "Açık",
     off: "Kapalı",
     timer: "Zamanlayıcı",
@@ -2318,8 +2318,8 @@ var I18N = {
     crit_grey_body: "Grey water tank is almost full: {pct}%",
     zb_open_menu_btn: "📋 View Devices",
     zb_back_btn: "← Back",
-    sensor_settings_btn: "⚙️ Sensor Settings",
-    sensor_settings_title: "Sensor Settings",
+    sensor_settings_btn: "⚙️ Zigbee Relay & Sensor Settings",
+    sensor_settings_title: "Zigbee Relay & Sensor Settings",
     on: "On",
     off: "Off",
     timer: "Timer",
@@ -2575,8 +2575,8 @@ var I18N = {
     crit_grey_body: "Abwassertank ist fast voll: {pct}%",
     zb_open_menu_btn: "📋 Geräte ansehen",
     zb_back_btn: "← Zurück",
-    sensor_settings_btn: "⚙️ Sensoreinstellungen",
-    sensor_settings_title: "Sensoreinstellungen",
+    sensor_settings_btn: "⚙️ Zigbee Relais- & Sensoreinstellungen",
+    sensor_settings_title: "Zigbee Relais- & Sensoreinstellungen",
     on: "Ein",
     off: "Aus",
     timer: "Timer",
@@ -2832,8 +2832,8 @@ var I18N = {
     crit_grey_body: "El depósito de aguas grises está casi lleno: {pct}%",
     zb_open_menu_btn: "📋 Ver dispositivos",
     zb_back_btn: "← Atrás",
-    sensor_settings_btn: "⚙️ Ajustes de Sensores",
-    sensor_settings_title: "Ajustes de Sensores",
+    sensor_settings_btn: "⚙️ Ajustes Relé y Sensores Zigbee",
+    sensor_settings_title: "Ajustes Relé y Sensores Zigbee",
     on: "Encendido",
     off: "Apagado",
     timer: "Temporizador",
@@ -3089,8 +3089,8 @@ var I18N = {
     crit_grey_body: "Il serbatoio delle acque grigie è quasi pieno: {pct}%",
     zb_open_menu_btn: "📋 Vedi dispositivi",
     zb_back_btn: "← Indietro",
-    sensor_settings_btn: "⚙️ Impostazioni Sensori",
-    sensor_settings_title: "Impostazioni Sensori",
+    sensor_settings_btn: "⚙️ Impostazioni Relè e Sensori Zigbee",
+    sensor_settings_title: "Impostazioni Relè e Sensori Zigbee",
     on: "Acceso",
     off: "Spento",
     timer: "Timer",
@@ -5929,8 +5929,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.32';
-const PWA_CACHE_TAG = 'zigbee-v32';
+const PWA_APP_VERSION = 'v1.33';
+const PWA_CACHE_TAG = 'zigbee-v33';
 const PWA_BUILD_DATE = '2026-12-14';
 var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
 function sendNativeAlert(key, title, body, urgent) {
