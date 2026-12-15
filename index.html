@@ -1704,7 +1704,7 @@
       <div style="margin-top:14px; background:var(--bg-control); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.06);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <div class="param-label" style="margin:0;" data-i18n="about_title">Hakkında</div>
-          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.37</span>
+          <span id="pwa_version_badge" style="font-size:12px; font-weight:700; color:#f97316; background:rgba(249,115,22,0.14); padding:3px 10px; border-radius:999px;">v1.38</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">
           <div style="display:flex; justify-content:space-between;">
@@ -1713,7 +1713,7 @@
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_version_lbl">Sürüm / Önbellek</span>
-            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.37 (zigbee-v37)</span>
+            <span id="pwa_version_detail" style="color:var(--text-primary); font-weight:600;">v1.38 (zigbee-v38)</span>
           </div>
           <div style="display:flex; justify-content:space-between;">
             <span data-i18n="about_date_lbl">Güncelleme Tarihi</span>
@@ -3344,11 +3344,12 @@ var defaultRelayNames = [
   "Yatak Odası",
   "WC & Banyo",
   "Dış Tente Işığı",
-  "Buzdolabı & 12V"
+  "Buzdolabı & 12V",
+  "Röle 8"
 ];
 
 var lastConfigData = {
-  rEn: [true,true,true,true,true,true,true],
+  rEn: [true,true,true,true,true,true,true,true],
   rNm: defaultRelayNames.slice(),
   pEn: [true,true,true,true],
   pNm: ["Tavan LED","Mutfak LED","Yatak LED","Ortam Işık"],
@@ -4133,10 +4134,10 @@ function paintStatus(res) {
       el220.style.display = has220 ? 'inline-flex' : 'none';
     }
 
-  // 2. Röleler (r0 - r6)
+  // 2. Röleler (r0 - r7)
   if (res.r) {
     var nowMs = Date.now();
-    for (var i = 0; i < 7; i++) {
+    for (var i = 0; i < 8; i++) {
       var rid = 'r' + i;
       if (relayLockUntil[rid] && nowMs < relayLockUntil[rid]) continue;
       var tile = document.getElementById('card_r' + i);
@@ -4396,7 +4397,8 @@ function paintStatus(res) {
 var zbState = { rel: 0, rgbOn: 0, r: 255, g: 220, b: 160, lvl: 200, pj: 0 };
 var zbLastCount = -1;
 var zbDeviceList = [];
-var zbKnownAddrs = null;
+try { zbDeviceList = JSON.parse(localStorage.getItem('zb_cached_devs') || '[]') || []; } catch(e) { zbDeviceList = []; }
+var zbKnownAddrs = zbDeviceList.length ? zbDeviceList.map(function(d){ return d.s; }) : null;
 var zbExpectNewDevice = false;
 
 function zbGetRoleMeta(roleId) {
@@ -4542,6 +4544,13 @@ function zbDeleteDevice(idx, name) {
 }
 
 function handleZbDeviceList(devs) {
+  devs = Array.isArray(devs) ? devs : [];
+  if (devs.length === 0 && zbLastCount > 0 && zbDeviceList.length > 0) {
+    // H2/I2C gecici kesintisinde mevcut listeyi silme
+    renderZbDeviceList();
+    renderZbDynamicCards();
+    return;
+  }
   var cache = JSON.parse(localStorage.getItem('zb_dev_names') || '{}');
   var scache = JSON.parse(localStorage.getItem('zb_dev_show') || '{}');
   var newDevs = [];
@@ -4558,8 +4567,20 @@ function handleZbDeviceList(devs) {
       newDevs.push(d);
     }
   });
+  if (devs.length > 0 && zbLastCount > devs.length && zbDeviceList.length > 0) {
+    // Kismi I2C okumasinda eksik kalan cihazlari onceki onbellekten koru
+    var gotAddrs = {};
+    devs.forEach(function(d) { if (d.s) gotAddrs[d.s] = true; });
+    zbDeviceList.forEach(function(oldD) {
+      if (oldD && oldD.s && !gotAddrs[oldD.s]) devs.push(oldD);
+    });
+  }
   zbKnownAddrs = devs.map(function(d){ return d.s; });
   zbDeviceList = devs;
+  try {
+    if (zbDeviceList.length > 0) localStorage.setItem('zb_cached_devs', JSON.stringify(zbDeviceList));
+    else if (zbLastCount === 0) localStorage.removeItem('zb_cached_devs');
+  } catch(e) {}
   renderZbDeviceList();
   renderZbDynamicCards();
 
@@ -5651,7 +5672,7 @@ function renderDevices(cfg) {
   var rNm = rawRNm.map(safeDecodeName);
   var rHtml = '';
 
-  for (var i = 0; i < 7; i++) {
+  for (var i = 0; i < 8; i++) {
     // Hidrofor (r0) Su&Tank menüsünde, İnvertör (r1) Enerji menüsünde yer aldığından Aydınlatma menüsünden hariç tutulur
     if (i === 0 || i === 1) continue;
     if (rEn[i]) {
@@ -5719,11 +5740,11 @@ function renderDevices(cfg) {
 }
 
 function buildConfigFormInputs(cfg) {
-  var rEn = cfg.rEn || [true,true,true,true,true,true,true];
+  var rEn = cfg.rEn || [true,true,true,true,true,true,true,true];
   var rawRNm = cfg.rNm || defaultRelayNames;
   var rNm = rawRNm.map(safeDecodeName);
   var rHtml = '';
-  for (var i = 0; i < 7; i++) {
+  for (var i = 0; i < 8; i++) {
     // Röle 1 (Su Pompası - r0) ve Röle 2 (İnvertör - r1) sistem fonksiyonları olduğundan ayarlar menüsünden kaldırılmıştır
     if (i === 0 || i === 1) continue;
     var nm = safeDecodeName(rNm[i]) || ('Röle ' + (i+1));
@@ -5888,7 +5909,7 @@ function kaydetAyarlar() {
   payload += 'lang=' + cfgObj.lang + ';';
   payload += 'gMod=1;';
 
-  for (var i = 0; i < 7; i++) {
+  for (var i = 0; i < 8; i++) {
     var enEl = document.getElementById('cfg_r' + i + '_en');
     var nmEl = document.getElementById('cfg_r' + i + '_nm');
     var isEn = enEl ? enEl.checked : true;
@@ -6007,6 +6028,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   applyLanguage(currentLang);
   applyConfigToUI(lastConfigData);
+  renderZbDeviceList();
+  renderZbDynamicCards();
 
   var sTemizEl = document.getElementById('cfg_s_temiz');
   var sGriEl = document.getElementById('cfg_s_gri');
@@ -6047,8 +6070,8 @@ window.test220V = function(on) {
   var el = document.getElementById('badge_220v');
   if (el) el.style.display = (on !== false) ? 'inline-flex' : 'none';
 };
-const PWA_APP_VERSION = 'v1.37';
-const PWA_CACHE_TAG = 'zigbee-v37';
+const PWA_APP_VERSION = 'v1.38';
+const PWA_CACHE_TAG = 'zigbee-v38';
 const PWA_BUILD_DATE = '2026-12-15';
 var _critState = { gas: false, alarm: false, bat: false, fresh: false, grey: false, lastTs: {} };
 function sendNativeAlert(key, title, body, urgent) {
